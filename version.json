@@ -1,13 +1,15 @@
 {
  "big": false,
  "build_number": 40101,
- "deleted": [],
+ "deleted": [
+  "tests/fixtures/stmt_A.pdf"
+ ],
  "delta": {
-  "sha256": "79189abcd66e32f555e756be6d501695a623379ddfe96fcaf3460358b0cc5db3",
-  "size": 52878,
+  "sha256": "8fc642c6c287d7995b5b1d7d5abd5cdc3a57d5c2a48c7bbc844a76037d1a9690",
+  "size": 70940,
   "url": "https://github.com/heem07/worksuite-updates/releases/download/v4.1.1/WorkSuite_delta_4.1.1.zip"
  },
- "expires": "2027-12-04T15:15:13Z",
+ "expires": "2027-12-04T15:50:16Z",
  "files": [
   {
    "path": "ANTIVIRUS_AR.txt",
@@ -589,7 +591,7 @@
   "Sideways page reading fix",
   "Review folder"
  ],
- "released_at": "2026-12-04T15:15:13Z",
+ "released_at": "2026-12-04T15:50:16Z",
  "schema": 1,
  "schema_migration": false,
  "version": "4.1.1"
