@@ -1,15 +1,15 @@
 {
  "big": false,
- "build_number": 40101,
+ "build_number": 40102,
  "deleted": [
   "tests/fixtures/stmt_A.pdf"
  ],
  "delta": {
-  "sha256": "8fc642c6c287d7995b5b1d7d5abd5cdc3a57d5c2a48c7bbc844a76037d1a9690",
-  "size": 70940,
-  "url": "https://github.com/heem07/worksuite-updates/releases/download/v4.1.1/WorkSuite_delta_4.1.1.zip"
+  "sha256": "cc0bd392385ff397e8384d7baf8b17b0cd6ae1022c1dd618783366530ee59b20",
+  "size": 71307,
+  "url": "https://github.com/heem07/worksuite-updates/releases/download/v4.1.2/WorkSuite_delta_4.1.2.zip"
  },
- "expires": "2027-12-04T15:50:16Z",
+ "expires": "2027-12-04T18:19:35Z",
  "files": [
   {
    "path": "ANTIVIRUS_AR.txt",
@@ -248,7 +248,7 @@
   },
   {
    "path": "engines/app_version.py",
-   "sha256": "382e19bb8bbb30d0e41411884d50f39e76f1aee7dcf5f78da20071912e403323",
+   "sha256": "2dde7aed7ae963944dbb52fc956065a5cb7b6de64b2d12664c54ac659bb80904",
    "size": 250
   },
   {
@@ -343,8 +343,8 @@
   },
   {
    "path": "engines/naming_engine.py",
-   "sha256": "ace184589479692e4a1af3e24713cd5a52859548b83d1e81c8812c5ba7256548",
-   "size": 56597
+   "sha256": "33bff1d4b95e85320eb85b38c45077e402cce6432efc33c597bb8210eaf2d698",
+   "size": 57998
   },
   {
    "path": "engines/naming_label.py",
@@ -584,15 +584,13 @@
  ],
  "min_allowed_build": 0,
  "notes_ar": [
-  "إصلاح قراءة الصفحات الجانبية",
-  "مجلد مراجعة"
+  "إصلاح اسم الفاتورة الإضافية بدون رقم إذن"
  ],
  "notes_en": [
-  "Sideways page reading fix",
-  "Review folder"
+  "Bonus form without permit: name is the serial alone"
  ],
- "released_at": "2026-12-04T15:50:16Z",
+ "released_at": "2026-12-04T18:19:35Z",
  "schema": 1,
  "schema_migration": false,
- "version": "4.1.1"
+ "version": "4.1.2"
 }
