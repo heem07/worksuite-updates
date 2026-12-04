@@ -1,15 +1,13 @@
 {
  "big": false,
- "build_number": 40100,
- "deleted": [
-  "tests/fixtures/stmt_A.pdf"
- ],
+ "build_number": 40101,
+ "deleted": [],
  "delta": {
-  "sha256": "47ef2331ca258c8d0f3400dacc508b00e873aa92ba9c98c08ff179a0445f28dc",
-  "size": 63244,
-  "url": "https://github.com/heem07/worksuite-updates/releases/download/v4.1/WorkSuite_delta_40100.zip"
+  "sha256": "79189abcd66e32f555e756be6d501695a623379ddfe96fcaf3460358b0cc5db3",
+  "size": 52878,
+  "url": "https://github.com/heem07/worksuite-updates/releases/download/v4.1.1/WorkSuite_delta_4.1.1.zip"
  },
- "expires": "2027-12-04T11:14:19Z",
+ "expires": "2027-12-04T15:15:13Z",
  "files": [
   {
    "path": "ANTIVIRUS_AR.txt",
@@ -248,8 +246,8 @@
   },
   {
    "path": "engines/app_version.py",
-   "sha256": "16ea3ba8e2689e3fccb957f4d4c130be7b77e09532031051eedfa4c8273856d0",
-   "size": 248
+   "sha256": "382e19bb8bbb30d0e41411884d50f39e76f1aee7dcf5f78da20071912e403323",
+   "size": 250
   },
   {
    "path": "engines/arith_checks.py",
@@ -333,23 +331,23 @@
   },
   {
    "path": "engines/namer_engine.py",
-   "sha256": "b691ffdfc8ad9397b4bd1261cdaac8cd53e39c1a157dfe6229d16ab69cc31d1f",
-   "size": 40104
+   "sha256": "4877d2a469fa47774997feef5cfbfb11bc442e4471cc7f1b9b3bfddf5a6a6652",
+   "size": 42218
   },
   {
    "path": "engines/naming_core.py",
-   "sha256": "5d3dac4cee44357001bc397352f7301307642b9ec4be02ee660b1136c14c7ed7",
-   "size": 46208
+   "sha256": "53104771de1cf52363391a869402fe697fc3660ebb9d02b9d27902aaed6944b3",
+   "size": 47557
   },
   {
    "path": "engines/naming_engine.py",
-   "sha256": "e9e174f553b41f6e7711fb6be73f1e5328bd45b1808e4d50eea0834532cbe27f",
-   "size": 52637
+   "sha256": "ace184589479692e4a1af3e24713cd5a52859548b83d1e81c8812c5ba7256548",
+   "size": 56597
   },
   {
    "path": "engines/naming_label.py",
-   "sha256": "f98c49f23daef27b84675ddc347bba80407990f5c261d04bd28c0d260fb50816",
-   "size": 13984
+   "sha256": "2335a6c348af05c46e5bb69008a65ffa74ed4bdc49a16612eea2e3b6a364eebc",
+   "size": 14148
   },
   {
    "path": "engines/ocr_core.py",
@@ -582,16 +580,17 @@
    "size": 87
   }
  ],
- "full": {
-  "sha256": "ea3efc95683db51b4398a608a96fe3856570491c7c7bf59a30f1908fa19a5d0d",
-  "size": 524748,
-  "url": "https://github.com/heem07/worksuite-updates/releases/download/v4.1/WorkSuite_full_40100.zip"
- },
  "min_allowed_build": 0,
- "notes_ar": [],
- "notes_en": [],
- "released_at": "2026-12-04T11:14:19Z",
+ "notes_ar": [
+  "إصلاح قراءة الصفحات الجانبية",
+  "مجلد مراجعة"
+ ],
+ "notes_en": [
+  "Sideways page reading fix",
+  "Review folder"
+ ],
+ "released_at": "2026-12-04T15:15:13Z",
  "schema": 1,
  "schema_migration": false,
- "version": "4.1"
+ "version": "4.1.1"
 }
