@@ -1,15 +1,15 @@
 {
  "big": false,
- "build_number": 40102,
+ "build_number": 40103,
  "deleted": [
   "tests/fixtures/stmt_A.pdf"
  ],
  "delta": {
-  "sha256": "cc0bd392385ff397e8384d7baf8b17b0cd6ae1022c1dd618783366530ee59b20",
-  "size": 71307,
-  "url": "https://github.com/heem07/worksuite-updates/releases/download/v4.1.2/WorkSuite_delta_4.1.2.zip"
+  "sha256": "a60fe535dbc596f2021c2a21a9598e8fb8fdea6d3e3d649da8bac2818b103478",
+  "size": 86972,
+  "url": "https://github.com/heem07/worksuite-updates/releases/download/v4.1.3/WorkSuite_delta_4.1.3.zip"
  },
- "expires": "2027-12-04T18:19:35Z",
+ "expires": "2027-12-05T08:37:27Z",
  "files": [
   {
    "path": "ANTIVIRUS_AR.txt",
@@ -228,8 +228,8 @@
   },
   {
    "path": "core/xlformat.py",
-   "sha256": "12561a72ef822085f93e3a50f6f7e1454f5c58ad2d957c409ecf68bf499e4a6a",
-   "size": 20134
+   "sha256": "1c34a1ff710293da694d7d5f9bf3d290a4364a39d081881630664f645456bb8b",
+   "size": 20643
   },
   {
    "path": "core/xmlsafe.py",
@@ -248,7 +248,7 @@
   },
   {
    "path": "engines/app_version.py",
-   "sha256": "2dde7aed7ae963944dbb52fc956065a5cb7b6de64b2d12664c54ac659bb80904",
+   "sha256": "6832bab20e1b23158e7b8a5bb7dddb2400ff5edb6515c4a8179017009178f24c",
    "size": 250
   },
   {
@@ -478,8 +478,8 @@
   },
   {
    "path": "engines/xltune_engine.py",
-   "sha256": "baf928383702d421fc24abc8b2c050d3916f187ffc255e703d7b4814cb9083ce",
-   "size": 24425
+   "sha256": "7bd538394ceda9e4a47df2011be7c045f3cf0c145c830bb482966f9de01e3952",
+   "size": 24448
   },
   {
    "path": "launcher/boot.py",
@@ -584,13 +584,13 @@
  ],
  "min_allowed_build": 0,
  "notes_ar": [
-  "إصلاح اسم الفاتورة الإضافية بدون رقم إذن"
+  "الأعمدة الرقمية في ضبط الإكسل تظهر كرقم: صحيح بدون كسور وما فيه كسر برقمين"
  ],
  "notes_en": [
-  "Bonus form without permit: name is the serial alone"
+  "Excel Tuning: every number cell is a Number, whole values without decimals, fractions shown with two decimals"
  ],
- "released_at": "2026-12-04T18:19:35Z",
+ "released_at": "2026-12-05T08:37:27Z",
  "schema": 1,
  "schema_migration": false,
- "version": "4.1.2"
+ "version": "4.1.3"
 }
