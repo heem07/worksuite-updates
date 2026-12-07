@@ -1,13 +1,13 @@
 {
  "big": false,
- "build_number": 40106,
+ "build_number": 40107,
  "deleted": [],
  "delta": {
-  "sha256": "937d1ddd6911933559975c2906a21ae53c99e78cef2aad2e4fbcbc55d4404019",
-  "size": 12163,
-  "url": "https://github.com/heem07/worksuite-updates/releases/download/v4.1.6/3-WorkSuite_delta_4.1.6.zip"
+  "sha256": "85dbca1db5d1942e45ba2d8ec1312853fcbc2a9f558582ea5f126020d0ad1ac7",
+  "size": 35894,
+  "url": "https://github.com/heem07/worksuite-updates/releases/download/v4.1.7/1-WorkSuite_delta_4.1.7.zip"
  },
- "expires": "2027-12-07T08:01:47Z",
+ "expires": "2027-12-07T08:18:51Z",
  "files": [
   {
    "path": "ANTIVIRUS_AR.txt",
@@ -246,7 +246,7 @@
   },
   {
    "path": "engines/app_version.py",
-   "sha256": "d58b6db6a76ae2c546aa158adac85436b5a67d6bf46e4b9c5f3b92164ddfe29e",
+   "sha256": "16fbce282c1539ce6ddf878965c15830c881c7c321532b2402db08b8e076658b",
    "size": 250
   },
   {
@@ -276,8 +276,8 @@
   },
   {
    "path": "engines/combiner_engine.py",
-   "sha256": "3e27029e36bd81b02a48ea439b8cc3511f443cb264a3149415bef38559237ed9",
-   "size": 41066
+   "sha256": "e54b501234b4b473528fa195ed2fbcb29a451d6e40269b258fcb3983fcc29bd7",
+   "size": 42434
   },
   {
    "path": "engines/convert_worker.py",
@@ -516,8 +516,8 @@
   },
   {
    "path": "ui/main_window.py",
-   "sha256": "3fd2fc46c2d12868aec635725e62fb148bacef9c7e0391576dab3ebd8486976f",
-   "size": 19673
+   "sha256": "a963b44fc067d8b1bcfe325ef129756cda3ce98fa0fd10d670e23f0a23a463e6",
+   "size": 20675
   },
   {
    "path": "ui/queue_view.py",
@@ -571,8 +571,8 @@
   },
   {
    "path": "ui/widgets.py",
-   "sha256": "721228e238310e5c3462a26ecef576b35380d53d99d937daa8d3cbc105d04f82",
-   "size": 56023
+   "sha256": "10ebcd6dca92c1627b0be643f9a6b5952e2ccb5247c912cbc5b006c774f99989",
+   "size": 57115
   },
   {
    "path": "update_config.json",
@@ -582,15 +582,19 @@
  ],
  "min_allowed_build": 0,
  "notes_ar": [
-  "مجلد لكل فاتورة: لو المجلد موجود بيتم استخدامه تاني، والنسخة الجديدة بتاخد _2 جواه بدل ما يتعمل مجلد تاني",
-  "ملف PDF المدمج بقى وعاء: الفاتورة اللي مش جواه بتتضاف لنفس الملف، واللي موجودة بالفعل بيتم عليها اختيار (لو الملف موجود): احتفظ بالاثنين أو استبدل أو تخطَّ"
+  "سطور مراحل بعد آخر مجلد: «جاري كتابة التقرير...» ثم «تم كتابة التقرير.» فالتوقف يعرّف نفسه بدل أن يبدو كتعليق",
+  "سطر مراقب في السجل عندما تتوقف النافذة نفسها عن الاستجابة أكثر من ثانيتين، ومعه آخر سطر من الأداة",
+  "فحص مجلد الحفظ وكتابة الإعدادات بعد التشغيل أصبحا خارج خيط النافذة",
+  "التقارير تُكتب باسم مؤقت ثم تُعاد تسميتها، فلا يبقى تقرير نصف مكتوب إذا توقف البرنامج أو أُغلق"
  ],
  "notes_en": [
-  "Folder per invoice: an existing folder is reused and the new copy gets _2 inside it, instead of a second folder being created",
-  "The combined PDF is now a container: an invoice that is not inside it is added to the same file, and one that is already inside follows the If-the-file-already-exists option (keep both, replace or skip)"
+  "Phase lines after the last folder: \"Writing the report...\" then \"Report written.\", so a stall names itself instead of looking like a hang",
+  "A watchdog line in the log when the window itself stops responding for more than two seconds, naming the tool's last line",
+  "The output-folder check and the settings write after a run now happen off the window thread",
+  "Reports are written under a temporary name and renamed, so a stall or a kill can never leave a half-written report"
  ],
- "released_at": "2026-12-07T08:01:47Z",
+ "released_at": "2026-12-07T08:18:51Z",
  "schema": 1,
  "schema_migration": false,
- "version": "4.1.6"
+ "version": "4.1.7"
 }
