@@ -1,0 +1,596 @@
+{
+ "big": false,
+ "build_number": 40106,
+ "deleted": [],
+ "delta": {
+  "sha256": "937d1ddd6911933559975c2906a21ae53c99e78cef2aad2e4fbcbc55d4404019",
+  "size": 12163,
+  "url": "https://github.com/heem07/worksuite-updates/releases/download/v4.1.6/3-WorkSuite_delta_4.1.6.zip"
+ },
+ "expires": "2027-12-07T08:01:47Z",
+ "files": [
+  {
+   "path": "ANTIVIRUS_AR.txt",
+   "sha256": "a83bf93014d7eaa9cce585dd5c3c4792e0599636026933bfd9510e4194f559cb",
+   "size": 2208
+  },
+  {
+   "path": "README_3.3.0_AR.md",
+   "sha256": "573df3a4cc6d3821c3432c69e25dbfa55e81aa7cf53768c3452a93f42ce40902",
+   "size": 13153
+  },
+  {
+   "path": "README_AR.md",
+   "sha256": "dfb096b55b4dd33078dc8355afa18e5ddfbb3e8256fe0d1677bd9b44bc44e4c5",
+   "size": 23725
+  },
+  {
+   "path": "README_UPDATE_AR.md",
+   "sha256": "efc7048876ad2ece55c8a49ba7fc35c3f7c51399badab6fadb2cc0146a4b24b9",
+   "size": 1490
+  },
+  {
+   "path": "app.py",
+   "sha256": "f00b9e796c7bcf37326287587183fbb08d34339a9507c8714a6b64fa19cdc2e8",
+   "size": 2661
+  },
+  {
+   "path": "core/__init__.py",
+   "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+   "size": 0
+  },
+  {
+   "path": "core/asciitemp.py",
+   "sha256": "5c2117c0c9e54ac71226bec0644d423f04453b6e34c3275f035705485400d761",
+   "size": 4895
+  },
+  {
+   "path": "core/audit.py",
+   "sha256": "9e211441266033a7630228af8a59d6a3672c0eb0111abed7f63a0d48ade2c043",
+   "size": 7548
+  },
+  {
+   "path": "core/clipboard_table.py",
+   "sha256": "4851d9c31b51fe5fc4a26346456925d758bb21c0efa9b031ba3a9daa4f448509",
+   "size": 718
+  },
+  {
+   "path": "core/colcorrect.py",
+   "sha256": "2e597338534b47cb358d583296444e2a9ca1aaa5f8992effa886d2e402461ac1",
+   "size": 9183
+  },
+  {
+   "path": "core/colsyn.py",
+   "sha256": "bcd7db64bb212d8deb90b95b4ff237380b3e5a28b1b07efd66b97b05a70b277f",
+   "size": 2133
+  },
+  {
+   "path": "core/cpu.py",
+   "sha256": "35eead02d67a2b34e45e148414576f71c8ef6040faf29c85cc24317f61e9a41a",
+   "size": 1192
+  },
+  {
+   "path": "core/crashlog.py",
+   "sha256": "92092aaddc2715793090de3ba11bae147ddf9aa3a211f35a3cc9979a2ef13b59",
+   "size": 1808
+  },
+  {
+   "path": "core/digits.py",
+   "sha256": "3657b6a465f5b47635b763c9fecc2a58d718d7afe204811fd14fa8849900b810",
+   "size": 487
+  },
+  {
+   "path": "core/extargs.py",
+   "sha256": "d446333a43504d456610e6b66192077c11543656c0ef1f8f2cfc0f9ee0ec51f1",
+   "size": 3257
+  },
+  {
+   "path": "core/flat_update.py",
+   "sha256": "d42d03b0c65861e89b4fae23792122df2fa4d3a39f46fafb788832a137f0bfbb",
+   "size": 18518
+  },
+  {
+   "path": "core/friendly.py",
+   "sha256": "8f5aed8c6635109338a17a43f69434f27ea5800c4250936ddae1adabfa2ef1ee",
+   "size": 3155
+  },
+  {
+   "path": "core/history.py",
+   "sha256": "9510883962a1b7a6b6f110f0156ac42b7e91ce62303a7eb48f643a9f6aec7495",
+   "size": 1476
+  },
+  {
+   "path": "core/i18n.py",
+   "sha256": "ae3a72327264d3bd1820190bed0770d38824cefecd61cede16be8c563698e26f",
+   "size": 7935
+  },
+  {
+   "path": "core/isolated.py",
+   "sha256": "55ed0772c89c697fce9c44a962d156fe37b104b23a6fa5c1b9df3a40258e5db7",
+   "size": 9896
+  },
+  {
+   "path": "core/jobqueue.py",
+   "sha256": "100b0100e60d20f90b98fcf5bf4fd20320c0b9e97ef3c44670623129678c55bb",
+   "size": 2096
+  },
+  {
+   "path": "core/labels.py",
+   "sha256": "7e519d27d3809a167f11e2a0aaad590c27e57eeef9e3b512ad1c6c8bf1a6dc05",
+   "size": 2640
+  },
+  {
+   "path": "core/labels_default.txt",
+   "sha256": "68587d42f05502727fdc90f49b93bcea4989e4310038eb34cbcbb94d64269d6b",
+   "size": 2979
+  },
+  {
+   "path": "core/layoutprofile.py",
+   "sha256": "122c1783df5d30cbba1f57c44c97266ea45f803a782535867814b9c07b03208f",
+   "size": 5204
+  },
+  {
+   "path": "core/logbus.py",
+   "sha256": "4a9705cc556beb4f65b98882168568a2d9fb89a573e6a693ba08aa7cfc9e78ec",
+   "size": 362
+  },
+  {
+   "path": "core/namecheck.py",
+   "sha256": "2ba95973c7108d1b3e9b96e241ed09f884a801780c85bda57fca2691f9181481",
+   "size": 54267
+  },
+  {
+   "path": "core/normalize.py",
+   "sha256": "e9692240017bb8eb58396c904c94577709b5a4cb09b71d09332fc5dd9d6b1a74",
+   "size": 1746
+  },
+  {
+   "path": "core/numlen.py",
+   "sha256": "d107bab3e8501e77c90ae59581c236b82d2e06d52ff16ad3a438f548d1ff31a0",
+   "size": 1074
+  },
+  {
+   "path": "core/ocr_budget.py",
+   "sha256": "cf4eef473c55c21d3c6716917144b94d75df2710c6415fd7bf9f70a397d8fc9a",
+   "size": 2792
+  },
+  {
+   "path": "core/outputs.py",
+   "sha256": "8495ebfa609459f6653c51b7ffd2da165f56d07d37cb09307ca878f9ac8fdbaf",
+   "size": 12571
+  },
+  {
+   "path": "core/pdfservice.py",
+   "sha256": "1a9ab2dc6131db2a9b68f8345d3673e6457db89d2ef2897bbfcb55eba19980e7",
+   "size": 6686
+  },
+  {
+   "path": "core/portable.py",
+   "sha256": "f0d2953595360e4622c74f871367f5f06880f3a38b802af6d3b971822f83e065",
+   "size": 10020
+  },
+  {
+   "path": "core/profile.py",
+   "sha256": "171da429bf6f32ba63206f8b2225ecfc841fdb36a1341730a20b7c7fb84817d0",
+   "size": 15316
+  },
+  {
+   "path": "core/pyside_guard.py",
+   "sha256": "7962f596f92047ee8009b8497e3a759dc299d3292f04785edc2c3b96ba6a0b48",
+   "size": 596
+  },
+  {
+   "path": "core/runlog.py",
+   "sha256": "f632cabb2f56ca7c22f822f068f759d936e488a559257513f83563f4c45d61e2",
+   "size": 3563
+  },
+  {
+   "path": "core/runreport.py",
+   "sha256": "e28736d5ec0af4a5abac07c8fe4b4569eb0befba8d61b56d17fbc3eacdb772f7",
+   "size": 5235
+  },
+  {
+   "path": "core/selftest.py",
+   "sha256": "3b87dd07cd0d6201b60eb8b372d70a99be7f137de659b1c5bf42a3e22a961cf1",
+   "size": 4036
+  },
+  {
+   "path": "core/semchecks.py",
+   "sha256": "edebe773b3575d037caa90b2a07e931e30b247f1d189c0f6dcc0fafb4ae9794b",
+   "size": 14161
+  },
+  {
+   "path": "core/settings.py",
+   "sha256": "3672ea461867c4421aba6bcc037b474141e8bf1d7218daef66e977c2034d3a20",
+   "size": 3721
+  },
+  {
+   "path": "core/templates.py",
+   "sha256": "113896549364361eb368e1e97cf588a9074af30bf5e412c9f8aed726538de9dd",
+   "size": 1512
+  },
+  {
+   "path": "core/totals.py",
+   "sha256": "b635b57d3b06066e9293479a76eb1a85cee87fb0be8d6b21c1e54b93ddfe116c",
+   "size": 494
+  },
+  {
+   "path": "core/updater.py",
+   "sha256": "007308a3d4662ecd93348dc9dfd35c2f7080227946dc223086d6c3279399a2d6",
+   "size": 24626
+  },
+  {
+   "path": "core/validate.py",
+   "sha256": "33e2cf55a5b1a04df35ef9d12c95d479e168b63394e5658c5633a8027aa008b1",
+   "size": 1624
+  },
+  {
+   "path": "core/xlformat.py",
+   "sha256": "1c34a1ff710293da694d7d5f9bf3d290a4364a39d081881630664f645456bb8b",
+   "size": 20643
+  },
+  {
+   "path": "core/xmlsafe.py",
+   "sha256": "9b8f62df7e1a3a1344a9d23e44a65786765a1c9dd3a4cbcae0bd7a59006e9bb2",
+   "size": 3919
+  },
+  {
+   "path": "engines/__init__.py",
+   "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+   "size": 0
+  },
+  {
+   "path": "engines/app_paths.py",
+   "sha256": "06d1d0f0e6684b9c1769d5fa52dd6fc1853d68b97770cb53e528a5383018fedd",
+   "size": 1287
+  },
+  {
+   "path": "engines/app_version.py",
+   "sha256": "d58b6db6a76ae2c546aa158adac85436b5a67d6bf46e4b9c5f3b92164ddfe29e",
+   "size": 250
+  },
+  {
+   "path": "engines/arith_checks.py",
+   "sha256": "b7e0a8f56c1cf2faf4bca5326f810451dbca6e9640aa0e2e9b8c71e7aed12dd9",
+   "size": 9731
+  },
+  {
+   "path": "engines/assets/lbl_invoice_no.png",
+   "sha256": "2e1836d0733252bae95f565a88f91354be165c3e544be6ffd900ee08973a094f",
+   "size": 2424
+  },
+  {
+   "path": "engines/barcode_core.py",
+   "sha256": "67510be7da269d89faebfec86e1e07f4cbb0371ceea3c5b3c50e638f33f285a3",
+   "size": 9993
+  },
+  {
+   "path": "engines/batch_engine.py",
+   "sha256": "34e205dcc71e0b9d4e41feb8c70694354e0bc3de485fe15e7fb6ceccee014d09",
+   "size": 16450
+  },
+  {
+   "path": "engines/beneficiaries.txt",
+   "sha256": "7ff6ef48f690f03e23e85c751957f0e29d52729238296f2f2d0b51448335d878",
+   "size": 197
+  },
+  {
+   "path": "engines/combiner_engine.py",
+   "sha256": "3e27029e36bd81b02a48ea439b8cc3511f443cb264a3149415bef38559237ed9",
+   "size": 41066
+  },
+  {
+   "path": "engines/convert_worker.py",
+   "sha256": "f05842494b4b7812190f8c0988a4f56657f62b564b90f695205de0841247f1f8",
+   "size": 2986
+  },
+  {
+   "path": "engines/deliverynote_engine.py",
+   "sha256": "f4830f692d4f37df7c000f5401ff5ad038a6ca24e366d4b9286de3879586fa9b",
+   "size": 72631
+  },
+  {
+   "path": "engines/dn_codes.py",
+   "sha256": "a4d7d59256c35ce682c07d6bbb8df1d872deb91b51927f1f2ea98a02344c1bd4",
+   "size": 1927
+  },
+  {
+   "path": "engines/dn_items.py",
+   "sha256": "a5110e858f3c44b1f7e91cebc882f9cd54b90a0d9908745b45bd2514110076e1",
+   "size": 4401
+  },
+  {
+   "path": "engines/dn_scan_items.py",
+   "sha256": "65896267402c9f0b7d68065ef6fc79a20320e0ecf4fd97073ff990acc889d0ae",
+   "size": 10946
+  },
+  {
+   "path": "engines/firstpage_engine.py",
+   "sha256": "8b63666b3ff2a3f1ff3d490e5302aee710f3e78888268d3c51dbd3cbda55ca16",
+   "size": 16136
+  },
+  {
+   "path": "engines/invoice_engine.py",
+   "sha256": "b87098a105b2b7da58e4353b3bd01fe025225d2a81665a009ada2ab64da2620d",
+   "size": 26834
+  },
+  {
+   "path": "engines/merge_engine.py",
+   "sha256": "b1eb4051ec548cec575ce45b675ff374ccbf46ab7ebddcb74df930ecafd3e8be",
+   "size": 21636
+  },
+  {
+   "path": "engines/mizan_engine.py",
+   "sha256": "6dd666604dd2255fd5e4af441f893e3f1a629829c44589e023498359c7e49c7e",
+   "size": 17404
+  },
+  {
+   "path": "engines/nameaudit_engine.py",
+   "sha256": "3006d6065e2151dfa37a759085fdd25ae4ffbaccfd4459d3470973bb6da957c6",
+   "size": 32208
+  },
+  {
+   "path": "engines/namer_engine.py",
+   "sha256": "4877d2a469fa47774997feef5cfbfb11bc442e4471cc7f1b9b3bfddf5a6a6652",
+   "size": 42218
+  },
+  {
+   "path": "engines/naming_core.py",
+   "sha256": "53104771de1cf52363391a869402fe697fc3660ebb9d02b9d27902aaed6944b3",
+   "size": 47557
+  },
+  {
+   "path": "engines/naming_engine.py",
+   "sha256": "33bff1d4b95e85320eb85b38c45077e402cce6432efc33c597bb8210eaf2d698",
+   "size": 57998
+  },
+  {
+   "path": "engines/naming_label.py",
+   "sha256": "2335a6c348af05c46e5bb69008a65ffa74ed4bdc49a16612eea2e3b6a364eebc",
+   "size": 14148
+  },
+  {
+   "path": "engines/ocr_core.py",
+   "sha256": "bc55525862c02393271839133c745bf694cfb5c5ee568515e730e4fef5a6a79e",
+   "size": 11061
+  },
+  {
+   "path": "engines/orient_engine.py",
+   "sha256": "528fb7ec78af5444bb040c66f6b61ec22926b4c38174b4decde46c8271394eb4",
+   "size": 29663
+  },
+  {
+   "path": "engines/pdfimg_engine.py",
+   "sha256": "0fdb3ad173d2f645e2e6fbf69056aa15f4524ba37bc7a3b307016e68590e18e8",
+   "size": 3941
+  },
+  {
+   "path": "engines/pdfword_engine.py",
+   "sha256": "3d10a2e12a01804d4e969ccbbef9f0f843824bb3da21bc94f60b73c9b80e1357",
+   "size": 20968
+  },
+  {
+   "path": "engines/pdfx_book.py",
+   "sha256": "63861409f03efd74df332cab2df46d1f1a6c621cd6a65ac0fe3d9cb2765c5bf5",
+   "size": 12575
+  },
+  {
+   "path": "engines/pdfx_engine.py",
+   "sha256": "33aabb2d181cb6c0612b8e38769338f7f7a367c653a275e7838888a23186d2ba",
+   "size": 27277
+  },
+  {
+   "path": "engines/pdfx_extract.py",
+   "sha256": "cba255aabdf1123a0415815e5562fab24751530815f8ae3a23ae16e2a6f6493f",
+   "size": 11912
+  },
+  {
+   "path": "engines/pdfx_grid.py",
+   "sha256": "5f49315bd5bb77cd798dad8689aced6eb44bd326a75334210d391cd802208263",
+   "size": 13027
+  },
+  {
+   "path": "engines/pdfx_merged.py",
+   "sha256": "51b938030cfddf9d9036d01f35c5d6af359453277321188f5d1d0a454488a74b",
+   "size": 2195
+  },
+  {
+   "path": "engines/pdfx_ocr.py",
+   "sha256": "c139882e7d53562d80f6a12bcde64a49510313a5abfd225cc4d54087534f8ff1",
+   "size": 4639
+  },
+  {
+   "path": "engines/pdfx_purchase.py",
+   "sha256": "81d00ba402483a4bb9be5400e768e0680b01721f8f66d002403bec69138b0e2a",
+   "size": 11391
+  },
+  {
+   "path": "engines/pdfx_safety.py",
+   "sha256": "e8ffe34c7adcb1a4a23da1af9f4a790a87b316c5025abb578b4316cd012852bc",
+   "size": 5372
+  },
+  {
+   "path": "engines/pdfx_second.py",
+   "sha256": "eadda89323d2599fb91c66d14d7db55e5b93e1162a6732565d6b86415b45e118",
+   "size": 5010
+  },
+  {
+   "path": "engines/pdfx_statement.py",
+   "sha256": "215f366b0bbcc2cd125aa8f19719f1ad336dc44d81f9433a651cd098af5bca74",
+   "size": 48183
+  },
+  {
+   "path": "engines/pdfx_supply.py",
+   "sha256": "a4e8cb5fd22a448cc19b2362ae324ced847fa307f27457ac42a6e2045c22dc16",
+   "size": 26118
+  },
+  {
+   "path": "engines/pdfx_table.py",
+   "sha256": "fe328bcc112fb0634f10f18b6d81d9b482efc315135217b953e4e89de26b9dad",
+   "size": 12788
+  },
+  {
+   "path": "engines/permit_engine.py",
+   "sha256": "f6548d2d607da50095ea569608abc965bc628e9ec00b0d4b896fc1c089cc4a39",
+   "size": 21910
+  },
+  {
+   "path": "engines/printed_check.py",
+   "sha256": "252154860043dcc2a15e4dc2ffed1217a80409174b8f98dec4293704fbfb684d",
+   "size": 8250
+  },
+  {
+   "path": "engines/rotate_engine.py",
+   "sha256": "a39e8943bf880bf0f320f3ef484ce1e16daa348a8ff0c66c4d725e4c6fbf42f6",
+   "size": 24292
+  },
+  {
+   "path": "engines/scan_ocr.py",
+   "sha256": "6ce42c98c72b7f51176a88dd8ccd79401e60c69cbe6303dc9f0f3feae9394664",
+   "size": 2631
+  },
+  {
+   "path": "engines/searchindex_engine.py",
+   "sha256": "73a6a79a05c82c9ad7c507d1eee67cbcc4944e360eb587a8d8546bfb5c0ebb9a",
+   "size": 21297
+  },
+  {
+   "path": "engines/searchmake_engine.py",
+   "sha256": "ebf71239356073099f67b707afbaa08db4aa5043b4baa520382ffc2bda2dc0ec",
+   "size": 18869
+  },
+  {
+   "path": "engines/splitter_engine.py",
+   "sha256": "0bb7a8ec8e0a6779b04135ad6f829de4ad3100c293eb23ad0a9873a61ba6a9a5",
+   "size": 19056
+  },
+  {
+   "path": "engines/unread_export.py",
+   "sha256": "f56397f08a9fe58f62434df5cd4d8635c4913c3711d89d7131e65adf8aac4a5d",
+   "size": 12090
+  },
+  {
+   "path": "engines/xlcompare_engine.py",
+   "sha256": "31c57c08e2ffecc2b29526d324864bba033d0322ff20d2520f1d59868793672a",
+   "size": 67025
+  },
+  {
+   "path": "engines/xltune_engine.py",
+   "sha256": "7bd538394ceda9e4a47df2011be7c045f3cf0c145c830bb482966f9de01e3952",
+   "size": 24448
+  },
+  {
+   "path": "launcher/boot.py",
+   "sha256": "4d9841f903981bdfd87ceb232d0fd3625d5faf42639f0be84c8260f27056748c",
+   "size": 9443
+  },
+  {
+   "path": "requirements.txt",
+   "sha256": "922b83fb3ff2db4f3f33ff0a94f22334cf24033b303f8d3fd76b5ba9cac23f6b",
+   "size": 343
+  },
+  {
+   "path": "ui/__init__.py",
+   "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+   "size": 0
+  },
+  {
+   "path": "ui/colcorrect_dialog.py",
+   "sha256": "ed62a5d9f4321a4718ef91e87af7a7ed5bb216970f0962b7fe9179015ee2b6ba",
+   "size": 9479
+  },
+  {
+   "path": "ui/colmap_dialog.py",
+   "sha256": "dc543751054735c70bd751651ea49a136024b0c96d438714c378d2de8b875095",
+   "size": 5147
+  },
+  {
+   "path": "ui/diffview.py",
+   "sha256": "9985ba87cebdd56b19639e60b2b93929f5ebcf1b5bfe45d4f64e7c918d37a1f8",
+   "size": 10374
+  },
+  {
+   "path": "ui/icons.py",
+   "sha256": "5753f837c3577e9f03d6c92a42ba61097438dba87279153d5df47ffc849abcb8",
+   "size": 3845
+  },
+  {
+   "path": "ui/main_window.py",
+   "sha256": "3fd2fc46c2d12868aec635725e62fb148bacef9c7e0391576dab3ebd8486976f",
+   "size": 19673
+  },
+  {
+   "path": "ui/queue_view.py",
+   "sha256": "002c0d4ce04264c1175728e0401b333cef0829fe26ae32cdd8992a97e2ca35e4",
+   "size": 6693
+  },
+  {
+   "path": "ui/results.py",
+   "sha256": "6c07f9b44107fd742a8bef89a7315262269ac2c090527a69c15d96b86e502894",
+   "size": 15974
+  },
+  {
+   "path": "ui/review_dialog.py",
+   "sha256": "0669381c11cba7205f0c30077fd03a024235e31c78d4a83e27df33855c2cdae4",
+   "size": 7327
+  },
+  {
+   "path": "ui/sheetpair_dialog.py",
+   "sha256": "6810a3817504d3eeed955dbaefd1dc47c7c57ac06d135226f26b5ff25ab52062",
+   "size": 6178
+  },
+  {
+   "path": "ui/summaryview.py",
+   "sha256": "16cac41a86fb0c80e1518bbf68ab2925bcff66f933df8888d99ad163cf336f9c",
+   "size": 3205
+  },
+  {
+   "path": "ui/theme.py",
+   "sha256": "5dc4bdfec3e56600e23a6e7843764156654baa85772f833a06a1e9be8c38d6a6",
+   "size": 7951
+  },
+  {
+   "path": "ui/tools.py",
+   "sha256": "9546125bd997cab0ea5c6ea54021b90c6d58eac3291486870713d2454b993840",
+   "size": 81467
+  },
+  {
+   "path": "ui/unread_export_dialog.py",
+   "sha256": "b754b55f0197e24583285c5c6385163f32f9a0a7f934c41aaa742c60d08bfb14",
+   "size": 9651
+  },
+  {
+   "path": "ui/update_dialog.py",
+   "sha256": "71355106ca445d7459271c5448cad83f1e1055ac7879cf8c57f1747623a01cce",
+   "size": 38970
+  },
+  {
+   "path": "ui/wheelfilter.py",
+   "sha256": "3a5ae4f74156ffc136ffb6fbfdcfb0594dd49a1e014cb865b414bc84dc9406ba",
+   "size": 1739
+  },
+  {
+   "path": "ui/widgets.py",
+   "sha256": "721228e238310e5c3462a26ecef576b35380d53d99d937daa8d3cbc105d04f82",
+   "size": 56023
+  },
+  {
+   "path": "update_config.json",
+   "sha256": "be73c35112a0bad8cd566bc9cefe5d6580f528e1e2326c7932f02976ed4fcd28",
+   "size": 87
+  }
+ ],
+ "min_allowed_build": 0,
+ "notes_ar": [
+  "مجلد لكل فاتورة: لو المجلد موجود بيتم استخدامه تاني، والنسخة الجديدة بتاخد _2 جواه بدل ما يتعمل مجلد تاني",
+  "ملف PDF المدمج بقى وعاء: الفاتورة اللي مش جواه بتتضاف لنفس الملف، واللي موجودة بالفعل بيتم عليها اختيار (لو الملف موجود): احتفظ بالاثنين أو استبدل أو تخطَّ"
+ ],
+ "notes_en": [
+  "Folder per invoice: an existing folder is reused and the new copy gets _2 inside it, instead of a second folder being created",
+  "The combined PDF is now a container: an invoice that is not inside it is added to the same file, and one that is already inside follows the If-the-file-already-exists option (keep both, replace or skip)"
+ ],
+ "released_at": "2026-12-07T08:01:47Z",
+ "schema": 1,
+ "schema_migration": false,
+ "version": "4.1.6"
+}
