@@ -1,13 +1,13 @@
 {
  "big": false,
- "build_number": 40108,
+ "build_number": 40109,
  "deleted": [],
  "delta": {
-  "sha256": "d92e06e397172d1b6a9ffb595b53ea52cff7e941caae49d5918665824dc48afd",
-  "size": 17044,
-  "url": "https://github.com/heem07/worksuite-updates/releases/download/v4.1.8/WorkSuite_delta_4.1.8.zip"
+  "sha256": "51dc2490a4b0a9c8dd96b36351af2dbff25fc791ae305a7720fd601ef9f1f16d",
+  "size": 17329,
+  "url": "https://github.com/heem07/worksuite-updates/releases/download/v4.1.9/WorkSuite_delta_4.1.9.zip"
  },
- "expires": "2027-12-08T06:38:05Z",
+ "expires": "2027-12-08T07:08:51Z",
  "files": [
   {
    "path": "ANTIVIRUS_AR.txt",
@@ -246,7 +246,7 @@
   },
   {
    "path": "engines/app_version.py",
-   "sha256": "d751a45b5b6a4bb77be7839f11f32754b1cb017db65ea4e07d0a436a76239f2a",
+   "sha256": "d9350a2b24c17ee0dc6a6caeb8090929353e47f681ebad2a4fa71cbd251409b4",
    "size": 250
   },
   {
@@ -571,8 +571,8 @@
   },
   {
    "path": "ui/widgets.py",
-   "sha256": "ce7d1dd25e792bca033e603fea53e546849ae6709281a95f6a1762bc59c86045",
-   "size": 58170
+   "sha256": "0b434eea5608c0ae8be513edb7ae489001cb0b29440b51e57b68afc1b3750a2b",
+   "size": 59517
   },
   {
    "path": "update_config.json",
@@ -582,13 +582,13 @@
  ],
  "min_allowed_build": 0,
  "notes_ar": [
-  "القوائم المنسدلة تفتح في نفس المكان كل مرة: اختيار خيار من أسفل القائمة ما بقاش بيرفع القائمة فوق الحقل اللي قبلها، فالاختيارات اللي فوق تفضل ظاهرة"
+  "القائمة المنسدلة بقت ثابتة في مكانها: اختيار خيار تاني مش بيحرّك القائمة لأعلى، فكل الاختيارات اللي فوق واللي تحت تفضل ظاهرة"
  ],
  "notes_en": [
-  "Dropdowns open in the same place every time: choosing an option from lower down no longer lifts the list over the field above the control, so the options above stay visible"
+  "The dropdown stays exactly where it opens: picking another option no longer shifts the list upward, so every option above and below stays visible"
  ],
- "released_at": "2026-12-08T06:38:05Z",
+ "released_at": "2026-12-08T07:08:51Z",
  "schema": 1,
  "schema_migration": false,
- "version": "4.1.8"
+ "version": "4.1.9"
 }
