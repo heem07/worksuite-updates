@@ -1,13 +1,13 @@
 {
  "big": false,
- "build_number": 40109,
+ "build_number": 40110,
  "deleted": [],
  "delta": {
-  "sha256": "51dc2490a4b0a9c8dd96b36351af2dbff25fc791ae305a7720fd601ef9f1f16d",
-  "size": 17329,
-  "url": "https://github.com/heem07/worksuite-updates/releases/download/v4.1.9/WorkSuite_delta_4.1.9.zip"
+  "sha256": "1372c55e97849113a3705899f89906c36a541da4545d85373fa674f999b0af5b",
+  "size": 46571,
+  "url": "https://github.com/heem07/worksuite-updates/releases/download/v4.1.10/WorkSuite_delta_4.1.10.zip"
  },
- "expires": "2027-12-08T07:08:51Z",
+ "expires": "2027-12-08T07:17:45Z",
  "files": [
   {
    "path": "ANTIVIRUS_AR.txt",
@@ -246,8 +246,8 @@
   },
   {
    "path": "engines/app_version.py",
-   "sha256": "d9350a2b24c17ee0dc6a6caeb8090929353e47f681ebad2a4fa71cbd251409b4",
-   "size": 250
+   "sha256": "ca789066f6b04182e722a080bd2c34312739c223479bfb8ff3ad91c0a01b462c",
+   "size": 251
   },
   {
    "path": "engines/arith_checks.py",
@@ -496,18 +496,18 @@
   },
   {
    "path": "ui/colcorrect_dialog.py",
-   "sha256": "ed62a5d9f4321a4718ef91e87af7a7ed5bb216970f0962b7fe9179015ee2b6ba",
-   "size": 9479
+   "sha256": "3e6f2d1214cd4d08733ec3ad15ae3419de27b14aca7872901cf28f4aa9d2661d",
+   "size": 9526
   },
   {
    "path": "ui/colmap_dialog.py",
-   "sha256": "dc543751054735c70bd751651ea49a136024b0c96d438714c378d2de8b875095",
-   "size": 5147
+   "sha256": "78036cabc44678515c09c5e7c5db85f9602fb5157a91413f516e7bb0131e3607",
+   "size": 5206
   },
   {
    "path": "ui/diffview.py",
-   "sha256": "9985ba87cebdd56b19639e60b2b93929f5ebcf1b5bfe45d4f64e7c918d37a1f8",
-   "size": 10374
+   "sha256": "d7f1aeb1297fe481550c0b9df30b70b8b3879caae779938d1c3dc6b5ffb40b9d",
+   "size": 10421
   },
   {
    "path": "ui/icons.py",
@@ -526,8 +526,8 @@
   },
   {
    "path": "ui/results.py",
-   "sha256": "6c07f9b44107fd742a8bef89a7315262269ac2c090527a69c15d96b86e502894",
-   "size": 15974
+   "sha256": "69efec471df4f7cc0dae5ee34d2c0ad0d5048388dafa49795c9e6d4b92842e9e",
+   "size": 16105
   },
   {
    "path": "ui/review_dialog.py",
@@ -536,8 +536,8 @@
   },
   {
    "path": "ui/sheetpair_dialog.py",
-   "sha256": "6810a3817504d3eeed955dbaefd1dc47c7c57ac06d135226f26b5ff25ab52062",
-   "size": 6178
+   "sha256": "3d49803253d61e25f299e966e61b4abd49209d338184723bf7a5fd602c06673e",
+   "size": 6225
   },
   {
    "path": "ui/summaryview.py",
@@ -561,8 +561,8 @@
   },
   {
    "path": "ui/update_dialog.py",
-   "sha256": "71355106ca445d7459271c5448cad83f1e1055ac7879cf8c57f1747623a01cce",
-   "size": 38970
+   "sha256": "eb42806aa200b247d0b437a35843eeb07d89966b7ff629c77b54c572fd00cc95",
+   "size": 39013
   },
   {
    "path": "ui/wheelfilter.py",
@@ -571,8 +571,8 @@
   },
   {
    "path": "ui/widgets.py",
-   "sha256": "0b434eea5608c0ae8be513edb7ae489001cb0b29440b51e57b68afc1b3750a2b",
-   "size": 59517
+   "sha256": "ccb98ffb8b738489180ee036c250b9dbdf96a41ce3dce1e5cc3f85e267314c23",
+   "size": 61213
   },
   {
    "path": "update_config.json",
@@ -582,13 +582,15 @@
  ],
  "min_allowed_build": 0,
  "notes_ar": [
-  "القائمة المنسدلة بقت ثابتة في مكانها: اختيار خيار تاني مش بيحرّك القائمة لأعلى، فكل الاختيارات اللي فوق واللي تحت تفضل ظاهرة"
+  "القوائم المنسدلة بتفتح والقائمة كلها ظاهرة من أول اختيار، مهما كان الاختيار المحدد، وتفضل في مكانها بعد الاختيار",
+  "وقوائم الحوارات جوه البرنامج اتصلحت بنفس الطريقة"
  ],
  "notes_en": [
-  "The dropdown stays exactly where it opens: picking another option no longer shifts the list upward, so every option above and below stays visible"
+  "Dropdown lists open showing every option from the first one, whichever option is selected, and stay in place through the choice",
+  "The dropdowns inside the program's dialogs got the same fix"
  ],
- "released_at": "2026-12-08T07:08:51Z",
+ "released_at": "2026-12-08T07:17:45Z",
  "schema": 1,
  "schema_migration": false,
- "version": "4.1.9"
+ "version": "4.1.10"
 }
