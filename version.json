@@ -1,13 +1,13 @@
 {
  "big": false,
- "build_number": 40118,
+ "build_number": 40119,
  "deleted": [],
  "delta": {
-  "sha256": "be543300101f25f6cb5d6a168a71ab760816d89d408d05647616a3881821eea2",
-  "size": 254553,
-  "url": "https://github.com/heem07/worksuite-updates/releases/download/v4.1.18/WorkSuite_delta_4.1.18.zip"
+  "sha256": "6e72b9aa054868f1d63c71ab5f74eb5acfcc08149afcd7c70180fe3878dd494f",
+  "size": 254152,
+  "url": "https://github.com/heem07/worksuite-updates/releases/download/v4.1.19/WorkSuite_delta_4.1.19.zip"
  },
- "expires": "2027-12-08T13:59:01Z",
+ "expires": "2027-12-08T14:08:14Z",
  "files": [
   {
    "path": "ANTIVIRUS_AR.txt",
@@ -251,7 +251,7 @@
   },
   {
    "path": "engines/app_version.py",
-   "sha256": "f5b2e9f10dfda223b86d80b948b00ad86d630374720ca6ec5b0427f08e8ed0d3",
+   "sha256": "364518a504b97f0d7ff921afb5c437f9d365771b67f2e1ffc1f725361e2fc61a",
    "size": 251
   },
   {
@@ -281,8 +281,8 @@
   },
   {
    "path": "engines/combiner_engine.py",
-   "sha256": "903fd1cab9fdedfed633d3942c8093bce4265f6abc6fab2cfb0a9258534b22cd",
-   "size": 43817
+   "sha256": "eb17524d36f6f5ec75d719281972d6d8f91c3959de7f282bdc7f0ebe998c2335",
+   "size": 43877
   },
   {
    "path": "engines/convert_worker.py",
@@ -556,8 +556,8 @@
   },
   {
    "path": "ui/tools.py",
-   "sha256": "765838fa1d56a98071e642cd270e76885164ef5dc38eeb2867b475f3e14c449d",
-   "size": 82384
+   "sha256": "7a70805a48e5c189b86b705593cac4d8e55c76e57bb0b2413fd9d854fad0dc56",
+   "size": 82048
   },
   {
    "path": "ui/unread_export_dialog.py",
@@ -576,8 +576,8 @@
   },
   {
    "path": "ui/widgets.py",
-   "sha256": "9ca399dfee473d98e14e837ae4536a3aab31315a147ff5bf555dbd063da8ca3c",
-   "size": 64846
+   "sha256": "637cc9ba5294d38c488686102503a10da374c8441068d74cd73ceebd89224115",
+   "size": 63485
   },
   {
    "path": "update_config.json",
@@ -587,21 +587,17 @@
  ],
  "min_allowed_build": 0,
  "notes_ar": [
-  "الترقيم بقى خيارين منفصلين في «بحث ودمج»: «ترقيم الفولدرات والـ PDF (01_ ، 02_ ...)» و«ترقيم الفواتير جوه الفولدرات (01_ ، 02_ ...)» — تقدر تعلّم واحدة وتسيب التانية",
-  "الخيار التاني بيظهر بس لما الشغل هيعمل فولدرات: فولدر لكل فاتورة، أو «نسخ الملفات الموجودة» في فولدر",
-  "لو ترتيب الصفحات «طبيعي» والعلامة معلّمة، بيبان سطر صغير جنب الخانة يقول إن الترقيم الداخلي محتاج ترتيب القائمة، والترقيم بيتجاهل بهدوء من غير أي رسالة خطأ",
-  "الإعدادات القديمة بتترحّل لوحدها: الخيار القديم الواحد بقى الخيارين بنفس قيمته، واللوج بيقول كده مرة واحدة",
-  "فولدرات «نسخ الملفات الموجودة» بقت بتترقّم من جوه كمان لو العلامة معلّمة، ووضع «نسخ كما هي» بيترقّم على الملفات نفسها تحت مجلد المخرجات"
+  "الخيارين بقوا مستقلين تماماً: تقدر ترقّم الفواتير جوه الفولدرات والفولدرات نفسها تفضل بأسمائها، أو ترقّم الفولدرات والـ PDF والفواتير جوه الفولدرات تفضل بأسمائها، أو الاتنين مع بعض",
+  "الترقيم بقى مستقل عن ترتيب الصفحات كمان: العلامة معلّمة يعني ترقيم فعلاً، في ترتيب القائمة أو في الترتيب الطبيعي — والملاحظة الرمادية اللي كانت بتقول إن الترقيم مش هيعمل حاجة في الجولة دي اتشالت",
+  "وضع «نسخ كما هي» بيمشي على خانة الفولدرات والـ PDF زي ما هي، و«نسخ الملفات الموجودة» في فولدر بيمشي على خانة الفواتير جوه الفولدرات"
  ],
  "notes_en": [
-  "Numbering is now two separate ticks in Search & combine: Number the folders and the PDFs (01_, 02_ ...) and Number the invoices inside the folders (01_, 02_ ...) - you can tick one and leave the other",
-  "The second tick appears only when the run really makes folders: a folder per invoice, or copy the found files into a folder",
-  "In natural page order with the tick on, a small line beside the box says the inner numbering needs list order, and the numbering is skipped quietly with no error message",
-  "Old settings migrate on their own: the single old tick fills both, and the log says so once",
-  "Copy-found-files folders are numbered inside too when the tick is on, and copy as is numbers the files themselves under the output folder"
+  "The two switches are fully independent: number the invoices inside the folders while the folders keep their names, or number the folders and the PDFs while the files inside the folders keep their names, or both",
+  "Numbering no longer depends on the page order either: ticked means numbered, in list order and in natural order alike - the small grey note that said nothing would be numbered this run is gone",
+  "Copy as is follows the folders and PDFs switch, and copy the found files into a folder follows the invoices inside the folders switch"
  ],
- "released_at": "2026-12-08T13:59:01Z",
+ "released_at": "2026-12-08T14:08:14Z",
  "schema": 1,
  "schema_migration": false,
- "version": "4.1.18"
+ "version": "4.1.19"
 }
