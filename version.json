@@ -1,13 +1,13 @@
 {
  "big": false,
- "build_number": 40111,
+ "build_number": 40112,
  "deleted": [],
  "delta": {
-  "sha256": "ef98655b7dd977ad122f4cae2fbfe270f57c8f5e89312716233a54f77896fe18",
-  "size": 77046,
-  "url": "https://github.com/heem07/worksuite-updates/releases/download/v4.1.11/WorkSuite_delta_4.1.11.zip"
+  "sha256": "72a1dbdb3958149692ead0f6c9801f0b5654eb2e64217bd338b55938ef1d8cba",
+  "size": 88199,
+  "url": "https://github.com/heem07/worksuite-updates/releases/download/v4.1.12/WorkSuite_delta_4.1.12.zip"
  },
- "expires": "2027-12-08T07:26:25Z",
+ "expires": "2027-12-08T07:50:12Z",
  "files": [
   {
    "path": "ANTIVIRUS_AR.txt",
@@ -246,7 +246,7 @@
   },
   {
    "path": "engines/app_version.py",
-   "sha256": "796eb91aaa909f31ad9950c4cadfdcd705e06b0f3a23c5733fe70198f081d577",
+   "sha256": "f791753902bd72d591edb76060192ce4f747bf51403abe0090aeb9388aa7bd81",
    "size": 251
   },
   {
@@ -501,8 +501,8 @@
   },
   {
    "path": "ui/colmap_dialog.py",
-   "sha256": "78036cabc44678515c09c5e7c5db85f9602fb5157a91413f516e7bb0131e3607",
-   "size": 5206
+   "sha256": "4e53aa1f5fe8b709ecb9f7747c5dcab367a8ca77704a9a9a1f95ec4b7bd915e6",
+   "size": 5290
   },
   {
    "path": "ui/diffview.py",
@@ -526,28 +526,28 @@
   },
   {
    "path": "ui/results.py",
-   "sha256": "69efec471df4f7cc0dae5ee34d2c0ad0d5048388dafa49795c9e6d4b92842e9e",
-   "size": 16105
+   "sha256": "3974b114246f56ea952d3d89d74da93e346bcabcb2889e6b746d0cc226572ad0",
+   "size": 16385
   },
   {
    "path": "ui/review_dialog.py",
-   "sha256": "0669381c11cba7205f0c30077fd03a024235e31c78d4a83e27df33855c2cdae4",
-   "size": 7327
+   "sha256": "624cbb8e1a7aa18b161e26925362e321f7511f2007c6fd3071c0ce07bb70231b",
+   "size": 7357
   },
   {
    "path": "ui/sheetpair_dialog.py",
-   "sha256": "3d49803253d61e25f299e966e61b4abd49209d338184723bf7a5fd602c06673e",
-   "size": 6225
+   "sha256": "56019c927524898f5310c08d7238792e5ef909b7a784ab8a0e683699e9e580b8",
+   "size": 6332
   },
   {
    "path": "ui/summaryview.py",
-   "sha256": "16cac41a86fb0c80e1518bbf68ab2925bcff66f933df8888d99ad163cf336f9c",
-   "size": 3205
+   "sha256": "7a3e56c9828c48a9f78f1b3e5f13afa216da47feee2318b9370312f529d79b5d",
+   "size": 3345
   },
   {
    "path": "ui/theme.py",
-   "sha256": "5dc4bdfec3e56600e23a6e7843764156654baa85772f833a06a1e9be8c38d6a6",
-   "size": 7951
+   "sha256": "e34b73eb63ec48f1ab2e7a66eb4001a90c6bade7bcfccc9545e048f96ff56fb7",
+   "size": 8558
   },
   {
    "path": "ui/tools.py",
@@ -556,8 +556,8 @@
   },
   {
    "path": "ui/unread_export_dialog.py",
-   "sha256": "b754b55f0197e24583285c5c6385163f32f9a0a7f934c41aaa742c60d08bfb14",
-   "size": 9651
+   "sha256": "898bd2c3faf650044b75a2b72d7ca77fb8f8a848b84f3c6821aa45ef61d34b78",
+   "size": 9688
   },
   {
    "path": "ui/update_dialog.py",
@@ -571,8 +571,8 @@
   },
   {
    "path": "ui/widgets.py",
-   "sha256": "adf72d202c1b61b26fff173a77c78bc9e5c2905f1aadb6d68aca47dfe91ec62d",
-   "size": 61363
+   "sha256": "6a931dc28fe11395ec137e5e15531f33effbe8416c1ca458911ac4264c218ed0",
+   "size": 61349
   },
   {
    "path": "update_config.json",
@@ -583,14 +583,18 @@
  "min_allowed_build": 0,
  "notes_ar": [
   "القوائم المنسدلة بتفتح والقائمة كلها ظاهرة من أول اختيار، مهما كان الاختيار المحدد، وتفضل في مكانها بعد الاختيار",
-  "وقوائم الحوارات جوه البرنامج اتصلحت بنفس الطريقة"
+  "وقوائم الحوارات جوه البرنامج اتصلحت بنفس الطريقة",
+  "تقسيم الملفات: بيقسم ملفات PDF بس، وأي ملف تاني بيتسجل متخطّى مع سبب التخطي بدل ما العملية تفشل",
+  "النسخة الغامقة: الكلام في جدول النتائج والملاحظات الصغيرة بقى واضح زي النسخة الفاتحة"
  ],
  "notes_en": [
   "Dropdown lists open showing every option from the first one, whichever option is selected, and stay in place through the choice",
-  "The dropdowns inside the program's dialogs got the same fix"
+  "The dropdowns inside the program's dialogs got the same fix",
+  "Splitter: it splits PDF files only; any other file is listed as skipped with its reason instead of failing the run",
+  "Dark theme: the results table and the small coloured labels are now as readable as in the light theme"
  ],
- "released_at": "2026-12-08T07:26:25Z",
+ "released_at": "2026-12-08T07:50:12Z",
  "schema": 1,
  "schema_migration": false,
- "version": "4.1.11"
+ "version": "4.1.12"
 }
