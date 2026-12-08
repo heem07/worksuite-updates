@@ -1,13 +1,13 @@
 {
  "big": false,
- "build_number": 40112,
+ "build_number": 40113,
  "deleted": [],
  "delta": {
-  "sha256": "72a1dbdb3958149692ead0f6c9801f0b5654eb2e64217bd338b55938ef1d8cba",
-  "size": 88199,
-  "url": "https://github.com/heem07/worksuite-updates/releases/download/v4.1.12/WorkSuite_delta_4.1.12.zip"
+  "sha256": "946741e9d68aed250f9c4f1009806a12b2faa07d6a5f2e639bb106a396ed0c03",
+  "size": 140441,
+  "url": "https://github.com/heem07/worksuite-updates/releases/download/v4.1.13/WorkSuite_delta_4.1.13.zip"
  },
- "expires": "2027-12-08T07:50:12Z",
+ "expires": "2027-12-08T10:25:29Z",
  "files": [
   {
    "path": "ANTIVIRUS_AR.txt",
@@ -246,7 +246,7 @@
   },
   {
    "path": "engines/app_version.py",
-   "sha256": "f791753902bd72d591edb76060192ce4f747bf51403abe0090aeb9388aa7bd81",
+   "sha256": "8fec9d400542549ca1c151fbb8aeff4cea45f1b0365c500ee14d70882a7cffca",
    "size": 251
   },
   {
@@ -331,18 +331,18 @@
   },
   {
    "path": "engines/namer_engine.py",
-   "sha256": "4877d2a469fa47774997feef5cfbfb11bc442e4471cc7f1b9b3bfddf5a6a6652",
-   "size": 42218
+   "sha256": "89f9791e708971aa75ee50636cf09cc5d2070de5ef74944b7f7f4ac65d8f2a86",
+   "size": 44753
   },
   {
    "path": "engines/naming_core.py",
-   "sha256": "53104771de1cf52363391a869402fe697fc3660ebb9d02b9d27902aaed6944b3",
-   "size": 47557
+   "sha256": "a75bb00ec1d25d6e2252c7cb5291f7b18a9a59da4de5485b680b6c5f19fc0cce",
+   "size": 47748
   },
   {
    "path": "engines/naming_engine.py",
-   "sha256": "33bff1d4b95e85320eb85b38c45077e402cce6432efc33c597bb8210eaf2d698",
-   "size": 57998
+   "sha256": "7a40c074b24b02525b5cc8bd064ce87b90d50759ef416181e666a41d741cd8ad",
+   "size": 59537
   },
   {
    "path": "engines/naming_label.py",
@@ -436,8 +436,8 @@
   },
   {
    "path": "engines/printed_check.py",
-   "sha256": "252154860043dcc2a15e4dc2ffed1217a80409174b8f98dec4293704fbfb684d",
-   "size": 8250
+   "sha256": "b24549fe7dbaa255b6d6a943e295361b4c1ab0b884ac348c869ae3779a7f0612",
+   "size": 9221
   },
   {
    "path": "engines/rotate_engine.py",
@@ -582,19 +582,19 @@
  ],
  "min_allowed_build": 0,
  "notes_ar": [
-  "القوائم المنسدلة بتفتح والقائمة كلها ظاهرة من أول اختيار، مهما كان الاختيار المحدد، وتفضل في مكانها بعد الاختيار",
-  "وقوائم الحوارات جوه البرنامج اتصلحت بنفس الطريقة",
-  "تقسيم الملفات: بيقسم ملفات PDF بس، وأي ملف تاني بيتسجل متخطّى مع سبب التخطي بدل ما العملية تفشل",
-  "النسخة الغامقة: الكلام في جدول النتائج والملاحظات الصغيرة بقى واضح زي النسخة الفاتحة"
+  "تسمية الفواتير: البرنامج بيقرا رقم الفاتورة المطبوع ورقم الـQR. لو مختلفين، الاسم بياخد الرقم المطبوع زي ما هو مكتوب في المستند، ولو واحد بس موجود بياخده",
+  "الصورة المصورة بزاوية: لما خيار «تصحيح الصفحة المقلوبة» مفتوح البرنامج بيعدّل اتجاهها قبل ما يقرا الخانة المطبوعة، فلما يكون مقفول الصفحة بتتقرا زي ما هي",
+  "كل اختلاف بين المطبوع والـQR بيتسجل في ملف invoice_number_differences.csv جنب الملفات، مش في الاسم ومش في الواجهة",
+  "أسرع: خطوتين كانوا بيتنفذوا في كل ملف من غير فايدة اتشالوا من المسار العادي"
  ],
  "notes_en": [
-  "Dropdown lists open showing every option from the first one, whichever option is selected, and stay in place through the choice",
-  "The dropdowns inside the program's dialogs got the same fix",
-  "Splitter: it splits PDF files only; any other file is listed as skipped with its reason instead of failing the run",
-  "Dark theme: the results table and the small coloured labels are now as readable as in the light theme"
+  "Invoice Namer: the printed invoice number and the QR number are both read; when they differ the printed number names the file, exactly as printed, and when only one exists it is used",
+  "Sideways photo: with \"Fix flipped pages\" on, the page is turned upright before the printed cell is read; with it off the page is read exactly as it lies",
+  "Every difference between the printed number and the QR number is logged in invoice_number_differences.csv beside the copies, never in the name and never in the window",
+  "Faster: two steps that ran on every file without being needed are gone from the normal path"
  ],
- "released_at": "2026-12-08T07:50:12Z",
+ "released_at": "2026-12-08T10:25:29Z",
  "schema": 1,
  "schema_migration": false,
- "version": "4.1.12"
+ "version": "4.1.13"
 }
