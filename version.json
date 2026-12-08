@@ -1,13 +1,13 @@
 {
  "big": false,
- "build_number": 40107,
+ "build_number": 40108,
  "deleted": [],
  "delta": {
-  "sha256": "85dbca1db5d1942e45ba2d8ec1312853fcbc2a9f558582ea5f126020d0ad1ac7",
-  "size": 35894,
-  "url": "https://github.com/heem07/worksuite-updates/releases/download/v4.1.7/1-WorkSuite_delta_4.1.7.zip"
+  "sha256": "d92e06e397172d1b6a9ffb595b53ea52cff7e941caae49d5918665824dc48afd",
+  "size": 17044,
+  "url": "https://github.com/heem07/worksuite-updates/releases/download/v4.1.8/WorkSuite_delta_4.1.8.zip"
  },
- "expires": "2027-12-07T08:18:51Z",
+ "expires": "2027-12-08T06:38:05Z",
  "files": [
   {
    "path": "ANTIVIRUS_AR.txt",
@@ -246,7 +246,7 @@
   },
   {
    "path": "engines/app_version.py",
-   "sha256": "16fbce282c1539ce6ddf878965c15830c881c7c321532b2402db08b8e076658b",
+   "sha256": "d751a45b5b6a4bb77be7839f11f32754b1cb017db65ea4e07d0a436a76239f2a",
    "size": 250
   },
   {
@@ -571,8 +571,8 @@
   },
   {
    "path": "ui/widgets.py",
-   "sha256": "10ebcd6dca92c1627b0be643f9a6b5952e2ccb5247c912cbc5b006c774f99989",
-   "size": 57115
+   "sha256": "ce7d1dd25e792bca033e603fea53e546849ae6709281a95f6a1762bc59c86045",
+   "size": 58170
   },
   {
    "path": "update_config.json",
@@ -582,19 +582,13 @@
  ],
  "min_allowed_build": 0,
  "notes_ar": [
-  "سطور مراحل بعد آخر مجلد: «جاري كتابة التقرير...» ثم «تم كتابة التقرير.» فالتوقف يعرّف نفسه بدل أن يبدو كتعليق",
-  "سطر مراقب في السجل عندما تتوقف النافذة نفسها عن الاستجابة أكثر من ثانيتين، ومعه آخر سطر من الأداة",
-  "فحص مجلد الحفظ وكتابة الإعدادات بعد التشغيل أصبحا خارج خيط النافذة",
-  "التقارير تُكتب باسم مؤقت ثم تُعاد تسميتها، فلا يبقى تقرير نصف مكتوب إذا توقف البرنامج أو أُغلق"
+  "القوائم المنسدلة تفتح في نفس المكان كل مرة: اختيار خيار من أسفل القائمة ما بقاش بيرفع القائمة فوق الحقل اللي قبلها، فالاختيارات اللي فوق تفضل ظاهرة"
  ],
  "notes_en": [
-  "Phase lines after the last folder: \"Writing the report...\" then \"Report written.\", so a stall names itself instead of looking like a hang",
-  "A watchdog line in the log when the window itself stops responding for more than two seconds, naming the tool's last line",
-  "The output-folder check and the settings write after a run now happen off the window thread",
-  "Reports are written under a temporary name and renamed, so a stall or a kill can never leave a half-written report"
+  "Dropdowns open in the same place every time: choosing an option from lower down no longer lifts the list over the field above the control, so the options above stay visible"
  ],
- "released_at": "2026-12-07T08:18:51Z",
+ "released_at": "2026-12-08T06:38:05Z",
  "schema": 1,
  "schema_migration": false,
- "version": "4.1.7"
+ "version": "4.1.8"
 }
