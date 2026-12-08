@@ -1,13 +1,13 @@
 {
  "big": false,
- "build_number": 40117,
+ "build_number": 40118,
  "deleted": [],
  "delta": {
-  "sha256": "55af8fda7e67925b511fba71e4469b325cbdaa9ceb43d460c74141437b9b0162",
-  "size": 253363,
-  "url": "https://github.com/heem07/worksuite-updates/releases/download/v4.1.17/WorkSuite_delta_4.1.17.zip"
+  "sha256": "be543300101f25f6cb5d6a168a71ab760816d89d408d05647616a3881821eea2",
+  "size": 254553,
+  "url": "https://github.com/heem07/worksuite-updates/releases/download/v4.1.18/WorkSuite_delta_4.1.18.zip"
  },
- "expires": "2027-12-08T13:28:35Z",
+ "expires": "2027-12-08T13:59:01Z",
  "files": [
   {
    "path": "ANTIVIRUS_AR.txt",
@@ -251,7 +251,7 @@
   },
   {
    "path": "engines/app_version.py",
-   "sha256": "63927be23e6bdd3c44ebfe30b70c65c79634084833470fb288962373408f6e8c",
+   "sha256": "f5b2e9f10dfda223b86d80b948b00ad86d630374720ca6ec5b0427f08e8ed0d3",
    "size": 251
   },
   {
@@ -281,8 +281,8 @@
   },
   {
    "path": "engines/combiner_engine.py",
-   "sha256": "05237b05e9cad889f58385f2fb88707af0b3d7aa30bb79286d58f7877bbe5024",
-   "size": 42585
+   "sha256": "903fd1cab9fdedfed633d3942c8093bce4265f6abc6fab2cfb0a9258534b22cd",
+   "size": 43817
   },
   {
    "path": "engines/convert_worker.py",
@@ -556,8 +556,8 @@
   },
   {
    "path": "ui/tools.py",
-   "sha256": "6f06ab7bbae4548f2e6452ee6e8feef27a2a3823abe9f5e8e8b8f9825ab0a30b",
-   "size": 81722
+   "sha256": "765838fa1d56a98071e642cd270e76885164ef5dc38eeb2867b475f3e14c449d",
+   "size": 82384
   },
   {
    "path": "ui/unread_export_dialog.py",
@@ -576,8 +576,8 @@
   },
   {
    "path": "ui/widgets.py",
-   "sha256": "04a52a301e94a2f3bd9794c3445c50f0d8826b35df7c01e58fdfa166046c78c8",
-   "size": 62327
+   "sha256": "9ca399dfee473d98e14e837ae4536a3aab31315a147ff5bf555dbd063da8ca3c",
+   "size": 64846
   },
   {
    "path": "update_config.json",
@@ -587,21 +587,21 @@
  ],
  "min_allowed_build": 0,
  "notes_ar": [
-  "تقرير الفحص بقى فيه بلوك «الوقت» في الملخص: عدد الملفات اللي اتقرت في الجولة، الزمن الكلي، المتوسط لكل ملف، وأبطأ ملف — وجملة واحدة في الملاحظات بتقول نفس الكلام",
-  "خانة الفحص بقت بتاخد أكتر من مجلد: زرار «إضافة مجلد» وزرار «تفريغ»، والسحب والإفلات زي ما هو، والتقرير واحد مجمّع لكل المجلدات مع عمود «المجلد المصدر» في كل صف",
-  "المكرر بيتحسب على كل المجلدات مع بعض، والمجلد اللي جوّه مجلد مختار مش بيخلّي الملف يتحسب مرتين",
-  "مجلد التقرير الافتراضي: لمجلد واحد زي الأول (<المجلد>_audit_report)، ولأكتر من مجلد مجلد audit_report جنبهم — والخانة لسه بتتعدل",
-  "زرار «تفريغ» في ليستة المجلدات: لو فيه صفوف محددة بيشيل المحدد بس، ولو مفيش حاجة محددة بيشيل الكل — ونفس السلوك في كل التابات اللي فيها ليستة"
+  "الترقيم بقى خيارين منفصلين في «بحث ودمج»: «ترقيم الفولدرات والـ PDF (01_ ، 02_ ...)» و«ترقيم الفواتير جوه الفولدرات (01_ ، 02_ ...)» — تقدر تعلّم واحدة وتسيب التانية",
+  "الخيار التاني بيظهر بس لما الشغل هيعمل فولدرات: فولدر لكل فاتورة، أو «نسخ الملفات الموجودة» في فولدر",
+  "لو ترتيب الصفحات «طبيعي» والعلامة معلّمة، بيبان سطر صغير جنب الخانة يقول إن الترقيم الداخلي محتاج ترتيب القائمة، والترقيم بيتجاهل بهدوء من غير أي رسالة خطأ",
+  "الإعدادات القديمة بتترحّل لوحدها: الخيار القديم الواحد بقى الخيارين بنفس قيمته، واللوج بيقول كده مرة واحدة",
+  "فولدرات «نسخ الملفات الموجودة» بقت بتترقّم من جوه كمان لو العلامة معلّمة، ووضع «نسخ كما هي» بيترقّم على الملفات نفسها تحت مجلد المخرجات"
  ],
  "notes_en": [
-  "The check report now has a Time block in the summary: files read this run, total time, average per file and the slowest file, with one matching sentence in the notes",
-  "The check input takes more than one folder: Add folder and Clear, drag and drop as before, and one combined report for all the folders with a Source folder column in every row",
-  "Duplicates are counted across all the folders together, and a folder inside another selected folder never makes a file count twice",
-  "Default report folder: for one folder as before (<folder>_audit_report), for several a folder called audit_report beside them - the box stays editable",
-  "Clear on a list removes only the picked rows, and empties the whole list when nothing is picked - the same on every tab that has a list"
+  "Numbering is now two separate ticks in Search & combine: Number the folders and the PDFs (01_, 02_ ...) and Number the invoices inside the folders (01_, 02_ ...) - you can tick one and leave the other",
+  "The second tick appears only when the run really makes folders: a folder per invoice, or copy the found files into a folder",
+  "In natural page order with the tick on, a small line beside the box says the inner numbering needs list order, and the numbering is skipped quietly with no error message",
+  "Old settings migrate on their own: the single old tick fills both, and the log says so once",
+  "Copy-found-files folders are numbered inside too when the tick is on, and copy as is numbers the files themselves under the output folder"
  ],
- "released_at": "2026-12-08T13:28:35Z",
+ "released_at": "2026-12-08T13:59:01Z",
  "schema": 1,
  "schema_migration": false,
- "version": "4.1.17"
+ "version": "4.1.18"
 }
