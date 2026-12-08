@@ -1,13 +1,13 @@
 {
  "big": false,
- "build_number": 40116,
+ "build_number": 40117,
  "deleted": [],
  "delta": {
-  "sha256": "adde49c3cf2c6603280065a5d30c6d99095291cf7007c665ddd8cac9f7ce42bd",
-  "size": 251586,
-  "url": "https://github.com/heem07/worksuite-updates/releases/download/v4.1.16/WorkSuite_delta_4.1.16.zip"
+  "sha256": "55af8fda7e67925b511fba71e4469b325cbdaa9ceb43d460c74141437b9b0162",
+  "size": 253363,
+  "url": "https://github.com/heem07/worksuite-updates/releases/download/v4.1.17/WorkSuite_delta_4.1.17.zip"
  },
- "expires": "2027-12-08T12:44:51Z",
+ "expires": "2027-12-08T13:28:35Z",
  "files": [
   {
    "path": "ANTIVIRUS_AR.txt",
@@ -251,7 +251,7 @@
   },
   {
    "path": "engines/app_version.py",
-   "sha256": "602be781bb0a2916abb60eb9afce4c0ae96a9857c706789d3cb5e074e002910e",
+   "sha256": "63927be23e6bdd3c44ebfe30b70c65c79634084833470fb288962373408f6e8c",
    "size": 251
   },
   {
@@ -331,8 +331,8 @@
   },
   {
    "path": "engines/nameaudit_engine.py",
-   "sha256": "a3917b6c08daadcefc6d6159564b9aee850edfa943e2a67fb2681a40f18eedc0",
-   "size": 32847
+   "sha256": "71a64ae9317ce56e89bd8a9586ed18e83b1785d045aff6967e5dd9121acefb3d",
+   "size": 37382
   },
   {
    "path": "engines/namer_engine.py",
@@ -556,8 +556,8 @@
   },
   {
    "path": "ui/tools.py",
-   "sha256": "67161cb86fbdb1f3929cbe000b98c2cdcd24fe2308c6db108a665a6e3f13eea2",
-   "size": 81761
+   "sha256": "6f06ab7bbae4548f2e6452ee6e8feef27a2a3823abe9f5e8e8b8f9825ab0a30b",
+   "size": 81722
   },
   {
    "path": "ui/unread_export_dialog.py",
@@ -576,8 +576,8 @@
   },
   {
    "path": "ui/widgets.py",
-   "sha256": "6a931dc28fe11395ec137e5e15531f33effbe8416c1ca458911ac4264c218ed0",
-   "size": 61349
+   "sha256": "04a52a301e94a2f3bd9794c3445c50f0d8826b35df7c01e58fdfa166046c78c8",
+   "size": 62327
   },
   {
    "path": "update_config.json",
@@ -587,23 +587,21 @@
  ],
  "min_allowed_build": 0,
  "notes_ar": [
-  "قراءة رقم الفاتورة على النموذج القديم: الشريط اللي بيتقص منه الرقم بقى بياخد اتحاد سطر اللافتين («رقم الفاتورة» و«تاريخ الفاتورة») بدل ما يتمركز على لافتة واحدة، فالرقم اللي مطبوع على سطر تاني أو باهت بقى جوّه الشريط",
-  "الخانة القديمة بتتقرا قبل القراية الواسعة، ولو رجّعت رقم القراية الواسعة بتتخطى — أسرع بحوالي ١٠ ثواني للصفحة، وبنفس النتيجة",
-  "وضع «كل الطرق»: لوب الباركود بيقف عند أول QR زي الوضع الموسّع، ومش بيلف على كل صور الصفحة بعد ما يلاقيه",
-  "التصعيد لـ«كل الطرق» بيستخدم نفس صورة الصفحة ونفس كلمات الـOCR اللي اتقروا في المحاولة الأولى، بدل ما يعيد تصوير الصفحة ويقراها من الأول",
-  "مقارنة الأرقام: أي رقم طوله مختلف عن رقم الاسم مش بيتقارن بيه خالص، ورقم 7 أرقام بفرق رقم واحد عن رقم إذن الـQR بيتحسب إذن مش فاتورة. النتيجة: لو مفيش رقم 8 أرقام الحالة «مش موجود» مش «ربما مختلف»، ومفيش صف في Doubtful",
-  "تنضيف: أرقام فاتورة حقيقية كانت مكتوبة في أمثلة الكود والتعليقات والملف التعريفي اتحوّلت لأرقام وهمية — تعليقات بس، مفيش أي تغيير في السلوك"
+  "تقرير الفحص بقى فيه بلوك «الوقت» في الملخص: عدد الملفات اللي اتقرت في الجولة، الزمن الكلي، المتوسط لكل ملف، وأبطأ ملف — وجملة واحدة في الملاحظات بتقول نفس الكلام",
+  "خانة الفحص بقت بتاخد أكتر من مجلد: زرار «إضافة مجلد» وزرار «تفريغ»، والسحب والإفلات زي ما هو، والتقرير واحد مجمّع لكل المجلدات مع عمود «المجلد المصدر» في كل صف",
+  "المكرر بيتحسب على كل المجلدات مع بعض، والمجلد اللي جوّه مجلد مختار مش بيخلّي الملف يتحسب مرتين",
+  "مجلد التقرير الافتراضي: لمجلد واحد زي الأول (<المجلد>_audit_report)، ولأكتر من مجلد مجلد audit_report جنبهم — والخانة لسه بتتعدل",
+  "زرار «تفريغ» في ليستة المجلدات: لو فيه صفوف محددة بيشيل المحدد بس، ولو مفيش حاجة محددة بيشيل الكل — ونفس السلوك في كل التابات اللي فيها ليستة"
  ],
  "notes_en": [
-  "Old-form invoice number: the strip the number is cut from now spans both label lines («invoice number» and «invoice date») instead of being centred on one label, so a number printed on the other line, or printed faint, is inside the strip",
-  "The old-form cell is read before the wide read, and a number from it skips the wide read - about 10 seconds faster per page with the same result",
-  "Mode all: the barcode loop stops at the first QR like extended does, instead of walking every variant of the page image after it is found",
-  "Escalation to all methods reuses the page image and the OCR words from the first attempt instead of rendering and reading the page again",
-  "Number comparison: a number whose length differs from the name number is never compared with it, and a 7-digit number one digit away from the QR permit is the permit, not an invoice. So with no 8-digit number the state is not found, not possibly different, and there is no row in Doubtful",
-  "Clean-up: real invoice numbers written in code examples, comments and the readme became fake ones - comments only, no behaviour change"
+  "The check report now has a Time block in the summary: files read this run, total time, average per file and the slowest file, with one matching sentence in the notes",
+  "The check input takes more than one folder: Add folder and Clear, drag and drop as before, and one combined report for all the folders with a Source folder column in every row",
+  "Duplicates are counted across all the folders together, and a folder inside another selected folder never makes a file count twice",
+  "Default report folder: for one folder as before (<folder>_audit_report), for several a folder called audit_report beside them - the box stays editable",
+  "Clear on a list removes only the picked rows, and empties the whole list when nothing is picked - the same on every tab that has a list"
  ],
- "released_at": "2026-12-08T12:44:51Z",
+ "released_at": "2026-12-08T13:28:35Z",
  "schema": 1,
  "schema_migration": false,
- "version": "4.1.16"
+ "version": "4.1.17"
 }
