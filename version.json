@@ -1,13 +1,13 @@
 {
  "big": false,
- "build_number": 40110,
+ "build_number": 40111,
  "deleted": [],
  "delta": {
-  "sha256": "1372c55e97849113a3705899f89906c36a541da4545d85373fa674f999b0af5b",
-  "size": 46571,
-  "url": "https://github.com/heem07/worksuite-updates/releases/download/v4.1.10/WorkSuite_delta_4.1.10.zip"
+  "sha256": "ef98655b7dd977ad122f4cae2fbfe270f57c8f5e89312716233a54f77896fe18",
+  "size": 77046,
+  "url": "https://github.com/heem07/worksuite-updates/releases/download/v4.1.11/WorkSuite_delta_4.1.11.zip"
  },
- "expires": "2027-12-08T07:17:45Z",
+ "expires": "2027-12-08T07:26:25Z",
  "files": [
   {
    "path": "ANTIVIRUS_AR.txt",
@@ -246,7 +246,7 @@
   },
   {
    "path": "engines/app_version.py",
-   "sha256": "ca789066f6b04182e722a080bd2c34312739c223479bfb8ff3ad91c0a01b462c",
+   "sha256": "796eb91aaa909f31ad9950c4cadfdcd705e06b0f3a23c5733fe70198f081d577",
    "size": 251
   },
   {
@@ -461,8 +461,8 @@
   },
   {
    "path": "engines/splitter_engine.py",
-   "sha256": "0bb7a8ec8e0a6779b04135ad6f829de4ad3100c293eb23ad0a9873a61ba6a9a5",
-   "size": 19056
+   "sha256": "3775001591de96fbd755e5c27d1f2f862ef1b03dcc357eb21cc0ccbbc102eb62",
+   "size": 20214
   },
   {
    "path": "engines/unread_export.py",
@@ -551,8 +551,8 @@
   },
   {
    "path": "ui/tools.py",
-   "sha256": "9546125bd997cab0ea5c6ea54021b90c6d58eac3291486870713d2454b993840",
-   "size": 81467
+   "sha256": "08c4e636b09cf7e58aa448b04bdb9e36e6517b7b5a6a2c469d5def06d85669bc",
+   "size": 81758
   },
   {
    "path": "ui/unread_export_dialog.py",
@@ -571,8 +571,8 @@
   },
   {
    "path": "ui/widgets.py",
-   "sha256": "ccb98ffb8b738489180ee036c250b9dbdf96a41ce3dce1e5cc3f85e267314c23",
-   "size": 61213
+   "sha256": "adf72d202c1b61b26fff173a77c78bc9e5c2905f1aadb6d68aca47dfe91ec62d",
+   "size": 61363
   },
   {
    "path": "update_config.json",
@@ -589,8 +589,8 @@
   "Dropdown lists open showing every option from the first one, whichever option is selected, and stay in place through the choice",
   "The dropdowns inside the program's dialogs got the same fix"
  ],
- "released_at": "2026-12-08T07:17:45Z",
+ "released_at": "2026-12-08T07:26:25Z",
  "schema": 1,
  "schema_migration": false,
- "version": "4.1.10"
+ "version": "4.1.11"
 }
