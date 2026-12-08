@@ -1,13 +1,13 @@
 {
  "big": false,
- "build_number": 40119,
+ "build_number": 40120,
  "deleted": [],
  "delta": {
-  "sha256": "6e72b9aa054868f1d63c71ab5f74eb5acfcc08149afcd7c70180fe3878dd494f",
-  "size": 254152,
-  "url": "https://github.com/heem07/worksuite-updates/releases/download/v4.1.19/WorkSuite_delta_4.1.19.zip"
+  "sha256": "e107c7cf1e34561eba54638f111a3de90f02ee130b814fb41c02b2434d94056f",
+  "size": 284054,
+  "url": "https://github.com/heem07/worksuite-updates/releases/download/v4.1.20/WorkSuite_delta_4.1.20.zip"
  },
- "expires": "2027-12-08T14:08:14Z",
+ "expires": "2027-12-08T14:41:08Z",
  "files": [
   {
    "path": "ANTIVIRUS_AR.txt",
@@ -16,7 +16,7 @@
   },
   {
    "path": "README_3.3.0_AR.md",
-   "sha256": "6b2ff48a1ef434cf7b81392e671fa139edbde0a820489a0b806e5452f06917ff",
+   "sha256": "b215a20218103d01b0a5f04d3afc78759670cfbd8049ec639d1adce24eb6d3ad",
    "size": 13153
   },
   {
@@ -251,7 +251,7 @@
   },
   {
    "path": "engines/app_version.py",
-   "sha256": "364518a504b97f0d7ff921afb5c437f9d365771b67f2e1ffc1f725361e2fc61a",
+   "sha256": "c55c27de55c60c54aed4c095a4cc9a784b3ec01d15cf1bdae78967f83a78511f",
    "size": 251
   },
   {
@@ -271,7 +271,7 @@
   },
   {
    "path": "engines/batch_engine.py",
-   "sha256": "34e205dcc71e0b9d4e41feb8c70694354e0bc3de485fe15e7fb6ceccee014d09",
+   "sha256": "cf08cfa3ea9839f08c7697ae4d411544fdfb32fd1800e7bfb97e2ee9730a2ee4",
    "size": 16450
   },
   {
@@ -316,7 +316,7 @@
   },
   {
    "path": "engines/invoice_engine.py",
-   "sha256": "b87098a105b2b7da58e4353b3bd01fe025225d2a81665a009ada2ab64da2620d",
+   "sha256": "f763fc1158b378dcd0e9beca1244e598290ef2e3aef5d1c3897fdf267d2d8728",
    "size": 26834
   },
   {
@@ -351,7 +351,7 @@
   },
   {
    "path": "engines/naming_label.py",
-   "sha256": "2335a6c348af05c46e5bb69008a65ffa74ed4bdc49a16612eea2e3b6a364eebc",
+   "sha256": "79b69144b7fed83dbb80f74bf3d7c0987ec31f9b1b4573d178c9b05cd93a2a25",
    "size": 14148
   },
   {
@@ -381,7 +381,7 @@
   },
   {
    "path": "engines/pdfx_engine.py",
-   "sha256": "33aabb2d181cb6c0612b8e38769338f7f7a367c653a275e7838888a23186d2ba",
+   "sha256": "6b7f3c3109ec641d01908aa4ff180e8e97de646f91076e8a9dcb77d24a8129c8",
    "size": 27277
   },
   {
@@ -587,17 +587,15 @@
  ],
  "min_allowed_build": 0,
  "notes_ar": [
-  "الخيارين بقوا مستقلين تماماً: تقدر ترقّم الفواتير جوه الفولدرات والفولدرات نفسها تفضل بأسمائها، أو ترقّم الفولدرات والـ PDF والفواتير جوه الفولدرات تفضل بأسمائها، أو الاتنين مع بعض",
-  "الترقيم بقى مستقل عن ترتيب الصفحات كمان: العلامة معلّمة يعني ترقيم فعلاً، في ترتيب القائمة أو في الترتيب الطبيعي — والملاحظة الرمادية اللي كانت بتقول إن الترقيم مش هيعمل حاجة في الجولة دي اتشالت",
-  "وضع «نسخ كما هي» بيمشي على خانة الفولدرات والـ PDF زي ما هي، و«نسخ الملفات الموجودة» في فولدر بيمشي على خانة الفواتير جوه الفولدرات"
+  "أرقام فواتير حقيقية كانت في أمثلة الكود والملاحظات اتشالت واتبدلت بأرقام وهمية بنفس الطول (12345678 / 123456 / 123456_jpg.xlsx) — مفيش أي تغيير في السلوك، التعديل في الكومنتات والأمثلة بس",
+  "مسح كامل لكل الملفات اللي بتتشحن: مفيش أي رقم فاتورة حقيقي باقي في الكود"
  ],
  "notes_en": [
-  "The two switches are fully independent: number the invoices inside the folders while the folders keep their names, or number the folders and the PDFs while the files inside the folders keep their names, or both",
-  "Numbering no longer depends on the page order either: ticked means numbered, in list order and in natural order alike - the small grey note that said nothing would be numbered this run is gone",
-  "Copy as is follows the folders and PDFs switch, and copy the found files into a folder follows the invoices inside the folders switch"
+  "Real invoice numbers that sat in code examples and notes were replaced with made-up numbers of the same length (12345678 / 123456 / 123456_jpg.xlsx) - no behaviour change, only comments and examples",
+  "A full sweep of every shipped file: no real invoice number is left in the code"
  ],
- "released_at": "2026-12-08T14:08:14Z",
+ "released_at": "2026-12-08T14:41:08Z",
  "schema": 1,
  "schema_migration": false,
- "version": "4.1.19"
+ "version": "4.1.20"
 }
