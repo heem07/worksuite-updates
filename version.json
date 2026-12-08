@@ -1,13 +1,13 @@
 {
  "big": false,
- "build_number": 40114,
+ "build_number": 40113,
  "deleted": [],
  "delta": {
-  "sha256": "009541117515f673ecd6fb58d6d2d9635eac4a105d5e94ea40cbbd17b1953293",
-  "size": 239916,
-  "url": "https://github.com/heem07/worksuite-updates/releases/download/v4.1.14/WorkSuite_delta_4.1.14.zip"
+  "sha256": "946741e9d68aed250f9c4f1009806a12b2faa07d6a5f2e639bb106a396ed0c03",
+  "size": 140441,
+  "url": "https://github.com/heem07/worksuite-updates/releases/download/v4.1.13/WorkSuite_delta_4.1.13.zip"
  },
- "expires": "2027-12-08T11:30:37Z",
+ "expires": "2027-12-08T10:25:29Z",
  "files": [
   {
    "path": "ANTIVIRUS_AR.txt",
@@ -136,8 +136,8 @@
   },
   {
    "path": "core/namecheck.py",
-   "sha256": "7883517aedd194550f6ab0b55f55b91e687f91d9f3ae6c288eca50e9fb9541d5",
-   "size": 61984
+   "sha256": "2ba95973c7108d1b3e9b96e241ed09f884a801780c85bda57fca2691f9181481",
+   "size": 54267
   },
   {
    "path": "core/normalize.py",
@@ -206,8 +206,8 @@
   },
   {
    "path": "core/templates.py",
-   "sha256": "d6bd8d3f3a29ff2d580fb9de98ad170293acfaf085f8f39797e00076c953ad20",
-   "size": 1442
+   "sha256": "113896549364361eb368e1e97cf588a9074af30bf5e412c9f8aed726538de9dd",
+   "size": 1512
   },
   {
    "path": "core/totals.py",
@@ -230,11 +230,6 @@
    "size": 20643
   },
   {
-   "path": "core/xlsx_report.py",
-   "sha256": "5ade0b77b8e2bef5a56e9ebe6054cb4855a34e72447093a633c69d863e864f2b",
-   "size": 3759
-  },
-  {
    "path": "core/xmlsafe.py",
    "sha256": "9b8f62df7e1a3a1344a9d23e44a65786765a1c9dd3a4cbcae0bd7a59006e9bb2",
    "size": 3919
@@ -251,7 +246,7 @@
   },
   {
    "path": "engines/app_version.py",
-   "sha256": "5f3ae5aaf82c708f95bdeb730dbc00387734f306885a66e75233ef9b6d5c6166",
+   "sha256": "8fec9d400542549ca1c151fbb8aeff4cea45f1b0365c500ee14d70882a7cffca",
    "size": 251
   },
   {
@@ -266,8 +261,8 @@
   },
   {
    "path": "engines/barcode_core.py",
-   "sha256": "2d06d2f1b775d7e96db95523e7cad986b2efbf9fe502b38228ef23816016615e",
-   "size": 10863
+   "sha256": "67510be7da269d89faebfec86e1e07f4cbb0371ceea3c5b3c50e638f33f285a3",
+   "size": 9993
   },
   {
    "path": "engines/batch_engine.py",
@@ -281,8 +276,8 @@
   },
   {
    "path": "engines/combiner_engine.py",
-   "sha256": "dc49e5922b712cb30588a74a4d79c91f4ca4caaa1bfc2cf98a2ec36e9f1df371",
-   "size": 42585
+   "sha256": "e54b501234b4b473528fa195ed2fbcb29a451d6e40269b258fcb3983fcc29bd7",
+   "size": 42434
   },
   {
    "path": "engines/convert_worker.py",
@@ -291,8 +286,8 @@
   },
   {
    "path": "engines/deliverynote_engine.py",
-   "sha256": "76d70130bbb5d364a591e95fab4a5de42bbc539fa886e61daf79b691f044aa7c",
-   "size": 72797
+   "sha256": "f4830f692d4f37df7c000f5401ff5ad038a6ca24e366d4b9286de3879586fa9b",
+   "size": 72631
   },
   {
    "path": "engines/dn_codes.py",
@@ -311,8 +306,8 @@
   },
   {
    "path": "engines/firstpage_engine.py",
-   "sha256": "91c2db3a38a1b38bd9f36cb2c0e7fe20bec21c2d8f76d89555828ee3b5d11e45",
-   "size": 16163
+   "sha256": "8b63666b3ff2a3f1ff3d490e5302aee710f3e78888268d3c51dbd3cbda55ca16",
+   "size": 16136
   },
   {
    "path": "engines/invoice_engine.py",
@@ -321,8 +316,8 @@
   },
   {
    "path": "engines/merge_engine.py",
-   "sha256": "dd1304aa5fddc4bd41d933e426924beff4e631f466673d40c5bd391374764695",
-   "size": 21656
+   "sha256": "b1eb4051ec548cec575ce45b675ff374ccbf46ab7ebddcb74df930ecafd3e8be",
+   "size": 21636
   },
   {
    "path": "engines/mizan_engine.py",
@@ -331,13 +326,13 @@
   },
   {
    "path": "engines/nameaudit_engine.py",
-   "sha256": "331e1be27b53ee1747fa113ac43a6c7e99aa1e6cf6a4aa78f83f3707876b3730",
-   "size": 32847
+   "sha256": "3006d6065e2151dfa37a759085fdd25ae4ffbaccfd4459d3470973bb6da957c6",
+   "size": 32208
   },
   {
    "path": "engines/namer_engine.py",
-   "sha256": "eae1c13445cfef99f4d10b78ce9dee604026bbae16834669c6ec1fed9fe398cf",
-   "size": 44823
+   "sha256": "89f9791e708971aa75ee50636cf09cc5d2070de5ef74944b7f7f4ac65d8f2a86",
+   "size": 44753
   },
   {
    "path": "engines/naming_core.py",
@@ -361,8 +356,8 @@
   },
   {
    "path": "engines/orient_engine.py",
-   "sha256": "f561e4b3a314f81297a893c544326d32b950ba67f5666e10b673d42bc07210de",
-   "size": 29669
+   "sha256": "528fb7ec78af5444bb040c66f6b61ec22926b4c38174b4decde46c8271394eb4",
+   "size": 29663
   },
   {
    "path": "engines/pdfimg_engine.py",
@@ -466,13 +461,13 @@
   },
   {
    "path": "engines/splitter_engine.py",
-   "sha256": "910af5457a49df4d86d1206b2902c0af9ada4f59d7b9fcd34572f7358d7cb7a4",
-   "size": 20231
+   "sha256": "3775001591de96fbd755e5c27d1f2f862ef1b03dcc357eb21cc0ccbbc102eb62",
+   "size": 20214
   },
   {
    "path": "engines/unread_export.py",
-   "sha256": "b2b268642c58c58df567c77d3f15f5fb9bfda56eff096f059a1eb09942dd3b99",
-   "size": 12222
+   "sha256": "f56397f08a9fe58f62434df5cd4d8635c4913c3711d89d7131e65adf8aac4a5d",
+   "size": 12090
   },
   {
    "path": "engines/xlcompare_engine.py",
@@ -531,8 +526,8 @@
   },
   {
    "path": "ui/results.py",
-   "sha256": "c981243f9c9283ea2ae267a97dd650779ce428b562c2db763c671adf34ce919a",
-   "size": 16337
+   "sha256": "3974b114246f56ea952d3d89d74da93e346bcabcb2889e6b746d0cc226572ad0",
+   "size": 16385
   },
   {
    "path": "ui/review_dialog.py",
@@ -556,13 +551,13 @@
   },
   {
    "path": "ui/tools.py",
-   "sha256": "67161cb86fbdb1f3929cbe000b98c2cdcd24fe2308c6db108a665a6e3f13eea2",
-   "size": 81761
+   "sha256": "08c4e636b09cf7e58aa448b04bdb9e36e6517b7b5a6a2c469d5def06d85669bc",
+   "size": 81758
   },
   {
    "path": "ui/unread_export_dialog.py",
-   "sha256": "a4d05e1afef5015934715bd9e894e44d08adb6d47653942c921cecb3701c9893",
-   "size": 9689
+   "sha256": "898bd2c3faf650044b75a2b72d7ca77fb8f8a848b84f3c6821aa45ef61d34b78",
+   "size": 9688
   },
   {
    "path": "ui/update_dialog.py",
@@ -587,29 +582,19 @@
  ],
  "min_allowed_build": 0,
  "notes_ar": [
-  "تقرير «تدقيق الأسماء»: اتصلح عيب كان إكسل بيطلب معاه «إصلاح» الملف — الشيت الفاضي كان بياخد عنصر dataValidations فاضي، وده مش مسموح في صيغة الملف",
-  "روابط الملفات والمجلدات في التقرير بقت مسار ويندوز عادي (زي C:\\مجلد\\ملف.JPG) بدل روابط file:// — بتفتح من إكسل على طول، والمسافات والأسماء العربي بتفضل زي ما هي من غير تشفير",
-  "رقم اتقرا من مكانه في الصفحة بس (من غير كلمة فاتورة) وطلع مساوي لرقم الاسم: بيتحسب في الملخص إنه مطابق بالـOCR، ومش بيظهر كصف في شيت Doubtful خالص",
-  "على النموذج القديم (2023): رقم الفاتورة بيتقرا من الخانة اللي بين «رقم الفاتورة» و«تاريخ الفاتورة» — 8 أرقام، واللاحقة اللي بعد الشرطة المائلة (زي /ق8910) بتتشال؛ ورقم الإذن اللي في الـ QR مش بيتحسب رقم فاتورة أبدًا",
-  "تقارير البرنامج كلها بقت ملفات إكسل بدل csv: هيدر ثابت وفلاتر، خط Arial، تواريخ حقيقية يوم/شهر/سنة من غير وقت، حدود رقيقة، عرض أعمدة بيوسّع على قد المحتوى، تظليل صفوف متبادل، ومن غير سطور نهاية. ملفات txt فضلت txt، وسجل الدوران rotation_log.csv فضل زي ما هو عشان زر التراجع",
   "تسمية الفواتير: البرنامج بيقرا رقم الفاتورة المطبوع ورقم الـQR. لو مختلفين، الاسم بياخد الرقم المطبوع زي ما هو مكتوب في المستند، ولو واحد بس موجود بياخده",
   "الصورة المصورة بزاوية: لما خيار «تصحيح الصفحة المقلوبة» مفتوح البرنامج بيعدّل اتجاهها قبل ما يقرا الخانة المطبوعة، فلما يكون مقفول الصفحة بتتقرا زي ما هي",
   "كل اختلاف بين المطبوع والـQR بيتسجل في ملف invoice_number_differences.csv جنب الملفات، مش في الاسم ومش في الواجهة",
   "أسرع: خطوتين كانوا بيتنفذوا في كل ملف من غير فايدة اتشالوا من المسار العادي"
  ],
  "notes_en": [
-  "Audit of named files report: fixed a defect that made Excel ask to repair the file - an empty sheet carried an empty dataValidations element, which the file format does not allow",
-  "File and folder links in the report are plain Windows paths now (C:\\folder\\file.JPG) instead of file:// links, so they open straight from Excel and spaces or Arabic names stay as they are",
-  "A number read from its position on the page only (no invoice label found) that equals the name number now counts in the summary as matched by OCR and no longer appears as a row in the Doubtful sheet at all",
-  "Old 2023 form: the invoice number is read from the cell between «raqam al-fatoura» and «tarikh al-fatoura» - 8 digits, with the piece after the slash (like /q8910) dropped - and the permit number inside the QR is never counted as an invoice number",
-  "Every report the program writes is an Excel file now instead of csv: fixed header with filters, Arial, real d/m/y dates without a time, thin borders, column widths that fit the content, alternating row shading, and no end-of-report lines. txt files stay txt, and rotation_log.csv stays as it is because the undo button reads it back",
   "Invoice Namer: the printed invoice number and the QR number are both read; when they differ the printed number names the file, exactly as printed, and when only one exists it is used",
   "Sideways photo: with \"Fix flipped pages\" on, the page is turned upright before the printed cell is read; with it off the page is read exactly as it lies",
   "Every difference between the printed number and the QR number is logged in invoice_number_differences.csv beside the copies, never in the name and never in the window",
   "Faster: two steps that ran on every file without being needed are gone from the normal path"
  ],
- "released_at": "2026-12-08T11:30:37Z",
+ "released_at": "2026-12-08T10:25:29Z",
  "schema": 1,
  "schema_migration": false,
- "version": "4.1.14"
+ "version": "4.1.13"
 }
