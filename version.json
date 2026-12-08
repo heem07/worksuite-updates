@@ -1,13 +1,13 @@
 {
  "big": false,
- "build_number": 40115,
+ "build_number": 40116,
  "deleted": [],
  "delta": {
-  "sha256": "4441ede322906b0bb0fb78df215be33069cbf2de871c036940a7a2556385e0f3",
-  "size": 239913,
-  "url": "https://github.com/heem07/worksuite-updates/releases/download/v4.1.15/WorkSuite_delta_4.1.15.zip"
+  "sha256": "adde49c3cf2c6603280065a5d30c6d99095291cf7007c665ddd8cac9f7ce42bd",
+  "size": 251586,
+  "url": "https://github.com/heem07/worksuite-updates/releases/download/v4.1.16/WorkSuite_delta_4.1.16.zip"
  },
- "expires": "2027-12-08T11:41:24Z",
+ "expires": "2027-12-08T12:44:51Z",
  "files": [
   {
    "path": "ANTIVIRUS_AR.txt",
@@ -16,7 +16,7 @@
   },
   {
    "path": "README_3.3.0_AR.md",
-   "sha256": "573df3a4cc6d3821c3432c69e25dbfa55e81aa7cf53768c3452a93f42ce40902",
+   "sha256": "6b2ff48a1ef434cf7b81392e671fa139edbde0a820489a0b806e5452f06917ff",
    "size": 13153
   },
   {
@@ -136,8 +136,8 @@
   },
   {
    "path": "core/namecheck.py",
-   "sha256": "8291c7012fe3b0a3cf58541446ab667448f828763ef62836395c251632f34db3",
-   "size": 61984
+   "sha256": "ffed2108350e8d79875442e059e4a06dab0fa904c03687b90ccb0a5ff3ebf559",
+   "size": 63971
   },
   {
    "path": "core/normalize.py",
@@ -251,7 +251,7 @@
   },
   {
    "path": "engines/app_version.py",
-   "sha256": "32736b32518762d39ea09876f940ebb02c678931f666757553fc59e17b04750c",
+   "sha256": "602be781bb0a2916abb60eb9afce4c0ae96a9857c706789d3cb5e074e002910e",
    "size": 251
   },
   {
@@ -281,7 +281,7 @@
   },
   {
    "path": "engines/combiner_engine.py",
-   "sha256": "dc49e5922b712cb30588a74a4d79c91f4ca4caaa1bfc2cf98a2ec36e9f1df371",
+   "sha256": "05237b05e9cad889f58385f2fb88707af0b3d7aa30bb79286d58f7877bbe5024",
    "size": 42585
   },
   {
@@ -326,12 +326,12 @@
   },
   {
    "path": "engines/mizan_engine.py",
-   "sha256": "6dd666604dd2255fd5e4af441f893e3f1a629829c44589e023498359c7e49c7e",
+   "sha256": "353338eb6bb54530a3dcb4af77c5b908297f71d3409201890cce727493fee39f",
    "size": 17404
   },
   {
    "path": "engines/nameaudit_engine.py",
-   "sha256": "331e1be27b53ee1747fa113ac43a6c7e99aa1e6cf6a4aa78f83f3707876b3730",
+   "sha256": "a3917b6c08daadcefc6d6159564b9aee850edfa943e2a67fb2681a40f18eedc0",
    "size": 32847
   },
   {
@@ -341,7 +341,7 @@
   },
   {
    "path": "engines/naming_core.py",
-   "sha256": "a75bb00ec1d25d6e2252c7cb5291f7b18a9a59da4de5485b680b6c5f19fc0cce",
+   "sha256": "00dd7583e9d9893eb6de8cae1a87bfeeeeee10361fddaf2c227e2bf4b711b46d",
    "size": 47748
   },
   {
@@ -587,29 +587,23 @@
  ],
  "min_allowed_build": 0,
  "notes_ar": [
-  "تقرير «تدقيق الأسماء»: اتصلح عيب كان إكسل بيطلب معاه «إصلاح» الملف — الشيت الفاضي كان بياخد عنصر dataValidations فاضي، وده مش مسموح في صيغة الملف",
-  "روابط الملفات والمجلدات في التقرير بقت مسار ويندوز عادي (زي C:\\مجلد\\ملف.JPG) بدل روابط file:// — بتفتح من إكسل على طول، والمسافات والأسماء العربي بتفضل زي ما هي من غير تشفير",
-  "رقم اتقرا من مكانه في الصفحة بس (من غير كلمة فاتورة) وطلع مساوي لرقم الاسم: بيتحسب في الملخص إنه مطابق بالـOCR، ومش بيظهر كصف في شيت Doubtful خالص",
-  "على النموذج القديم (2023): رقم الفاتورة بيتقرا من الخانة اللي بين «رقم الفاتورة» و«تاريخ الفاتورة» — 8 أرقام، واللاحقة اللي بعد الشرطة المائلة (زي /ق8910) بتتشال؛ ورقم الإذن اللي في الـ QR مش بيتحسب رقم فاتورة أبدًا",
-  "تقارير البرنامج كلها بقت ملفات إكسل بدل csv: هيدر ثابت وفلاتر، خط Arial، تواريخ حقيقية يوم/شهر/سنة من غير وقت، حدود رقيقة، عرض أعمدة بيوسّع على قد المحتوى، تظليل صفوف متبادل، ومن غير سطور نهاية. ملفات txt فضلت txt، وسجل الدوران rotation_log.csv فضل زي ما هو عشان زر التراجع",
-  "تسمية الفواتير: البرنامج بيقرا رقم الفاتورة المطبوع ورقم الـQR. لو مختلفين، الاسم بياخد الرقم المطبوع زي ما هو مكتوب في المستند، ولو واحد بس موجود بياخده",
-  "الصورة المصورة بزاوية: لما خيار «تصحيح الصفحة المقلوبة» مفتوح البرنامج بيعدّل اتجاهها قبل ما يقرا الخانة المطبوعة، فلما يكون مقفول الصفحة بتتقرا زي ما هي",
-  "كل اختلاف بين المطبوع والـQR بيتسجل في ملف invoice_number_differences.csv جنب الملفات، مش في الاسم ومش في الواجهة",
-  "أسرع: خطوتين كانوا بيتنفذوا في كل ملف من غير فايدة اتشالوا من المسار العادي"
+  "قراءة رقم الفاتورة على النموذج القديم: الشريط اللي بيتقص منه الرقم بقى بياخد اتحاد سطر اللافتين («رقم الفاتورة» و«تاريخ الفاتورة») بدل ما يتمركز على لافتة واحدة، فالرقم اللي مطبوع على سطر تاني أو باهت بقى جوّه الشريط",
+  "الخانة القديمة بتتقرا قبل القراية الواسعة، ولو رجّعت رقم القراية الواسعة بتتخطى — أسرع بحوالي ١٠ ثواني للصفحة، وبنفس النتيجة",
+  "وضع «كل الطرق»: لوب الباركود بيقف عند أول QR زي الوضع الموسّع، ومش بيلف على كل صور الصفحة بعد ما يلاقيه",
+  "التصعيد لـ«كل الطرق» بيستخدم نفس صورة الصفحة ونفس كلمات الـOCR اللي اتقروا في المحاولة الأولى، بدل ما يعيد تصوير الصفحة ويقراها من الأول",
+  "مقارنة الأرقام: أي رقم طوله مختلف عن رقم الاسم مش بيتقارن بيه خالص، ورقم 7 أرقام بفرق رقم واحد عن رقم إذن الـQR بيتحسب إذن مش فاتورة. النتيجة: لو مفيش رقم 8 أرقام الحالة «مش موجود» مش «ربما مختلف»، ومفيش صف في Doubtful",
+  "تنضيف: أرقام فاتورة حقيقية كانت مكتوبة في أمثلة الكود والتعليقات والملف التعريفي اتحوّلت لأرقام وهمية — تعليقات بس، مفيش أي تغيير في السلوك"
  ],
  "notes_en": [
-  "Audit of named files report: fixed a defect that made Excel ask to repair the file - an empty sheet carried an empty dataValidations element, which the file format does not allow",
-  "File and folder links in the report are plain Windows paths now (C:\\folder\\file.JPG) instead of file:// links, so they open straight from Excel and spaces or Arabic names stay as they are",
-  "A number read from its position on the page only (no invoice label found) that equals the name number now counts in the summary as matched by OCR and no longer appears as a row in the Doubtful sheet at all",
-  "Old 2023 form: the invoice number is read from the cell between «raqam al-fatoura» and «tarikh al-fatoura» - 8 digits, with the piece after the slash (like /q8910) dropped - and the permit number inside the QR is never counted as an invoice number",
-  "Every report the program writes is an Excel file now instead of csv: fixed header with filters, Arial, real d/m/y dates without a time, thin borders, column widths that fit the content, alternating row shading, and no end-of-report lines. txt files stay txt, and rotation_log.csv stays as it is because the undo button reads it back",
-  "Invoice Namer: the printed invoice number and the QR number are both read; when they differ the printed number names the file, exactly as printed, and when only one exists it is used",
-  "Sideways photo: with \"Fix flipped pages\" on, the page is turned upright before the printed cell is read; with it off the page is read exactly as it lies",
-  "Every difference between the printed number and the QR number is logged in invoice_number_differences.csv beside the copies, never in the name and never in the window",
-  "Faster: two steps that ran on every file without being needed are gone from the normal path"
+  "Old-form invoice number: the strip the number is cut from now spans both label lines («invoice number» and «invoice date») instead of being centred on one label, so a number printed on the other line, or printed faint, is inside the strip",
+  "The old-form cell is read before the wide read, and a number from it skips the wide read - about 10 seconds faster per page with the same result",
+  "Mode all: the barcode loop stops at the first QR like extended does, instead of walking every variant of the page image after it is found",
+  "Escalation to all methods reuses the page image and the OCR words from the first attempt instead of rendering and reading the page again",
+  "Number comparison: a number whose length differs from the name number is never compared with it, and a 7-digit number one digit away from the QR permit is the permit, not an invoice. So with no 8-digit number the state is not found, not possibly different, and there is no row in Doubtful",
+  "Clean-up: real invoice numbers written in code examples, comments and the readme became fake ones - comments only, no behaviour change"
  ],
- "released_at": "2026-12-08T11:41:24Z",
+ "released_at": "2026-12-08T12:44:51Z",
  "schema": 1,
  "schema_migration": false,
- "version": "4.1.15"
+ "version": "4.1.16"
 }
