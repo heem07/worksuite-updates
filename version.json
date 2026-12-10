@@ -1,7 +1,7 @@
 {
- "version": "4.1.36",
- "build_number": 40136,
- "released_at": "2026-12-10T11:58:09Z",
+ "version": "4.1.37",
+ "build_number": 40137,
+ "released_at": "2026-12-10T12:49:57Z",
  "expires": "2027-12-31T23:59:59Z",
  "big": false,
  "schema": 1,
@@ -9,9 +9,9 @@
  "min_allowed_build": 0,
  "deleted": [],
  "delta": {
-  "url": "https://github.com/heem07/worksuite-updates/releases/download/v4.1.36/WorkSuite_delta_4.1.36.zip",
-  "size": 165901,
-  "sha256": "62212707b75fbdd88feb3e0c232d492e3f964dc13900fc11531f3564260035f3"
+  "url": "https://github.com/heem07/worksuite-updates/releases/download/v4.1.37/WorkSuite_delta_4.1.37.zip",
+  "size": 282459,
+  "sha256": "e4d67bf1deecfb36c2c7d2a2f972ed2a465303bc65c10f92243cdd31c2bc0391"
  },
  "files": [
   {
@@ -261,7 +261,7 @@
   },
   {
    "path": "engines/app_version.py",
-   "sha256": "92010aad9cd79e611234117a90ae4e8f9ad30c705e3ed466223454ce17484032",
+   "sha256": "d86ca2e69bbfeb4a9b0e704be75b81ff8853101c2261c9d75154be771adfdefc",
    "size": 251
   },
   {
@@ -451,8 +451,8 @@
   },
   {
    "path": "engines/printed_check.py",
-   "sha256": "6e56005878389ede584cd55c07f8e553d6df3675ef22da999daa4a8bd2812662",
-   "size": 9422
+   "sha256": "7ba13136d9fc8c49f57a44c1d1c59ba348f1529ed1ca65ca7ce4cc2d08af46d6",
+   "size": 10262
   },
   {
    "path": "engines/remote_cmd_engine.py",
@@ -616,17 +616,17 @@
   }
  ],
  "notes_en": [
-  "The run is now two passes. Pass one names every page from its QR and writes the names into the folder straight away; the comparison against the printed invoice number runs afterwards, at the end of the run.",
-  "A page whose QR cannot be read is read in full immediately, in the same run. It is not sent to review for having a small, skewed or damaged code, and it does not wait for a second pass.",
-  "The QR pass renders each page at the smallest size that still gives the reader its full 1600-pixel picture, so a named page costs a fraction of what a full read costs.",
-  "The review list, the review sheets and the differences workbook are written at the end, after the comparison, so nothing about them arrives before the names do.",
-  "Nothing else changed: the header band still never names a file, never overrules a QR number and never creates a difference row; the QR name still stands when the printed cell disagrees, with the difference listed and no automatic correction."
+  "The comparison against the printed invoice number now reads the printed number on the pages it used to read nothing on. It looks for the «رقم الفاتورة» label at a wider range of sizes, so a page rendered larger than the size the template was cut at still gets its label found and its number read.",
+  "Measured on your seven pages: the printed number is now read and confirmed on three of them; before this build it was read on none. Where the cell still cannot be read with agreement, the page is listed as doubtful exactly as before.",
+  "A page whose printed number is read and disagrees with the QR is still listed as a difference and the QR name still stands.",
+  "Nothing else changed: no renaming, no new rule, no change to the QR pass, the review sheets or the workbook.",
+  "The pages that had no QR are untouched, as you asked."
  ],
  "notes_ar": [
-  "الشغل بقى مرحلتين: المرحلة الأولى تسمّي كل صفحة من الـQR وتطلع الأسماء في المجلد على طول، والمقارنة مع رقم الفاتورة المطبوع بتحصل بعد كده في آخر التشغيل.",
-  "أي صفحة الـQR بتاعها مش مقروء بتتقرا قراءة كاملة فورًا في نفس التشغيل، ومش بتتحوّل للمراجعة عشان الكود صغير أو مايل أو تالف، ومش بتستنى مرحلة تانية.",
-  "مرحلة الـQR بترندر الصفحة بأصغر مقاس لسه بيوصل للقارئ صورته الكاملة 1600 بكسل، فالصفحة اللي بتتسمى بتكلف جزء بسيط من تكلفة القراءة الكاملة.",
-  "قائمة المراجعة وكشوف المراجعة وملف الفروق بيتكتبوا في الآخر بعد المقارنة، فمفيش حاجة منهم بتوصل قبل الأسماء.",
-  "مفيش أي حاجة تانية اتغيرت: شريط العنوان لسه ما بيسمّيش ولا بيعدّل رقم الـQR ولا بيعمل سطر فروق، واسم الـQR لسه هو اللي بيفضل لو المطبوع اختلف، والفرق بيتسجل من غير تصحيح تلقائي."
+  "المقارنة مع رقم الفاتورة المطبوع بقت بتقرا الرقم المطبوع في الصفحات اللي كانت ما بتقرا فيه حاجة. البحث عن علامة «رقم الفاتورة» بقى على مدى مقاسات أوسع، فالصفحة اللي بتترندر بمقاس أكبر من المقاس اللي القالب اتقص عليه لسه بتتلاقى علامتها ورقمها بيتقرا.",
+  "مقاس على صفحاتك السبعة: الرقم المطبوع بقى بيتقرا ويتأكد في تلاتة منهم، وقبل التحديث ده كان ما بيتقراش في ولا واحدة. وأي خانة لسه ما بتتقراش باتفاق، الصفحة بتتسجل مشكوك فيها زي ما كانت بالظبط.",
+  "أي صفحة رقمها المطبوع بيتقرا ويختلف مع الـQR لسه بتتسجل كفرق واسم الـQR لسه هو اللي بيفضل.",
+  "مفيش أي حاجة تانية اتغيرت: مفيش إعادة تسمية ولا قاعدة جديدة ولا تغيير في مرحلة الـQR ولا كشوف المراجعة ولا الملف.",
+  "الصفحات اللي ملهاش QR متلمستش، زي ما طلبت."
  ]
 }
