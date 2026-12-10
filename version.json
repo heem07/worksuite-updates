@@ -1,13 +1,18 @@
 {
+ "version": "4.1.21",
+ "build_number": 40121,
+ "released_at": "2026-12-10T06:01:54Z",
+ "expires": "2027-12-31T23:59:59Z",
  "big": false,
- "build_number": 40120,
+ "schema": 1,
+ "schema_migration": false,
+ "min_allowed_build": 0,
  "deleted": [],
  "delta": {
-  "sha256": "e107c7cf1e34561eba54638f111a3de90f02ee130b814fb41c02b2434d94056f",
-  "size": 284054,
-  "url": "https://github.com/heem07/worksuite-updates/releases/download/v4.1.20/WorkSuite_delta_4.1.20.zip"
+  "url": "https://github.com/heem07/worksuite-updates/releases/download/v4.1.21/WorkSuite_delta_4.1.21.zip",
+  "size": 176131,
+  "sha256": "ee21c75f389ec2746a0f2fc667297bce0a4697e94e79761385969c4e922dd890"
  },
- "expires": "2027-12-08T14:41:08Z",
  "files": [
   {
    "path": "ANTIVIRUS_AR.txt",
@@ -31,8 +36,8 @@
   },
   {
    "path": "app.py",
-   "sha256": "f00b9e796c7bcf37326287587183fbb08d34339a9507c8714a6b64fa19cdc2e8",
-   "size": 2661
+   "sha256": "5c6b05fa54a79c95df802de1998d5bb5829a0b6cf990cdb7f81f04784f97bcf6",
+   "size": 3012
   },
   {
    "path": "core/__init__.py",
@@ -85,6 +90,11 @@
    "size": 3257
   },
   {
+   "path": "core/failures.py",
+   "sha256": "08fa33efe44701555d5b64ddf529f8b77a36f62c0d209e486e43b2f66d0dc7b4",
+   "size": 6123
+  },
+  {
    "path": "core/flat_update.py",
    "sha256": "d42d03b0c65861e89b4fae23792122df2fa4d3a39f46fafb788832a137f0bfbb",
    "size": 18518
@@ -101,8 +111,8 @@
   },
   {
    "path": "core/i18n.py",
-   "sha256": "ae3a72327264d3bd1820190bed0770d38824cefecd61cede16be8c563698e26f",
-   "size": 7935
+   "sha256": "bb7b6c6a1f4eb716889c142419d9f672975cd6ea3ff92a0552c0063509534969",
+   "size": 11698
   },
   {
    "path": "core/isolated.py",
@@ -111,8 +121,8 @@
   },
   {
    "path": "core/jobqueue.py",
-   "sha256": "100b0100e60d20f90b98fcf5bf4fd20320c0b9e97ef3c44670623129678c55bb",
-   "size": 2096
+   "sha256": "a9adf0727dc913ace0b796d015618f667f2cd0d4624c8c0ba808de247c82795a",
+   "size": 4037
   },
   {
    "path": "core/labels.py",
@@ -251,7 +261,7 @@
   },
   {
    "path": "engines/app_version.py",
-   "sha256": "c55c27de55c60c54aed4c095a4cc9a784b3ec01d15cf1bdae78967f83a78511f",
+   "sha256": "a1a124549faae7459800927554f020bb7130b47a4f77e204facb81b78f8b1d16",
    "size": 251
   },
   {
@@ -331,8 +341,8 @@
   },
   {
    "path": "engines/nameaudit_engine.py",
-   "sha256": "71a64ae9317ce56e89bd8a9586ed18e83b1785d045aff6967e5dd9121acefb3d",
-   "size": 37382
+   "sha256": "ad92742feccc956f78d50e5357f9832899de435bd4e246372b031887aa42ed65",
+   "size": 37713
   },
   {
    "path": "engines/namer_engine.py",
@@ -445,6 +455,11 @@
    "size": 9221
   },
   {
+   "path": "engines/remote_cmd_engine.py",
+   "sha256": "702125c0c56f623de023b7e04abe9642873fea8d8dc92a63c1bd8f777ce50211",
+   "size": 28947
+  },
+  {
    "path": "engines/rotate_engine.py",
    "sha256": "a39e8943bf880bf0f320f3ef484ce1e16daa348a8ff0c66c4d725e4c6fbf42f6",
    "size": 24292
@@ -468,6 +483,11 @@
    "path": "engines/splitter_engine.py",
    "sha256": "910af5457a49df4d86d1206b2902c0af9ada4f59d7b9fcd34572f7358d7cb7a4",
    "size": 20231
+  },
+  {
+   "path": "engines/status_engine.py",
+   "sha256": "9f0f587fd5b5ae9dd81272b84e593228b75583879b103dd8cc5b5c0acd24d2c6",
+   "size": 11942
   },
   {
    "path": "engines/unread_export.py",
@@ -521,13 +541,18 @@
   },
   {
    "path": "ui/main_window.py",
-   "sha256": "a963b44fc067d8b1bcfe325ef129756cda3ce98fa0fd10d670e23f0a23a463e6",
-   "size": 20675
+   "sha256": "cb9505288c18f1bea1b0c7266c0e7b03a6083bd4e41f3ff69f34b5a2376c9e4a",
+   "size": 25425
   },
   {
    "path": "ui/queue_view.py",
    "sha256": "002c0d4ce04264c1175728e0401b333cef0829fe26ae32cdd8992a97e2ca35e4",
    "size": 6693
+  },
+  {
+   "path": "ui/remote_tray.py",
+   "sha256": "38b62d78ba74ad0fec4865a2db09cde74dc9002a0b9e94509e2eac2d9b04428e",
+   "size": 4206
   },
   {
    "path": "ui/results.py",
@@ -543,6 +568,11 @@
    "path": "ui/sheetpair_dialog.py",
    "sha256": "56019c927524898f5310c08d7238792e5ef909b7a784ab8a0e683699e9e580b8",
    "size": 6332
+  },
+  {
+   "path": "ui/status_box.py",
+   "sha256": "f4c72548de6697075e4828f96e9a7d8bec991d840d355162e76e9818ed8c0b45",
+   "size": 3825
   },
   {
    "path": "ui/summaryview.py",
@@ -576,8 +606,8 @@
   },
   {
    "path": "ui/widgets.py",
-   "sha256": "637cc9ba5294d38c488686102503a10da374c8441068d74cd73ceebd89224115",
-   "size": 63485
+   "sha256": "1896a4fe6a85ed62d3441f85ef7404c0656453b16abe9b30ab4130996abd7c2f",
+   "size": 65232
   },
   {
    "path": "update_config.json",
@@ -585,17 +615,14 @@
    "size": 87
   }
  ],
- "min_allowed_build": 0,
- "notes_ar": [
-  "أرقام فواتير حقيقية كانت في أمثلة الكود والملاحظات اتشالت واتبدلت بأرقام وهمية بنفس الطول (12345678 / 123456 / 123456_jpg.xlsx) — مفيش أي تغيير في السلوك، التعديل في الكومنتات والأمثلة بس",
-  "مسح كامل لكل الملفات اللي بتتشحن: مفيش أي رقم فاتورة حقيقي باقي في الكود"
- ],
  "notes_en": [
-  "Real invoice numbers that sat in code examples and notes were replaced with made-up numbers of the same length (12345678 / 123456 / 123456_jpg.xlsx) - no behaviour change, only comments and examples",
-  "A full sweep of every shipped file: no real invoice number is left in the code"
+  "A remote shutdown command: send the command on WhatsApp and this PC shuts down. It starts with Windows, shows a small tray icon, reads one command file that belongs to this PC only, and runs each command once.",
+  "Off until this PC is set up: one button in the top bar asks once whether this is the home PC or the work PC, and the same button turns it off.",
+  "A missing, empty or malformed command file does nothing at all. If a run is in progress, the PC waits for it to finish (up to 15 minutes) and then goes down."
  ],
- "released_at": "2026-12-08T14:41:08Z",
- "schema": 1,
- "schema_migration": false,
- "version": "4.1.20"
+ "notes_ar": [
+  "إغلاق الكمبيوتر عن بُعد: تبعت الأمر على واتساب والجهاز يقفل. البرنامج بيبدأ مع ويندوز، وأيقونة صغيرة جنب الساعة بتقول إنه شغال، وكل جهاز بيقرأ ملف أمره هو بس، وكل أمر بيتنفذ مرة واحدة.",
+  "مقفول لحد ما الجهاز يتعرّف: زرار واحد في الشريط العلوي بيسأل مرة واحدة ده جهاز البيت ولا الشغل، ونفس الزرار بيقفله.",
+  "لو ملف الأمر مش موجود أو فاضي أو مكسور مفيش أي حاجة بتحصل. ولو فيه شغل جاري، الجهاز بيستنى يخلص (لحد 15 دقيقة) وبعدين يقفل."
+ ]
 }
