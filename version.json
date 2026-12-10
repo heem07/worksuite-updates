@@ -1,7 +1,7 @@
 {
- "version": "4.1.29",
- "build_number": 40129,
- "released_at": "2026-12-10T09:10:27Z",
+ "version": "4.1.30",
+ "build_number": 40130,
+ "released_at": "2026-12-10T09:14:36Z",
  "expires": "2027-12-31T23:59:59Z",
  "big": false,
  "schema": 1,
@@ -9,9 +9,9 @@
  "min_allowed_build": 0,
  "deleted": [],
  "delta": {
-  "url": "https://github.com/heem07/worksuite-updates/releases/download/v4.1.29/WorkSuite_delta_4.1.29.zip",
-  "size": 175920,
-  "sha256": "3942089964699961fa00f7ad5d45131d0aabadb9990e8da6514dd7233d6acab5"
+  "url": "https://github.com/heem07/worksuite-updates/releases/download/v4.1.30/WorkSuite_delta_4.1.30.zip",
+  "size": 176211,
+  "sha256": "602e64f48432d3e40828f99f10ee6018c092503bc0101c51f0e12947f0726946"
  },
  "files": [
   {
@@ -261,7 +261,7 @@
   },
   {
    "path": "engines/app_version.py",
-   "sha256": "bcc7a2941e511367181f170d89055c4a14878978e54ed643435a58a1ab87115f",
+   "sha256": "7b1f548de02101e360cdf7997f913a1a440cf5d9cd0fc91debe3b414f3d42512",
    "size": 251
   },
   {
@@ -346,8 +346,8 @@
   },
   {
    "path": "engines/namer_engine.py",
-   "sha256": "58325c7afec6c0132c63c8593cca136c9e431f6f7271da1cf87bb2362969fd32",
-   "size": 48192
+   "sha256": "79de81708c8d9e70ab386738c1f3e5ff16ff4ea5ab2f64a07f727ec66e9c4928",
+   "size": 49177
   },
   {
    "path": "engines/naming_core.py",
@@ -616,15 +616,15 @@
   }
  ],
  "notes_en": [
-  "The invoice namer now reads up to 3 pages at a time instead of one, and drops to 2 then 1 by itself if memory gets tight. Names, grouping, review lists and the output order are unchanged: pages are still used in their original order.",
-  "The namer now finds the highest number of pages the machine can take while it runs: it goes up as well as down, still never above 3, and records the free memory at every page start and finish in the status file.",
-  "The namer now uses its own measured memory figure for this job, about 400 MB per page being read, with 1 GB kept in reserve per page and 2.5 GB left free. On an 8 GB machine with 4 to 5 GB free that is 2 pages at a time, and 3 from about 5.5 GB free. Every other tool in WorkSuite keeps its memory behaviour exactly as before.",
-  "The tables you open from the combiner, search-and-make, the rotate-only log and the name audit are now Excel files instead of text or CSV. The rotate-only tool keeps its own internal record as before, and you also get an Excel copy of it."
+  "The invoice namer now checks memory before every page and runs as many pages at once as the machine can take: it adds a page at a time while memory is healthy and drops back at once when it gets tight. On an 8 GB machine with 2 cores that means 2 pages at a time when memory allows, and 1 when it does not.",
+  "OCR now runs one thread per page, so two pages at a time really use two threads instead of fighting over the same cores. Measured here, the single-thread setting made the same OCR work about three times faster than before.",
+  "Free memory at every page start and finish is written into the status file, so the real headroom on the machine is measured instead of estimated.",
+  "The tables you open from the combiner, search-and-make, the rotate-only log and the name audit are Excel files instead of text or CSV. The rotate-only tool keeps its own internal record as before, and you also get an Excel copy of it."
  ],
  "notes_ar": [
-  "برنامج التسمية بقى يقرا لحد 3 صفحات في نفس الوقت بدل صفحة واحدة، وبينزّل لوحده لـ2 وبعدين 1 لو الذاكرة ضاقت. الأسماء والتجميع وقوايم المراجعة وترتيب المخرجات زي ما هي: الصفحات بتتستخدم بترتيبها الأصلي.",
-  "برنامج التسمية بقى بيدور على أعلى عدد صفحات الجهاز يقدر عليه وهو شغال: بيزيد كمان مش بينزل بس، وبرضه مش أكتر من 3، وبيسجل الذاكرة الفاضية مع كل صفحة بتبدأ وبتخلص في ملف الحالة.",
-  "البرنامج بقى بيحسب ذاكرة التسمية برقم مقاس خاص بيها، حوالي 400 ميجا لكل صفحة بتتقرا، مع 1 جيجا محجوزة لكل صفحة و2.5 جيجا تسيبها فاضية. على جهاز 8 جيجا فيه 4 لـ5 جيجا فاضية يبقى صفحتين في نفس الوقت، و3 من حوالي 5.5 جيجا فاضية. باقي أدوات WorkSuite ذاكرتها زي ما هي بالظبط.",
+  "برنامج التسمية بقى بيقيس الذاكرة قبل كل صفحة، وبيشغّل أكبر عدد صفحات الجهاز يقدر عليه: بيزيد صفحة صفحة طول ما الذاكرة كويسة، وبينزّل على طول أول ما تضيق. على جهاز 8 جيجا بـ2 أنوية يعني صفحتين في نفس الوقت لما الذاكرة تسمح، وصفحة واحدة لما متسمحش.",
+  "الـOCR بقى بيفتح ثريد واحد لكل صفحة، فصفحتين في نفس الوقت بيستخدموا ثريدين فعلاً بدل ما يتخانقوا على نفس الأنوية. مقاس هنا: نفس الشغل بقى أسرع حوالي 3 مرات بالإعداد ده.",
+  "الذاكرة الفاضية بتتسجل في ملف الحالة مع بداية ونهاية كل صفحة، فالهامش الحقيقي على الجهاز بيتقاس مش بيتخمن.",
   "الجداول اللي بتفتحها من الدمج والبحث والتسمية وسجل تدوير الصفحات بقت ملفات Excel بدل نص أو CSV. أداة التدوير بتحتفظ بسجلها الداخلي زي الأول، وبتاخد كمان نسخة Excel منه."
  ]
 }
