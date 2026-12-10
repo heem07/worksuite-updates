@@ -1,7 +1,7 @@
 {
- "version": "4.1.24",
- "build_number": 40124,
- "released_at": "2026-12-10T08:11:26Z",
+ "version": "4.1.25",
+ "build_number": 40125,
+ "released_at": "2026-12-10T08:30:43Z",
  "expires": "2027-12-31T23:59:59Z",
  "big": false,
  "schema": 1,
@@ -9,9 +9,9 @@
  "min_allowed_build": 0,
  "deleted": [],
  "delta": {
-  "url": "https://github.com/heem07/worksuite-updates/releases/download/v4.1.24/WorkSuite_delta_4.1.24.zip",
-  "size": 32779,
-  "sha256": "2ea858ace4e9ff49bdbc6cdc8453240b695a461c23da9794c6bffc5407c85fa4"
+  "url": "https://github.com/heem07/worksuite-updates/releases/download/v4.1.25/WorkSuite_delta_4.1.25.zip",
+  "size": 35586,
+  "sha256": "f85dada2cf0dacef640af6ce18bfffd2bc1fe4a0eb64bcbdcc057dd21e2ac4c8"
  },
  "files": [
   {
@@ -111,8 +111,8 @@
   },
   {
    "path": "core/i18n.py",
-   "sha256": "68860558cbd03360a1f21ef430c5cec42a167b77d05a426ae1de6d4e8b3a087d",
-   "size": 11838
+   "sha256": "fe1ee948f17ebf16e67daa0b343c20f01bd248aa868d02cd58eb7fe210987185",
+   "size": 11941
   },
   {
    "path": "core/isolated.py",
@@ -261,7 +261,7 @@
   },
   {
    "path": "engines/app_version.py",
-   "sha256": "1add8d46477c5489ee20bd6fe75b9bc9114f3e4344bfb3d2852adeffd478a424",
+   "sha256": "aaf5f7fc31b0a20d9c0da4b56ac46b12b858160a76eb33a88b470f6d6ccca628",
    "size": 251
   },
   {
@@ -456,8 +456,8 @@
   },
   {
    "path": "engines/remote_cmd_engine.py",
-   "sha256": "a9f6f9677cbfd566909528260b80f27506fa277ee7b3503e43882105900752a3",
-   "size": 32738
+   "sha256": "6cc8bcbf71f2b7cce25251a981bc077023968da72d2b63116e9cc21f40e7a44b",
+   "size": 41700
   },
   {
    "path": "engines/rotate_engine.py",
@@ -551,8 +551,8 @@
   },
   {
    "path": "ui/remote_tray.py",
-   "sha256": "f5aedb6527fa09f655cc99f220722bee8eb285f89727ba32691fea7372e4d224",
-   "size": 5158
+   "sha256": "0517a79984e664f282a8a8ad23a6df7bd26ead95d111a2747bcd27fa77fde222",
+   "size": 5492
   },
   {
    "path": "ui/results.py",
@@ -616,13 +616,11 @@
   }
  ],
  "notes_en": [
-  "The update check now reads version.json and version.json.sig from the GitHub contents API (Accept: raw) instead of the raw.githubusercontent link, so a fresh release is never refused with a bad-signature message for a few minutes after publishing.",
-  "If the API is busy or rate limited it falls back to the raw link by itself, so a transient API error never blocks an update.",
-  "A signature that still does not match is re-read three times, waiting 5, then 10, then 15 seconds, before it is reported as a bad signature."
+  "Remote command channel: lock screen added. Signed, single-use and fresh exactly like shutdown, but instant: no countdown, because a lock is harmless.",
+  "Replay protection for every remote command, shutdown included: a unique id, a 10 minute freshness window, the last 20 ids and the time of the last command kept on the PC in two files, a command older than the last one run is refused, and nothing runs if its id cannot be recorded."
  ],
  "notes_ar": [
-  "فحص التحديث بقى بيقرأ version.json و version.json.sig من واجهة GitHub (Accept: raw) بدل رابط raw.githubusercontent، فالإصدار الجديد مايترفضش برسالة توقيع غلط في الدقايق اللي بعد النشر.",
-  "لو الواجهة مشغولة أو وصلت حد الاستخدام، بيرجع لوحده للرابط القديم، فأي خطأ مؤقت مايوقفش التحديث.",
-  "ولو التوقيع لسه مش مطابق، بيقرأ الملفين تاني ثلاث مرات بفواصل 5 ثم 10 ثم 15 ثانية قبل ما يقول إن التوقيع غلط."
+  "قناة الأوامر عن بُعد: اتضاف قفل الشاشة. موقّع ومستعمل مرة واحدة وزيه زي الإغلاق، بس فوري: من غير عدّ تنازلي، لأن القفل مش بيضر حاجة.",
+  "حماية من التكرار لكل أمر عن بُعد، والإغلاق كمان: معرّف فريد، وصلاحية ١٠ دقايق بس، وآخر ٢٠ معرّف ووقت آخر أمر محفوظين على الجهاز في ملفين، وأي أمر أقدم من اللي اتنفذ قبله بيترفض، ومفيش أمر بيتنفذ لو معرّفه ماتسجلش."
  ]
 }
