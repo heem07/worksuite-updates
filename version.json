@@ -1,7 +1,7 @@
 {
- "version": "4.1.37",
- "build_number": 40137,
- "released_at": "2026-12-10T12:49:57Z",
+ "version": "4.1.38",
+ "build_number": 40138,
+ "released_at": "2026-12-10T12:54:48Z",
  "expires": "2027-12-31T23:59:59Z",
  "big": false,
  "schema": 1,
@@ -9,9 +9,9 @@
  "min_allowed_build": 0,
  "deleted": [],
  "delta": {
-  "url": "https://github.com/heem07/worksuite-updates/releases/download/v4.1.37/WorkSuite_delta_4.1.37.zip",
-  "size": 282459,
-  "sha256": "e4d67bf1deecfb36c2c7d2a2f972ed2a465303bc65c10f92243cdd31c2bc0391"
+  "url": "https://github.com/heem07/worksuite-updates/releases/download/v4.1.38/WorkSuite_delta_4.1.38.zip",
+  "size": 283385,
+  "sha256": "4d68588dcfb38f5277cc86892eb396591eeabcccd46a03253ff8b34e29f94b22"
  },
  "files": [
   {
@@ -261,7 +261,7 @@
   },
   {
    "path": "engines/app_version.py",
-   "sha256": "d86ca2e69bbfeb4a9b0e704be75b81ff8853101c2261c9d75154be771adfdefc",
+   "sha256": "ce827e12d0e6339d6d10283fcf99ed0e985bb307e1d4ef1837feef847830c6a0",
    "size": 251
   },
   {
@@ -346,8 +346,8 @@
   },
   {
    "path": "engines/namer_engine.py",
-   "sha256": "5647b0159893209bb4fa67dbc380239a63eca91a098160c3f9828ec09d740dc5",
-   "size": 64294
+   "sha256": "32246340a15bd9eab8d26372a90ac80d5b46b1df6b3a4a5c4a838396cf263ac8",
+   "size": 66943
   },
   {
    "path": "engines/naming_core.py",
@@ -486,8 +486,8 @@
   },
   {
    "path": "engines/status_engine.py",
-   "sha256": "4880ff4d64ca8fe3cab5c762474326804010a7765fdad8525e76e72a2eaee3b8",
-   "size": 17931
+   "sha256": "39b861a41b3bf697f0ba511eb08082a047b4171ed104b2c00f9af1717b30d8c0",
+   "size": 18548
   },
   {
    "path": "engines/unread_export.py",
@@ -616,17 +616,17 @@
   }
  ],
  "notes_en": [
-  "The comparison against the printed invoice number now reads the printed number on the pages it used to read nothing on. It looks for the «رقم الفاتورة» label at a wider range of sizes, so a page rendered larger than the size the template was cut at still gets its label found and its number read.",
-  "Measured on your seven pages: the printed number is now read and confirmed on three of them; before this build it was read on none. Where the cell still cannot be read with agreement, the page is listed as doubtful exactly as before.",
-  "A page whose printed number is read and disagrees with the QR is still listed as a difference and the QR name still stands.",
-  "Nothing else changed: no renaming, no new rule, no change to the QR pass, the review sheets or the workbook.",
-  "The pages that had no QR are untouched, as you asked."
+  "The log now prints one line for every page the comparison could not confirm: the file, the page, the reason, the printed number when it was read, and the QR number.",
+  "The reason names which case it is: the printed cell was found but its number could not be read with agreement, the «رقم الفاتورة» label was not found on the page, the read came from the header band only, or a different number appeared and its place could not be located.",
+  "A page with no valid QR says so, and a page that was not read at all says that too.",
+  "The status file now moves while a run is going. A progress note is pushed at most every 30 seconds instead of waiting the full five-minute heartbeat, and a run that is busy but not progressing still sends a heartbeat every 90 seconds. A live run can no longer look like a dead one.",
+  "Nothing else changed: the comparison, the names, the QR pass, the workbook and the counters are exactly as they were in 4.1.37."
  ],
  "notes_ar": [
-  "المقارنة مع رقم الفاتورة المطبوع بقت بتقرا الرقم المطبوع في الصفحات اللي كانت ما بتقرا فيه حاجة. البحث عن علامة «رقم الفاتورة» بقى على مدى مقاسات أوسع، فالصفحة اللي بتترندر بمقاس أكبر من المقاس اللي القالب اتقص عليه لسه بتتلاقى علامتها ورقمها بيتقرا.",
-  "مقاس على صفحاتك السبعة: الرقم المطبوع بقى بيتقرا ويتأكد في تلاتة منهم، وقبل التحديث ده كان ما بيتقراش في ولا واحدة. وأي خانة لسه ما بتتقراش باتفاق، الصفحة بتتسجل مشكوك فيها زي ما كانت بالظبط.",
-  "أي صفحة رقمها المطبوع بيتقرا ويختلف مع الـQR لسه بتتسجل كفرق واسم الـQR لسه هو اللي بيفضل.",
-  "مفيش أي حاجة تانية اتغيرت: مفيش إعادة تسمية ولا قاعدة جديدة ولا تغيير في مرحلة الـQR ولا كشوف المراجعة ولا الملف.",
-  "الصفحات اللي ملهاش QR متلمستش، زي ما طلبت."
+  "السجل بقى بيطبع سطر لكل صفحة المقارنة ما أكدتهاش: الملف، والصفحة، والسبب، والرقم المطبوع لو اتقرا، ورقم الـQR.",
+  "والسبب بيقول الحالة بالظبط: الخانة اتلقت والرقم اللي جنبها ما اتقراش باتفاق، أو علامة «رقم الفاتورة» ما اتلقتش في الصفحة، أو القراءة جات من شريط العنوان بس، أو رقم مختلف ظهر ومكانه ما اتحددش.",
+  "أي صفحة ملهاش QR صالح بتقول كده، وأي صفحة ما اتقرتش خالص بتقول كده كمان.",
+  "ملف الحالة بقى بيتحرك والتشغيل شغال: أي تقدم بيتبعت كل 30 ثانية بالكتير بدل ما يستنى نبضة الخمس دقايق، والتشغيل اللي شغال من غير تقدم لسه بيبعت نبضة كل 90 ثانية. التشغيل الحي مش هيبان زي الميت.",
+  "مفيش أي حاجة تانية اتغيرت: المقارنة والأسماء ومرحلة الـQR والملف والعدادات زي ما هي في 4.1.37 بالظبط."
  ]
 }
