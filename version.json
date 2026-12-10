@@ -1,7 +1,7 @@
 {
- "version": "4.1.34",
- "build_number": 40134,
- "released_at": "2026-12-10T10:46:13Z",
+ "version": "4.1.35",
+ "build_number": 40135,
+ "released_at": "2026-12-10T11:14:36Z",
  "expires": "2027-12-31T23:59:59Z",
  "big": false,
  "schema": 1,
@@ -9,9 +9,9 @@
  "min_allowed_build": 0,
  "deleted": [],
  "delta": {
-  "url": "https://github.com/heem07/worksuite-updates/releases/download/v4.1.34/WorkSuite_delta_4.1.34.zip",
-  "size": 122399,
-  "sha256": "24058c44210b2b439594bc34092d91c5adb16efc7997bd86b70e7d4cc998bf90"
+  "url": "https://github.com/heem07/worksuite-updates/releases/download/v4.1.35/WorkSuite_delta_4.1.35.zip",
+  "size": 164048,
+  "sha256": "df573d7c4e2cf3ef0f1473e4dec2acd748ca5494f44cc21de14c354e54581b95"
  },
  "files": [
   {
@@ -241,8 +241,8 @@
   },
   {
    "path": "core/xlsx_report.py",
-   "sha256": "5ade0b77b8e2bef5a56e9ebe6054cb4855a34e72447093a633c69d863e864f2b",
-   "size": 3759
+   "sha256": "689c71cbbb10b5df1eba872dbec7b0205f038079e9955d252dd30a5ae9d0228b",
+   "size": 4751
   },
   {
    "path": "core/xmlsafe.py",
@@ -261,7 +261,7 @@
   },
   {
    "path": "engines/app_version.py",
-   "sha256": "aabd3c6b8d394708fa9d101fa695db8b1abdfbb3a7881cc047f81f9ef3cfd9ad",
+   "sha256": "6ac57d19d1d40d557afb4a98f3b061704d38aa49f23e349d08b49314a71cd46b",
    "size": 251
   },
   {
@@ -346,18 +346,18 @@
   },
   {
    "path": "engines/namer_engine.py",
-   "sha256": "11bba2582b4410083143eb9ad77cf986bf7c52674f611cf09c7079ce63c67703",
-   "size": 58330
+   "sha256": "17a3320e343e58ca16d93196be5ee73308712d6a194ab4eedcfe00871dd7f50a",
+   "size": 61782
   },
   {
    "path": "engines/naming_core.py",
-   "sha256": "00dd7583e9d9893eb6de8cae1a87bfeeeeee10361fddaf2c227e2bf4b711b46d",
-   "size": 47748
+   "sha256": "04ebdc3dd72f46cd6cd9565ad71db2a02b5d1f6da7a212e72ff556617f040803",
+   "size": 47897
   },
   {
    "path": "engines/naming_engine.py",
-   "sha256": "7a40c074b24b02525b5cc8bd064ce87b90d50759ef416181e666a41d741cd8ad",
-   "size": 59537
+   "sha256": "40fbb8e7c8a91816ccf79745838778cd89d9d12d47219a526dcacf6db31561e5",
+   "size": 61137
   },
   {
    "path": "engines/naming_label.py",
@@ -451,8 +451,8 @@
   },
   {
    "path": "engines/printed_check.py",
-   "sha256": "b24549fe7dbaa255b6d6a943e295361b4c1ab0b884ac348c869ae3779a7f0612",
-   "size": 9221
+   "sha256": "6e56005878389ede584cd55c07f8e553d6df3675ef22da999daa4a8bd2812662",
+   "size": 9422
   },
   {
    "path": "engines/remote_cmd_engine.py",
@@ -486,8 +486,8 @@
   },
   {
    "path": "engines/status_engine.py",
-   "sha256": "4e8a8a80a5575ae7f9c2de187cfbfd4cf0c011da3c12e12c14c6950429060f4b",
-   "size": 17812
+   "sha256": "4880ff4d64ca8fe3cab5c762474326804010a7765fdad8525e76e72a2eaee3b8",
+   "size": 17931
   },
   {
    "path": "engines/unread_export.py",
@@ -616,13 +616,19 @@
   }
  ],
  "notes_en": [
-  "Page reading goes back to full speed: the OCR thread limit is no longer forced when one page is read at a time, which is what slowed the 12:44 run to 41.4 s a page against 18.4 s before.",
-  "Two pages at a time still cap their threads at the number of cores divided by the pages in flight, so the CPU is never oversubscribed.",
-  "Free memory is now recorded at every page even when pages are read one at a time, together with the thread setting each page ran under."
+  "The QR names the file: on the invoices tested its fields are the invoice number, the delivery permit, the supply order and the supply request, and the name is invoice-permit.",
+  "The header band can no longer name a file, overrule a QR number, or create a difference row. On real pages it produced numbers that are not printed anywhere, so it may only send the page to review.",
+  "When the printed cell is read confidently and differs from the QR, the QR name stays and the difference is listed with both numbers and the reason, with no automatic correction.",
+  "The differences workbook shows what the QR held and what the cell read side by side, lists any name that came out twice in one run, and carries two links: one opens the invoice, one opens its folder.",
+  "A QR names a page only when it is the only valid payload on it, its number is the expected shape, and the permit half is present and different from the invoice number.",
+  "The run summary says how many pages took the QR on trust, and more than one invoice can be read at a time within the same memory and cores guard."
  ],
  "notes_ar": [
-  "قراءة الصفحات رجعت لسرعتها: لم يعد تحديد عدد خيوط القراءة مفروضًا عند قراءة صفحة واحدة في المرة، وهو ما أبطأ تشغيل 12:44 إلى 41.4 ثانية للصفحة بدل 18.4.",
-  "عند قراءة صفحتين معًا يبقى عدد الخيوط محدودًا بعدد أنوية المعالج مقسومًا على عدد الصفحات الجاري قراءتها، فلا يحدث تحميل زائد.",
-  "الذاكرة الحرة تُسجَّل الآن مع كل صفحة حتى عند القراءة صفحة واحدة في المرة، ومعها إعداد الخيوط الذي عملت به كل صفحة."
+  "الـQR هو الذي يسمّي الملف: في الفواتير اللي اتجربت عليه حقوله هي رقم الفاتورة ورقم الإذن وأمر التوريد وطلب الإمداد، والاسم فاتورة-إذن.",
+  "الشريط العلوي لم يعد يسمّي ملف ولا يتجاوز رقم الـQR ولا يعمل صف فروق. على صفحات حقيقية طلّع أرقام مش مطبوعة في أي مكان، فبقى مسموح له بس إنه يحوّل الصفحة للمراجعة.",
+  "لما الخانة المطبوعة تتقرأ بثقة وتختلف عن الـQR، اسم الـQR يفضل والفرق يتسجل بالرقمين والسبب، من غير تصحيح تلقائي.",
+  "ملف الفروق يعرض اللي الـQR شاله واللي الخانة قرأته جنب بعض، ويسجّل أي اسم طلع مرتين في نفس التشغيل، ومعاه لينكين: واحد يفتح الفاتورة وواحد يفتح الفولدر.",
+  "الـQR يسمّي الصفحة بس لو كان القيمة الصحيحة الوحيدة فيها، ورقمه بالشكل المتوقع، ونص الإذن موجود ومختلف عن رقم الفاتورة.",
+  "ملخص التشغيل يقول كام صفحة اتاخد فيها الـQR من غير تحقق، وأكتر من فاتورة تتقرأ في نفس الوقت بنفس حارس الذاكرة والأنوية."
  ]
 }
