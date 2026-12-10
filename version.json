@@ -1,7 +1,7 @@
 {
- "version": "4.1.28",
- "build_number": 40128,
- "released_at": "2026-12-10T08:57:37Z",
+ "version": "4.1.29",
+ "build_number": 40129,
+ "released_at": "2026-12-10T09:10:27Z",
  "expires": "2027-12-31T23:59:59Z",
  "big": false,
  "schema": 1,
@@ -9,9 +9,9 @@
  "min_allowed_build": 0,
  "deleted": [],
  "delta": {
-  "url": "https://github.com/heem07/worksuite-updates/releases/download/v4.1.28/WorkSuite_delta_4.1.28.zip",
-  "size": 78437,
-  "sha256": "2bc2e21af3603789e054f252232068efeae4e9c3615474b6f2551a1b21b60a58"
+  "url": "https://github.com/heem07/worksuite-updates/releases/download/v4.1.29/WorkSuite_delta_4.1.29.zip",
+  "size": 175920,
+  "sha256": "3942089964699961fa00f7ad5d45131d0aabadb9990e8da6514dd7233d6acab5"
  },
  "files": [
   {
@@ -51,8 +51,8 @@
   },
   {
    "path": "core/audit.py",
-   "sha256": "9e211441266033a7630228af8a59d6a3672c0eb0111abed7f63a0d48ade2c043",
-   "size": 7548
+   "sha256": "5642b1a24ff212c69c01038bdc711b06490165dd5112b7c2b53576510e5b2fcb",
+   "size": 7648
   },
   {
    "path": "core/clipboard_table.py",
@@ -181,8 +181,8 @@
   },
   {
    "path": "core/profile.py",
-   "sha256": "171da429bf6f32ba63206f8b2225ecfc841fdb36a1341730a20b7c7fb84817d0",
-   "size": 15316
+   "sha256": "84432cb83b98eaa3cafcee9083e862d8166304aeb6af3aaa76cdfd0a1fe37412",
+   "size": 16139
   },
   {
    "path": "core/pyside_guard.py",
@@ -261,7 +261,7 @@
   },
   {
    "path": "engines/app_version.py",
-   "sha256": "70a97c69cd48d7039e124a7ad9818d3408efa06903899597d633869cf74aa071",
+   "sha256": "bcc7a2941e511367181f170d89055c4a14878978e54ed643435a58a1ab87115f",
    "size": 251
   },
   {
@@ -291,8 +291,8 @@
   },
   {
    "path": "engines/combiner_engine.py",
-   "sha256": "eb17524d36f6f5ec75d719281972d6d8f91c3959de7f282bdc7f0ebe998c2335",
-   "size": 43877
+   "sha256": "daa6ef163a5b4ff18c8b6a8e6eee8ba890a8defeb59e59c1dbe992269e35b3ea",
+   "size": 44021
   },
   {
    "path": "engines/convert_worker.py",
@@ -346,8 +346,8 @@
   },
   {
    "path": "engines/namer_engine.py",
-   "sha256": "eae1c13445cfef99f4d10b78ce9dee604026bbae16834669c6ec1fed9fe398cf",
-   "size": 44823
+   "sha256": "58325c7afec6c0132c63c8593cca136c9e431f6f7271da1cf87bb2362969fd32",
+   "size": 48192
   },
   {
    "path": "engines/naming_core.py",
@@ -461,8 +461,8 @@
   },
   {
    "path": "engines/rotate_engine.py",
-   "sha256": "a39e8943bf880bf0f320f3ef484ce1e16daa348a8ff0c66c4d725e4c6fbf42f6",
-   "size": 24292
+   "sha256": "79ba63f7c46ec5629a40f4ce9e5b71625671488f657c372f32c7296a15d1b84c",
+   "size": 25083
   },
   {
    "path": "engines/scan_ocr.py",
@@ -476,8 +476,8 @@
   },
   {
    "path": "engines/searchmake_engine.py",
-   "sha256": "ebf71239356073099f67b707afbaa08db4aa5043b4baa520382ffc2bda2dc0ec",
-   "size": 18869
+   "sha256": "55b72598505239786cd57f66805bafe75b80b3307e7ccb50f41bc029c008422c",
+   "size": 19134
   },
   {
    "path": "engines/splitter_engine.py",
@@ -486,8 +486,8 @@
   },
   {
    "path": "engines/status_engine.py",
-   "sha256": "357626365bc870a300ab9919bce1538a99c3d4747bf0da7ffc73a3e511570963",
-   "size": 16387
+   "sha256": "b41d325bb1db8151c9221d3ad14e17944c8ad7544d09af2f4348752018d117b2",
+   "size": 17245
   },
   {
    "path": "engines/unread_export.py",
@@ -616,9 +616,15 @@
   }
  ],
  "notes_en": [
-  "First tab: a new mode lists the files in the folder by type (PDF, images, Excel, Word, text, other) and shows how many of each, without opening a single file. It reads the folder itself, not the search index, and the search inside the pages is unchanged."
+  "The invoice namer now reads up to 3 pages at a time instead of one, and drops to 2 then 1 by itself if memory gets tight. Names, grouping, review lists and the output order are unchanged: pages are still used in their original order.",
+  "The namer now finds the highest number of pages the machine can take while it runs: it goes up as well as down, still never above 3, and records the free memory at every page start and finish in the status file.",
+  "The namer now uses its own measured memory figure for this job, about 400 MB per page being read, with 1 GB kept in reserve per page and 2.5 GB left free. On an 8 GB machine with 4 to 5 GB free that is 2 pages at a time, and 3 from about 5.5 GB free. Every other tool in WorkSuite keeps its memory behaviour exactly as before.",
+  "The tables you open from the combiner, search-and-make, the rotate-only log and the name audit are now Excel files instead of text or CSV. The rotate-only tool keeps its own internal record as before, and you also get an Excel copy of it."
  ],
  "notes_ar": [
-  "التاب الأول: وضع جديد بيعرض ملفات المجلد حسب النوع (PDF، صور، Excel، Word، نص، غير ذلك) وعدد كل نوع، من غير ما يفتح أي ملف. بيقرا المجلد نفسه مش فهرس البحث، والبحث جوه الصفحات زي ما هو."
+  "برنامج التسمية بقى يقرا لحد 3 صفحات في نفس الوقت بدل صفحة واحدة، وبينزّل لوحده لـ2 وبعدين 1 لو الذاكرة ضاقت. الأسماء والتجميع وقوايم المراجعة وترتيب المخرجات زي ما هي: الصفحات بتتستخدم بترتيبها الأصلي.",
+  "برنامج التسمية بقى بيدور على أعلى عدد صفحات الجهاز يقدر عليه وهو شغال: بيزيد كمان مش بينزل بس، وبرضه مش أكتر من 3، وبيسجل الذاكرة الفاضية مع كل صفحة بتبدأ وبتخلص في ملف الحالة.",
+  "البرنامج بقى بيحسب ذاكرة التسمية برقم مقاس خاص بيها، حوالي 400 ميجا لكل صفحة بتتقرا، مع 1 جيجا محجوزة لكل صفحة و2.5 جيجا تسيبها فاضية. على جهاز 8 جيجا فيه 4 لـ5 جيجا فاضية يبقى صفحتين في نفس الوقت، و3 من حوالي 5.5 جيجا فاضية. باقي أدوات WorkSuite ذاكرتها زي ما هي بالظبط.",
+  "الجداول اللي بتفتحها من الدمج والبحث والتسمية وسجل تدوير الصفحات بقت ملفات Excel بدل نص أو CSV. أداة التدوير بتحتفظ بسجلها الداخلي زي الأول، وبتاخد كمان نسخة Excel منه."
  ]
 }
