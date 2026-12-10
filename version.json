@@ -1,7 +1,7 @@
 {
- "version": "4.1.31",
- "build_number": 40131,
- "released_at": "2026-12-10T09:23:29Z",
+ "version": "4.1.32",
+ "build_number": 40132,
+ "released_at": "2026-12-10T09:26:08Z",
  "expires": "2027-12-31T23:59:59Z",
  "big": false,
  "schema": 1,
@@ -9,9 +9,9 @@
  "min_allowed_build": 0,
  "deleted": [],
  "delta": {
-  "url": "https://github.com/heem07/worksuite-updates/releases/download/v4.1.31/WorkSuite_delta_4.1.31.zip",
-  "size": 177350,
-  "sha256": "fcd9a5cbea38dfef1f00bc5e7a6e02ccac40ba48336b042553e96656efb223a3"
+  "url": "https://github.com/heem07/worksuite-updates/releases/download/v4.1.32/WorkSuite_delta_4.1.32.zip",
+  "size": 139624,
+  "sha256": "94d8e75f3adbffec226c4183606f59a829c309af916199ca2d171a7f262bd2be"
  },
  "files": [
   {
@@ -261,7 +261,7 @@
   },
   {
    "path": "engines/app_version.py",
-   "sha256": "1eba1575a4887c21bfaf816b078fa7b5546532a21f69ab8ea3a915a6f302c7fc",
+   "sha256": "09ecd099dc148487867bdaf3aa48e0dc58696d1776c90d6cceb3fa8f376dec6d",
    "size": 251
   },
   {
@@ -346,8 +346,8 @@
   },
   {
    "path": "engines/namer_engine.py",
-   "sha256": "11eae02f632255587d434ec6a4f8a186f289e7739201ce6f8d1e673445ee50ef",
-   "size": 53075
+   "sha256": "3113daa9eaf1fd4fd856b04fbd404cbb254fd3f284d0a9c2eaba87e8ea597d85",
+   "size": 54217
   },
   {
    "path": "engines/naming_core.py",
@@ -486,8 +486,8 @@
   },
   {
    "path": "engines/status_engine.py",
-   "sha256": "b41d325bb1db8151c9221d3ad14e17944c8ad7544d09af2f4348752018d117b2",
-   "size": 17245
+   "sha256": "4e8a8a80a5575ae7f9c2de187cfbfd4cf0c011da3c12e12c14c6950429060f4b",
+   "size": 17812
   },
   {
    "path": "engines/unread_export.py",
@@ -616,12 +616,14 @@
   }
  ],
  "notes_en": [
+  "Each namer run now ends with a line saying how many pages had a QR, how many of those QR numbers matched the printed number, how many disagreed (the printed number was kept and logged), and how many pages had no QR at all. Nothing about how files are named has changed.",
   "The invoice namer now waits for memory to stay healthy for a full minute before it adds a second page, and needs 3 GB free before it adds one, so the page it adds does not put the machine straight back under the line. After dropping a worker it waits before it can drop another, because a drop does not free memory at once and one spike from another program used to walk it all the way down to one page and leave it there.",
   "When it runs fewer pages because memory is tight, it says so in plain words in the status area, and says when it is pausing before the next page.",
   "If memory gets very low while it is working, it stops starting new pages, lets the pages it already started finish, and says so in one line. It carries on by itself as soon as memory comes back, and after ten minutes of no change it continues one page at a time instead of waiting forever.",
   "The tables you open from the combiner, search-and-make, the rotate-only log and the name audit are Excel files instead of text or CSV. The rotate-only tool keeps its own internal record as before, and you also get an Excel copy of it."
  ],
  "notes_ar": [
+  "كل تشغيل للتسمية بقى بينتهي بسطر بيقول كام صفحة فيها QR، وكام واحد منهم رقمه زي الرقم المطبوع، وكام اختلف (واتاخد المطبوع واتسجل)، وكام صفحة مفيهاش QR خالص. مفيش أي تغيير في طريقة تسمية الملفات.",
   "برنامج التسمية بقى بيستنى الذاكرة تفضل كويسة دقيقة كاملة قبل ما يزوّد صفحة تانية، وبيحتاج 3 جيجا فاضية قبل ما يزوّد، فالصفحة اللي بيضيفها مش بترجّع الجهاز تحت الخط على طول. وبعد ما ينزّل عامل بيستنى قبل ما ينزّل تاني، لأن التنزيل مش بيفضي ذاكرة على طول، وارتفاع لحظة من برنامج تاني كان بينزّله لحد صفحة واحدة ويسيبه كده.",
   "لما بيشغّل صفحات أقل بسبب ضيق الذاكرة بيقولها بكلام واضح في مكان الحالة، وبيقول كمان لما بيوقف قبل الصفحة الجاية.",
   "لو الذاكرة بقت ضيقة جداً وهو شغال، بيبطّل يبدأ صفحات جديدة، بيسيب الصفحات اللي بدأت تخلص، وبيكتب سطر واحد يوضح ده. وبيكمل لوحده أول ما الذاكرة ترجع، وبعد عشر دقايق من غير تغيير بيكمل صفحة واحدة بدل ما يستنى للأبد.",
