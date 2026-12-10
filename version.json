@@ -1,7 +1,7 @@
 {
- "version": "4.1.22",
- "build_number": 40122,
- "released_at": "2026-12-10T06:08:59Z",
+ "version": "4.1.21",
+ "build_number": 40121,
+ "released_at": "2026-12-10T06:01:54Z",
  "expires": "2027-12-31T23:59:59Z",
  "big": false,
  "schema": 1,
@@ -9,9 +9,9 @@
  "min_allowed_build": 0,
  "deleted": [],
  "delta": {
-  "url": "https://github.com/heem07/worksuite-updates/releases/download/v4.1.22/WorkSuite_delta_4.1.22.zip",
-  "size": 177968,
-  "sha256": "ef46ba8eac5e5adf9e9b4f7355c13ef343f746e8e07bbe948fe8b75c65d18146"
+  "url": "https://github.com/heem07/worksuite-updates/releases/download/v4.1.21/WorkSuite_delta_4.1.21.zip",
+  "size": 176131,
+  "sha256": "ee21c75f389ec2746a0f2fc667297bce0a4697e94e79761385969c4e922dd890"
  },
  "files": [
   {
@@ -91,8 +91,8 @@
   },
   {
    "path": "core/failures.py",
-   "sha256": "bedc1d9b4ed61a20ce26334bcbcfbd60ac791be23aee1e887f2cac6d93b54dd7",
-   "size": 7506
+   "sha256": "08fa33efe44701555d5b64ddf529f8b77a36f62c0d209e486e43b2f66d0dc7b4",
+   "size": 6123
   },
   {
    "path": "core/flat_update.py",
@@ -121,8 +121,8 @@
   },
   {
    "path": "core/jobqueue.py",
-   "sha256": "1442753689a168107bfb3800fff5bcf1a005f6af5b847b7f612f1665ee8cc579",
-   "size": 4099
+   "sha256": "a9adf0727dc913ace0b796d015618f667f2cd0d4624c8c0ba808de247c82795a",
+   "size": 4037
   },
   {
    "path": "core/labels.py",
@@ -261,7 +261,7 @@
   },
   {
    "path": "engines/app_version.py",
-   "sha256": "8faf9d2c83c37cf8fc8c5c20b2f7d3c3164239ce28b83d6487b15f6c4e5f79ba",
+   "sha256": "a1a124549faae7459800927554f020bb7130b47a4f77e204facb81b78f8b1d16",
    "size": 251
   },
   {
@@ -486,8 +486,8 @@
   },
   {
    "path": "engines/status_engine.py",
-   "sha256": "357626365bc870a300ab9919bce1538a99c3d4747bf0da7ffc73a3e511570963",
-   "size": 16387
+   "sha256": "9f0f587fd5b5ae9dd81272b84e593228b75583879b103dd8cc5b5c0acd24d2c6",
+   "size": 11942
   },
   {
    "path": "engines/unread_export.py",
@@ -616,17 +616,13 @@
   }
  ],
  "notes_en": [
-  "Remote shutdown: one signed command file per PC, checked once a minute, used once, expires after 10 minutes.",
-  "Status channel: the PC reports idle / running / needs review / failed, with a one-line Arabic summary and an ETA when it can tell.",
-  "Status is sent when a job starts, finishes or changes, and every 5 minutes while it runs. Nothing at all while idle.",
-  "The status file never carries file names, paths or invoice numbers.",
-  "Failures are listed per tool with the step and a plain reason; a retry only touches the files that failed."
+  "A remote shutdown command: send the command on WhatsApp and this PC shuts down. It starts with Windows, shows a small tray icon, reads one command file that belongs to this PC only, and runs each command once.",
+  "Off until this PC is set up: one button in the top bar asks once whether this is the home PC or the work PC, and the same button turns it off.",
+  "A missing, empty or malformed command file does nothing at all. If a run is in progress, the PC waits for it to finish (up to 15 minutes) and then goes down."
  ],
  "notes_ar": [
-  "التحكم عن بعد: أمر موقّع لكل جهاز، بيتشيك كل دقيقة، بيتنفذ مرة واحدة، وبطّل بعد 10 دقايق.",
-  "قناة الحالة: الجهاز بيقول حالته (فاضي / شغال / محتاج مراجعة / فيه مشكلة) مع جملة عربي واحدة والوقت المتوقع لو عارف.",
-  "الحالة بتتبعت أول ما الشغل يبدأ أو يخلص أو يتغير، وكل 5 دقايق وهو شغال. وهو فاضي مفيش أي إرسال خالص.",
-  "ملف الحالة مبيشيلش أسماء ملفات ولا مسارات ولا أرقام فواتير.",
-  "الأخطاء بتتسجل لكل أداة مع الخطوة والسبب بكلام بسيط، وإعادة المحاولة بتلمس الملفات اللي فشلت بس."
+  "إغلاق الكمبيوتر عن بُعد: تبعت الأمر على واتساب والجهاز يقفل. البرنامج بيبدأ مع ويندوز، وأيقونة صغيرة جنب الساعة بتقول إنه شغال، وكل جهاز بيقرأ ملف أمره هو بس، وكل أمر بيتنفذ مرة واحدة.",
+  "مقفول لحد ما الجهاز يتعرّف: زرار واحد في الشريط العلوي بيسأل مرة واحدة ده جهاز البيت ولا الشغل، ونفس الزرار بيقفله.",
+  "لو ملف الأمر مش موجود أو فاضي أو مكسور مفيش أي حاجة بتحصل. ولو فيه شغل جاري، الجهاز بيستنى يخلص (لحد 15 دقيقة) وبعدين يقفل."
  ]
 }
