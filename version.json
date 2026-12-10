@@ -1,7 +1,7 @@
 {
- "version": "4.1.23",
- "build_number": 40123,
- "released_at": "2026-12-10T07:12:56Z",
+ "version": "4.1.24",
+ "build_number": 40124,
+ "released_at": "2026-12-10T08:11:26Z",
  "expires": "2027-12-31T23:59:59Z",
  "big": false,
  "schema": 1,
@@ -9,9 +9,9 @@
  "min_allowed_build": 0,
  "deleted": [],
  "delta": {
-  "url": "https://github.com/heem07/worksuite-updates/releases/download/v4.1.23/WorkSuite_delta_4.1.23.zip",
-  "size": 179313,
-  "sha256": "152c8363033d67f8d347c0232a80bf518e12a4aa89fa959b4f626239579ea4dd"
+  "url": "https://github.com/heem07/worksuite-updates/releases/download/v4.1.24/WorkSuite_delta_4.1.24.zip",
+  "size": 32779,
+  "sha256": "2ea858ace4e9ff49bdbc6cdc8453240b695a461c23da9794c6bffc5407c85fa4"
  },
  "files": [
   {
@@ -96,8 +96,8 @@
   },
   {
    "path": "core/flat_update.py",
-   "sha256": "d42d03b0c65861e89b4fae23792122df2fa4d3a39f46fafb788832a137f0bfbb",
-   "size": 18518
+   "sha256": "a68ee08ac61d120484d8d11fd574a4e9442aa748af8387b8e144a5c8ef1ba7b0",
+   "size": 19489
   },
   {
    "path": "core/friendly.py",
@@ -226,8 +226,8 @@
   },
   {
    "path": "core/updater.py",
-   "sha256": "007308a3d4662ecd93348dc9dfd35c2f7080227946dc223086d6c3279399a2d6",
-   "size": 24626
+   "sha256": "5a698a4017a099d8ad3c809c030bd94f70864dc21c973233e82f0adbf1ce2286",
+   "size": 26786
   },
   {
    "path": "core/validate.py",
@@ -261,7 +261,7 @@
   },
   {
    "path": "engines/app_version.py",
-   "sha256": "97b9f26b2145929aa34a07bb54f6d0628aaf5a6638b8ddd63aff5f2f97cae829",
+   "sha256": "1add8d46477c5489ee20bd6fe75b9bc9114f3e4344bfb3d2852adeffd478a424",
    "size": 251
   },
   {
@@ -616,15 +616,13 @@
   }
  ],
  "notes_en": [
-  "Remote shutdown: the countdown is the program's own, shown beside the clock, and it can be cancelled there.",
-  "The machine is shut down with \"shutdown /s\" and nothing else, so Windows asks open applications and can refuse.",
-  "If Windows refuses, or WorkSuite is still busy after 15 minutes, or saving failed: the machine stays up and the reason is written in the tray.",
-  "Everything else is unchanged from 4.1.22."
+  "The update check now reads version.json and version.json.sig from the GitHub contents API (Accept: raw) instead of the raw.githubusercontent link, so a fresh release is never refused with a bad-signature message for a few minutes after publishing.",
+  "If the API is busy or rate limited it falls back to the raw link by itself, so a transient API error never blocks an update.",
+  "A signature that still does not match is re-read three times, waiting 5, then 10, then 15 seconds, before it is reported as a bad signature."
  ],
  "notes_ar": [
-  "الإغلاق عن بُعد: العدّ التنازلي بقى من البرنامج نفسه، ظاهر جنب الساعة، وتقدر تلغيه من هناك.",
-  "الجهاز بيتقفل بـ \"shutdown /s\" وبس، فـ ويندوز بيسأل البرامج المفتوحة وممكن يرفض.",
-  "ولو ويندوز رفض، أو البرنامج فضل مشغول بعد 15 دقيقة، أو الحفظ فشل: الجهاز بيفضل شغال والسبب بيتكتب جنب الساعة.",
-  "الباقي زي 4.1.22 بالظبط."
+  "فحص التحديث بقى بيقرأ version.json و version.json.sig من واجهة GitHub (Accept: raw) بدل رابط raw.githubusercontent، فالإصدار الجديد مايترفضش برسالة توقيع غلط في الدقايق اللي بعد النشر.",
+  "لو الواجهة مشغولة أو وصلت حد الاستخدام، بيرجع لوحده للرابط القديم، فأي خطأ مؤقت مايوقفش التحديث.",
+  "ولو التوقيع لسه مش مطابق، بيقرأ الملفين تاني ثلاث مرات بفواصل 5 ثم 10 ثم 15 ثانية قبل ما يقول إن التوقيع غلط."
  ]
 }
