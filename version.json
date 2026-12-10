@@ -1,7 +1,7 @@
 {
- "version": "4.1.38",
- "build_number": 40138,
- "released_at": "2026-12-10T12:54:48Z",
+ "version": "4.1.39",
+ "build_number": 40139,
+ "released_at": "2026-12-10T13:16:46Z",
  "expires": "2027-12-31T23:59:59Z",
  "big": false,
  "schema": 1,
@@ -9,9 +9,9 @@
  "min_allowed_build": 0,
  "deleted": [],
  "delta": {
-  "url": "https://github.com/heem07/worksuite-updates/releases/download/v4.1.38/WorkSuite_delta_4.1.38.zip",
-  "size": 283385,
-  "sha256": "4d68588dcfb38f5277cc86892eb396591eeabcccd46a03253ff8b34e29f94b22"
+  "url": "https://github.com/heem07/worksuite-updates/releases/download/v4.1.39/WorkSuite_delta_4.1.39.zip",
+  "size": 290024,
+  "sha256": "7cef7c4849bac6f2f1510b680d203fa57ec2237ff3a189b5e5594cd0b4ebbbd9"
  },
  "files": [
   {
@@ -261,7 +261,7 @@
   },
   {
    "path": "engines/app_version.py",
-   "sha256": "ce827e12d0e6339d6d10283fcf99ed0e985bb307e1d4ef1837feef847830c6a0",
+   "sha256": "9506a0ab44ac96d430232eae75f85bc894a5aa1758fd2233bcc8c1c13cf8e4cb",
    "size": 251
   },
   {
@@ -276,8 +276,8 @@
   },
   {
    "path": "engines/barcode_core.py",
-   "sha256": "dea66ec5a7ca04e69a2ad59e2289769f5c104c079b6b8c40734d43f56f009fb9",
-   "size": 10863
+   "sha256": "55a69355f0afd1f06e126681d6b3bcf4e61fb21b6932108b9b8eaef4dafd2602",
+   "size": 16470
   },
   {
    "path": "engines/batch_engine.py",
@@ -346,8 +346,8 @@
   },
   {
    "path": "engines/namer_engine.py",
-   "sha256": "32246340a15bd9eab8d26372a90ac80d5b46b1df6b3a4a5c4a838396cf263ac8",
-   "size": 66943
+   "sha256": "1de30ab39852e54d89468b0f3b9ff3fc406e3c8501423163738c08c50b66a66e",
+   "size": 67866
   },
   {
    "path": "engines/naming_core.py",
@@ -356,8 +356,8 @@
   },
   {
    "path": "engines/naming_engine.py",
-   "sha256": "c5f24017b2bbc346616cd5ce358461278eca835b5ceaa44f7816b8e19d02f3be",
-   "size": 65486
+   "sha256": "08a9a35773677004ed1f19aff642d98de31b26fcb4bfa8d9ceea3e2343ac2cbe",
+   "size": 66505
   },
   {
    "path": "engines/naming_label.py",
@@ -616,17 +616,17 @@
   }
  ],
  "notes_en": [
-  "The log now prints one line for every page the comparison could not confirm: the file, the page, the reason, the printed number when it was read, and the QR number.",
-  "The reason names which case it is: the printed cell was found but its number could not be read with agreement, the «رقم الفاتورة» label was not found on the page, the read came from the header band only, or a different number appeared and its place could not be located.",
-  "A page with no valid QR says so, and a page that was not read at all says that too.",
-  "The status file now moves while a run is going. A progress note is pushed at most every 30 seconds instead of waiting the full five-minute heartbeat, and a run that is busy but not progressing still sends a heartbeat every 90 seconds. A live run can no longer look like a dead one.",
-  "Nothing else changed: the comparison, the names, the QR pass, the workbook and the counters are exactly as they were in 4.1.37."
+  "The QR read is no longer a single attempt. A page whose whole-page decode comes back empty now gets a staged look before it is given up: the page again, then the four corners of the page at 2x and 3x, then the whole page at 2x, each one plain and once more with the contrast evened out (CLAHE) and a threshold applied.",
+  "Measured on his seven pages, shrunk until the single attempt starts to lose the code: the single attempt read three to five of the seven, the staged read read all seven. On pages where the code is printed and readable nothing changed - it is read at the first step in 5 to 14 ms.",
+  "A page is now only treated as an attachment when there is no QR trace on it at all. A page carrying a printed QR that will not decode is an invoice that failed, so it is read, never glued to the invoice before it. Measured on his seven real invoice pages: five of them fall under the text-count the old test used, so the count alone could not tell them from an attachment.",
+  "zbar is used as a second opinion, once, at the last step of the staged read, and only if it is installed on the machine.",
+  "Nothing else changed: the printed invoice cell, the names, the review sheets, the workbook and the status file are exactly as they were in 4.1.38."
  ],
  "notes_ar": [
-  "السجل بقى بيطبع سطر لكل صفحة المقارنة ما أكدتهاش: الملف، والصفحة، والسبب، والرقم المطبوع لو اتقرا، ورقم الـQR.",
-  "والسبب بيقول الحالة بالظبط: الخانة اتلقت والرقم اللي جنبها ما اتقراش باتفاق، أو علامة «رقم الفاتورة» ما اتلقتش في الصفحة، أو القراءة جات من شريط العنوان بس، أو رقم مختلف ظهر ومكانه ما اتحددش.",
-  "أي صفحة ملهاش QR صالح بتقول كده، وأي صفحة ما اتقرتش خالص بتقول كده كمان.",
-  "ملف الحالة بقى بيتحرك والتشغيل شغال: أي تقدم بيتبعت كل 30 ثانية بالكتير بدل ما يستنى نبضة الخمس دقايق، والتشغيل اللي شغال من غير تقدم لسه بيبعت نبضة كل 90 ثانية. التشغيل الحي مش هيبان زي الميت.",
-  "مفيش أي حاجة تانية اتغيرت: المقارنة والأسماء ومرحلة الـQR والملف والعدادات زي ما هي في 4.1.37 بالظبط."
+  "قراءة الـQR مبقتش محاولة واحدة. أي صفحة القراءة الكاملة بتاعتها بترجع فاضية بقى ليها محاولة على مراحل قبل ما تتساب: الصفحة تاني، وبعدها أربع أركان الصفحة بتكبير 2 و3 مرات، وبعدها الصفحة كلها بتكبير 2، كل واحدة عادية ومرة تانية بعد تسوية التباين (CLAHE) وعتبة.",
+  "مقاس على صفحاته السبعة بعد ما صغّرناها لحد ما المحاولة الواحدة تبدأ تفقد الكود: المحاولة الواحدة قرأت من تلاتة لخمسة من السبعة، والقراءة على المراحل قرأت السبعة كلها. والصفحات اللي الكود مطبوع فيها ومقروء ما اتغيرش فيها حاجة - بيتقرا في الخطوة الأولى في 5 لـ14 مللي ثانية.",
+  "الصفحة مبقتش تتسجل كمرفق غير لما يكون مفيها أثر QR خالص. أي صفحة فيها QR مطبوع ومش بيتقرا هي فاتورة فشلت، فبتتقرا، ومش بتتلزق بالفاتورة اللي قبلها. مقاس على صفحاته السبعة الحقيقية: خمسة منهم تحت عدد النصوص اللي الاختبار القديم كان بيستخدمه، يعني العدد لوحده ما كانش بيفرّق بينهم وبين مرفق.",
+  "zbar بقى رأي تاني، مرة واحدة، في آخر خطوة من القراءة على المراحل، وبس لو كان متسطّب على الجهاز.",
+  "مفيش أي حاجة تانية اتغيرت: خانة الرقم المطبوع والأسماء وكشوف المراجعة والملف وملف الحالة زي ما هم في 4.1.38 بالظبط."
  ]
 }
