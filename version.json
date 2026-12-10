@@ -1,7 +1,7 @@
 {
- "version": "4.1.22",
- "build_number": 40122,
- "released_at": "2026-12-10T06:08:59Z",
+ "version": "4.1.23",
+ "build_number": 40123,
+ "released_at": "2026-12-10T07:12:56Z",
  "expires": "2027-12-31T23:59:59Z",
  "big": false,
  "schema": 1,
@@ -9,9 +9,9 @@
  "min_allowed_build": 0,
  "deleted": [],
  "delta": {
-  "url": "https://github.com/heem07/worksuite-updates/releases/download/v4.1.22/WorkSuite_delta_4.1.22.zip",
-  "size": 177968,
-  "sha256": "ef46ba8eac5e5adf9e9b4f7355c13ef343f746e8e07bbe948fe8b75c65d18146"
+  "url": "https://github.com/heem07/worksuite-updates/releases/download/v4.1.23/WorkSuite_delta_4.1.23.zip",
+  "size": 179313,
+  "sha256": "152c8363033d67f8d347c0232a80bf518e12a4aa89fa959b4f626239579ea4dd"
  },
  "files": [
   {
@@ -111,8 +111,8 @@
   },
   {
    "path": "core/i18n.py",
-   "sha256": "bb7b6c6a1f4eb716889c142419d9f672975cd6ea3ff92a0552c0063509534969",
-   "size": 11698
+   "sha256": "68860558cbd03360a1f21ef430c5cec42a167b77d05a426ae1de6d4e8b3a087d",
+   "size": 11838
   },
   {
    "path": "core/isolated.py",
@@ -261,7 +261,7 @@
   },
   {
    "path": "engines/app_version.py",
-   "sha256": "8faf9d2c83c37cf8fc8c5c20b2f7d3c3164239ce28b83d6487b15f6c4e5f79ba",
+   "sha256": "97b9f26b2145929aa34a07bb54f6d0628aaf5a6638b8ddd63aff5f2f97cae829",
    "size": 251
   },
   {
@@ -456,8 +456,8 @@
   },
   {
    "path": "engines/remote_cmd_engine.py",
-   "sha256": "702125c0c56f623de023b7e04abe9642873fea8d8dc92a63c1bd8f777ce50211",
-   "size": 28947
+   "sha256": "a9f6f9677cbfd566909528260b80f27506fa277ee7b3503e43882105900752a3",
+   "size": 32738
   },
   {
    "path": "engines/rotate_engine.py",
@@ -551,8 +551,8 @@
   },
   {
    "path": "ui/remote_tray.py",
-   "sha256": "38b62d78ba74ad0fec4865a2db09cde74dc9002a0b9e94509e2eac2d9b04428e",
-   "size": 4206
+   "sha256": "f5aedb6527fa09f655cc99f220722bee8eb285f89727ba32691fea7372e4d224",
+   "size": 5158
   },
   {
    "path": "ui/results.py",
@@ -616,17 +616,15 @@
   }
  ],
  "notes_en": [
-  "Remote shutdown: one signed command file per PC, checked once a minute, used once, expires after 10 minutes.",
-  "Status channel: the PC reports idle / running / needs review / failed, with a one-line Arabic summary and an ETA when it can tell.",
-  "Status is sent when a job starts, finishes or changes, and every 5 minutes while it runs. Nothing at all while idle.",
-  "The status file never carries file names, paths or invoice numbers.",
-  "Failures are listed per tool with the step and a plain reason; a retry only touches the files that failed."
+  "Remote shutdown: the countdown is the program's own, shown beside the clock, and it can be cancelled there.",
+  "The machine is shut down with \"shutdown /s\" and nothing else, so Windows asks open applications and can refuse.",
+  "If Windows refuses, or WorkSuite is still busy after 15 minutes, or saving failed: the machine stays up and the reason is written in the tray.",
+  "Everything else is unchanged from 4.1.22."
  ],
  "notes_ar": [
-  "التحكم عن بعد: أمر موقّع لكل جهاز، بيتشيك كل دقيقة، بيتنفذ مرة واحدة، وبطّل بعد 10 دقايق.",
-  "قناة الحالة: الجهاز بيقول حالته (فاضي / شغال / محتاج مراجعة / فيه مشكلة) مع جملة عربي واحدة والوقت المتوقع لو عارف.",
-  "الحالة بتتبعت أول ما الشغل يبدأ أو يخلص أو يتغير، وكل 5 دقايق وهو شغال. وهو فاضي مفيش أي إرسال خالص.",
-  "ملف الحالة مبيشيلش أسماء ملفات ولا مسارات ولا أرقام فواتير.",
-  "الأخطاء بتتسجل لكل أداة مع الخطوة والسبب بكلام بسيط، وإعادة المحاولة بتلمس الملفات اللي فشلت بس."
+  "الإغلاق عن بُعد: العدّ التنازلي بقى من البرنامج نفسه، ظاهر جنب الساعة، وتقدر تلغيه من هناك.",
+  "الجهاز بيتقفل بـ \"shutdown /s\" وبس، فـ ويندوز بيسأل البرامج المفتوحة وممكن يرفض.",
+  "ولو ويندوز رفض، أو البرنامج فضل مشغول بعد 15 دقيقة، أو الحفظ فشل: الجهاز بيفضل شغال والسبب بيتكتب جنب الساعة.",
+  "الباقي زي 4.1.22 بالظبط."
  ]
 }
