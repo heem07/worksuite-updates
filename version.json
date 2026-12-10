@@ -1,7 +1,7 @@
 {
- "version": "4.1.30",
- "build_number": 40130,
- "released_at": "2026-12-10T09:14:36Z",
+ "version": "4.1.31",
+ "build_number": 40131,
+ "released_at": "2026-12-10T09:23:29Z",
  "expires": "2027-12-31T23:59:59Z",
  "big": false,
  "schema": 1,
@@ -9,9 +9,9 @@
  "min_allowed_build": 0,
  "deleted": [],
  "delta": {
-  "url": "https://github.com/heem07/worksuite-updates/releases/download/v4.1.30/WorkSuite_delta_4.1.30.zip",
-  "size": 176211,
-  "sha256": "602e64f48432d3e40828f99f10ee6018c092503bc0101c51f0e12947f0726946"
+  "url": "https://github.com/heem07/worksuite-updates/releases/download/v4.1.31/WorkSuite_delta_4.1.31.zip",
+  "size": 177350,
+  "sha256": "fcd9a5cbea38dfef1f00bc5e7a6e02ccac40ba48336b042553e96656efb223a3"
  },
  "files": [
   {
@@ -261,7 +261,7 @@
   },
   {
    "path": "engines/app_version.py",
-   "sha256": "7b1f548de02101e360cdf7997f913a1a440cf5d9cd0fc91debe3b414f3d42512",
+   "sha256": "1eba1575a4887c21bfaf816b078fa7b5546532a21f69ab8ea3a915a6f302c7fc",
    "size": 251
   },
   {
@@ -346,8 +346,8 @@
   },
   {
    "path": "engines/namer_engine.py",
-   "sha256": "79de81708c8d9e70ab386738c1f3e5ff16ff4ea5ab2f64a07f727ec66e9c4928",
-   "size": 49177
+   "sha256": "11eae02f632255587d434ec6a4f8a186f289e7739201ce6f8d1e673445ee50ef",
+   "size": 53075
   },
   {
    "path": "engines/naming_core.py",
@@ -616,15 +616,15 @@
   }
  ],
  "notes_en": [
-  "The invoice namer now checks memory before every page and runs as many pages at once as the machine can take: it adds a page at a time while memory is healthy and drops back at once when it gets tight. On an 8 GB machine with 2 cores that means 2 pages at a time when memory allows, and 1 when it does not.",
-  "OCR now runs one thread per page, so two pages at a time really use two threads instead of fighting over the same cores. Measured here, the single-thread setting made the same OCR work about three times faster than before.",
-  "Free memory at every page start and finish is written into the status file, so the real headroom on the machine is measured instead of estimated.",
+  "The invoice namer now waits for memory to stay healthy for a full minute before it adds a second page, and needs 3 GB free before it adds one, so the page it adds does not put the machine straight back under the line. After dropping a worker it waits before it can drop another, because a drop does not free memory at once and one spike from another program used to walk it all the way down to one page and leave it there.",
+  "When it runs fewer pages because memory is tight, it says so in plain words in the status area, and says when it is pausing before the next page.",
+  "If memory gets very low while it is working, it stops starting new pages, lets the pages it already started finish, and says so in one line. It carries on by itself as soon as memory comes back, and after ten minutes of no change it continues one page at a time instead of waiting forever.",
   "The tables you open from the combiner, search-and-make, the rotate-only log and the name audit are Excel files instead of text or CSV. The rotate-only tool keeps its own internal record as before, and you also get an Excel copy of it."
  ],
  "notes_ar": [
-  "برنامج التسمية بقى بيقيس الذاكرة قبل كل صفحة، وبيشغّل أكبر عدد صفحات الجهاز يقدر عليه: بيزيد صفحة صفحة طول ما الذاكرة كويسة، وبينزّل على طول أول ما تضيق. على جهاز 8 جيجا بـ2 أنوية يعني صفحتين في نفس الوقت لما الذاكرة تسمح، وصفحة واحدة لما متسمحش.",
-  "الـOCR بقى بيفتح ثريد واحد لكل صفحة، فصفحتين في نفس الوقت بيستخدموا ثريدين فعلاً بدل ما يتخانقوا على نفس الأنوية. مقاس هنا: نفس الشغل بقى أسرع حوالي 3 مرات بالإعداد ده.",
-  "الذاكرة الفاضية بتتسجل في ملف الحالة مع بداية ونهاية كل صفحة، فالهامش الحقيقي على الجهاز بيتقاس مش بيتخمن.",
+  "برنامج التسمية بقى بيستنى الذاكرة تفضل كويسة دقيقة كاملة قبل ما يزوّد صفحة تانية، وبيحتاج 3 جيجا فاضية قبل ما يزوّد، فالصفحة اللي بيضيفها مش بترجّع الجهاز تحت الخط على طول. وبعد ما ينزّل عامل بيستنى قبل ما ينزّل تاني، لأن التنزيل مش بيفضي ذاكرة على طول، وارتفاع لحظة من برنامج تاني كان بينزّله لحد صفحة واحدة ويسيبه كده.",
+  "لما بيشغّل صفحات أقل بسبب ضيق الذاكرة بيقولها بكلام واضح في مكان الحالة، وبيقول كمان لما بيوقف قبل الصفحة الجاية.",
+  "لو الذاكرة بقت ضيقة جداً وهو شغال، بيبطّل يبدأ صفحات جديدة، بيسيب الصفحات اللي بدأت تخلص، وبيكتب سطر واحد يوضح ده. وبيكمل لوحده أول ما الذاكرة ترجع، وبعد عشر دقايق من غير تغيير بيكمل صفحة واحدة بدل ما يستنى للأبد.",
   "الجداول اللي بتفتحها من الدمج والبحث والتسمية وسجل تدوير الصفحات بقت ملفات Excel بدل نص أو CSV. أداة التدوير بتحتفظ بسجلها الداخلي زي الأول، وبتاخد كمان نسخة Excel منه."
  ]
 }
