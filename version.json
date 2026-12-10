@@ -1,7 +1,7 @@
 {
- "version": "4.1.25",
- "build_number": 40125,
- "released_at": "2026-12-10T08:30:43Z",
+ "version": "4.1.26",
+ "build_number": 40126,
+ "released_at": "2026-12-10T08:39:34Z",
  "expires": "2027-12-31T23:59:59Z",
  "big": false,
  "schema": 1,
@@ -9,9 +9,9 @@
  "min_allowed_build": 0,
  "deleted": [],
  "delta": {
-  "url": "https://github.com/heem07/worksuite-updates/releases/download/v4.1.25/WorkSuite_delta_4.1.25.zip",
-  "size": 35586,
-  "sha256": "f85dada2cf0dacef640af6ce18bfffd2bc1fe4a0eb64bcbdcc057dd21e2ac4c8"
+  "url": "https://github.com/heem07/worksuite-updates/releases/download/v4.1.26/WorkSuite_delta_4.1.26.zip",
+  "size": 36729,
+  "sha256": "2e266f56ac9107ab74cb9c473f1f73cc9aab984f99272feee88e087950fcacdd"
  },
  "files": [
   {
@@ -111,8 +111,8 @@
   },
   {
    "path": "core/i18n.py",
-   "sha256": "fe1ee948f17ebf16e67daa0b343c20f01bd248aa868d02cd58eb7fe210987185",
-   "size": 11941
+   "sha256": "1ef7be1b40a3e9cf702ca061cc84d2b1f43164da279faae90e513433b3f9116a",
+   "size": 11906
   },
   {
    "path": "core/isolated.py",
@@ -261,7 +261,7 @@
   },
   {
    "path": "engines/app_version.py",
-   "sha256": "aaf5f7fc31b0a20d9c0da4b56ac46b12b858160a76eb33a88b470f6d6ccca628",
+   "sha256": "f4392d1fa3f8cc9d7c302a87e86950faff9cfb5a60a1f8f6a716dffc7430c895",
    "size": 251
   },
   {
@@ -456,8 +456,8 @@
   },
   {
    "path": "engines/remote_cmd_engine.py",
-   "sha256": "6cc8bcbf71f2b7cce25251a981bc077023968da72d2b63116e9cc21f40e7a44b",
-   "size": 41700
+   "sha256": "b8071ae873f8d297d2d3247fd4aa4964032bdd7e886d7b815eb5658d2dfddb81",
+   "size": 45717
   },
   {
    "path": "engines/rotate_engine.py",
@@ -616,11 +616,17 @@
   }
  ],
  "notes_en": [
-  "Remote command channel: lock screen added. Signed, single-use and fresh exactly like shutdown, but instant: no countdown, because a lock is harmless.",
-  "Replay protection for every remote command, shutdown included: a unique id, a 10 minute freshness window, the last 20 ids and the time of the last command kept on the PC in two files, a command older than the last one run is refused, and nothing runs if its id cannot be recorded."
+  "Remote shutdown now sends shutdown /s /t 0 exactly: the countdown appears beside the clock and open programs are not closed at once.",
+  "Remote commands read the plain update link first and use the API only as a fallback, so the PC stops using up the API allowance; commands still arrive within a minute.",
+  "A command file with no target PC is refused instead of being picked up by both PCs.",
+  "Command ids already run are pruned by age, so an old id can no longer push out a recent one.",
+  "A command refused because the PC clock is off is no longer marked as read: it runs once the clock is right."
  ],
  "notes_ar": [
-  "قناة الأوامر عن بُعد: اتضاف قفل الشاشة. موقّع ومستعمل مرة واحدة وزيه زي الإغلاق، بس فوري: من غير عدّ تنازلي، لأن القفل مش بيضر حاجة.",
-  "حماية من التكرار لكل أمر عن بُعد، والإغلاق كمان: معرّف فريد، وصلاحية ١٠ دقايق بس، وآخر ٢٠ معرّف ووقت آخر أمر محفوظين على الجهاز في ملفين، وأي أمر أقدم من اللي اتنفذ قبله بيترفض، ومفيش أمر بيتنفذ لو معرّفه ماتسجلش."
+  "الإغلاق عن بُعد بقى بيبعت shutdown /s /t 0 بالظبط: العدّ التنازلي بيظهر جنب الساعة والبرامج المفتوحة مش بتتقفل على طول.",
+  "الأوامر عن بُعد بتقرا لينك التحديث العادي الأول وبتستخدم الـAPI بديل بس، فالجهاز مش بيستهلك حصة الـAPI؛ والأوامر بتبان في أقل من دقيقة.",
+  "ملف أمر من غير جهاز محدد بيترفض بدل ما الجهازين ياخدوه.",
+  "أرقام الأوامر اللي اتنفذت بتتشال بالعمر مش بعدد ثابت، فمش ممكن رقم قديم يزقّح رقم حديث.",
+  "الأمر اللي بيترفض لأن ساعة الجهاز غلط مش بيتسجل إنه اتقرا: بيتنفذ أول ما الساعة تظبط."
  ]
 }
