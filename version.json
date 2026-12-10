@@ -1,7 +1,7 @@
 {
- "version": "4.1.32",
- "build_number": 40132,
- "released_at": "2026-12-10T09:26:08Z",
+ "version": "4.1.33",
+ "build_number": 40133,
+ "released_at": "2026-12-10T09:29:26Z",
  "expires": "2027-12-31T23:59:59Z",
  "big": false,
  "schema": 1,
@@ -9,9 +9,9 @@
  "min_allowed_build": 0,
  "deleted": [],
  "delta": {
-  "url": "https://github.com/heem07/worksuite-updates/releases/download/v4.1.32/WorkSuite_delta_4.1.32.zip",
-  "size": 139624,
-  "sha256": "94d8e75f3adbffec226c4183606f59a829c309af916199ca2d171a7f262bd2be"
+  "url": "https://github.com/heem07/worksuite-updates/releases/download/v4.1.33/WorkSuite_delta_4.1.33.zip",
+  "size": 124128,
+  "sha256": "d8399e7658e62ef5b6d826c90899acb891e5daa772f66ff10d345bd944231e55"
  },
  "files": [
   {
@@ -261,7 +261,7 @@
   },
   {
    "path": "engines/app_version.py",
-   "sha256": "09ecd099dc148487867bdaf3aa48e0dc58696d1776c90d6cceb3fa8f376dec6d",
+   "sha256": "83295a1bc5a2d8852f9fc390200c5787d93a63ea9577b253a033413ee021781a",
    "size": 251
   },
   {
@@ -346,8 +346,8 @@
   },
   {
    "path": "engines/namer_engine.py",
-   "sha256": "3113daa9eaf1fd4fd856b04fbd404cbb254fd3f284d0a9c2eaba87e8ea597d85",
-   "size": 54217
+   "sha256": "fd2cbd5aee1f8cd6ac0c5b2cff64f36afd3e03d5656abff13384a1e189dba55a",
+   "size": 56249
   },
   {
    "path": "engines/naming_core.py",
@@ -616,6 +616,7 @@
   }
  ],
  "notes_en": [
+  "When a PDF is being named as one file (the mode that reads every page), the namer now stops reading that file once a page has given the invoice number, because the number is already decided. The log says which page it stopped at. In the mode where pages become separate invoices nothing changed, and a file whose first page gives no number keeps reading every page exactly as before.",
   "Each namer run now ends with a line saying how many pages had a QR, how many of those QR numbers matched the printed number, how many disagreed (the printed number was kept and logged), and how many pages had no QR at all. Nothing about how files are named has changed.",
   "The invoice namer now waits for memory to stay healthy for a full minute before it adds a second page, and needs 3 GB free before it adds one, so the page it adds does not put the machine straight back under the line. After dropping a worker it waits before it can drop another, because a drop does not free memory at once and one spike from another program used to walk it all the way down to one page and leave it there.",
   "When it runs fewer pages because memory is tight, it says so in plain words in the status area, and says when it is pausing before the next page.",
@@ -623,6 +624,7 @@
   "The tables you open from the combiner, search-and-make, the rotate-only log and the name audit are Excel files instead of text or CSV. The rotate-only tool keeps its own internal record as before, and you also get an Excel copy of it."
  ],
  "notes_ar": [
+  "لما الـPDF يتسمّى كملف واحد (الوضع اللي بيقرا كل الصفحات)، البرنامج بقى يبطّل يقرا الملف بعد ما صفحة تدّي رقم الفاتورة، لأن الرقم اتحدد خلاص. والسجل بيقول وقف عند صفحة كام. في الوضع اللي الصفحات فيه بتبقى فواتير منفصلة مفيش أي تغيير، والملف اللي صفحته الأولى مش بتدّي رقم بيكمل قراءة كل الصفحات زي الأول.",
   "كل تشغيل للتسمية بقى بينتهي بسطر بيقول كام صفحة فيها QR، وكام واحد منهم رقمه زي الرقم المطبوع، وكام اختلف (واتاخد المطبوع واتسجل)، وكام صفحة مفيهاش QR خالص. مفيش أي تغيير في طريقة تسمية الملفات.",
   "برنامج التسمية بقى بيستنى الذاكرة تفضل كويسة دقيقة كاملة قبل ما يزوّد صفحة تانية، وبيحتاج 3 جيجا فاضية قبل ما يزوّد، فالصفحة اللي بيضيفها مش بترجّع الجهاز تحت الخط على طول. وبعد ما ينزّل عامل بيستنى قبل ما ينزّل تاني، لأن التنزيل مش بيفضي ذاكرة على طول، وارتفاع لحظة من برنامج تاني كان بينزّله لحد صفحة واحدة ويسيبه كده.",
   "لما بيشغّل صفحات أقل بسبب ضيق الذاكرة بيقولها بكلام واضح في مكان الحالة، وبيقول كمان لما بيوقف قبل الصفحة الجاية.",
