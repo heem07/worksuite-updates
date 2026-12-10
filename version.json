@@ -1,7 +1,7 @@
 {
- "version": "4.1.35",
- "build_number": 40135,
- "released_at": "2026-12-10T11:14:36Z",
+ "version": "4.1.36",
+ "build_number": 40136,
+ "released_at": "2026-12-10T11:56:21Z",
  "expires": "2027-12-31T23:59:59Z",
  "big": false,
  "schema": 1,
@@ -9,9 +9,9 @@
  "min_allowed_build": 0,
  "deleted": [],
  "delta": {
-  "url": "https://github.com/heem07/worksuite-updates/releases/download/v4.1.35/WorkSuite_delta_4.1.35.zip",
-  "size": 164048,
-  "sha256": "df573d7c4e2cf3ef0f1473e4dec2acd748ca5494f44cc21de14c354e54581b95"
+  "url": "https://github.com/heem07/worksuite-updates/releases/download/v4.1.36/WorkSuite_delta_4.1.36.zip",
+  "size": 161285,
+  "sha256": "bc620783d6f8d9afcb50bc0164367f1322fa5aa1f11cf9eb1fa76989e9fbc3ac"
  },
  "files": [
   {
@@ -261,7 +261,7 @@
   },
   {
    "path": "engines/app_version.py",
-   "sha256": "6ac57d19d1d40d557afb4a98f3b061704d38aa49f23e349d08b49314a71cd46b",
+   "sha256": "92010aad9cd79e611234117a90ae4e8f9ad30c705e3ed466223454ce17484032",
    "size": 251
   },
   {
@@ -346,8 +346,8 @@
   },
   {
    "path": "engines/namer_engine.py",
-   "sha256": "17a3320e343e58ca16d93196be5ee73308712d6a194ab4eedcfe00871dd7f50a",
-   "size": 61782
+   "sha256": "5647b0159893209bb4fa67dbc380239a63eca91a098160c3f9828ec09d740dc5",
+   "size": 64294
   },
   {
    "path": "engines/naming_core.py",
@@ -356,8 +356,8 @@
   },
   {
    "path": "engines/naming_engine.py",
-   "sha256": "40fbb8e7c8a91816ccf79745838778cd89d9d12d47219a526dcacf6db31561e5",
-   "size": 61137
+   "sha256": "c5f24017b2bbc346616cd5ce358461278eca835b5ceaa44f7816b8e19d02f3be",
+   "size": 65486
   },
   {
    "path": "engines/naming_label.py",
@@ -616,19 +616,17 @@
   }
  ],
  "notes_en": [
-  "The QR names the file: on the invoices tested its fields are the invoice number, the delivery permit, the supply order and the supply request, and the name is invoice-permit.",
-  "The header band can no longer name a file, overrule a QR number, or create a difference row. On real pages it produced numbers that are not printed anywhere, so it may only send the page to review.",
-  "When the printed cell is read confidently and differs from the QR, the QR name stays and the difference is listed with both numbers and the reason, with no automatic correction.",
-  "The differences workbook shows what the QR held and what the cell read side by side, lists any name that came out twice in one run, and carries two links: one opens the invoice, one opens its folder.",
-  "A QR names a page only when it is the only valid payload on it, its number is the expected shape, and the permit half is present and different from the invoice number.",
-  "The run summary says how many pages took the QR on trust, and more than one invoice can be read at a time within the same memory and cores guard."
+  "The run is now two passes. Pass one names every page from its QR and writes the names into the folder straight away; the comparison against the printed invoice number runs afterwards, at the end of the run.",
+  "A page whose QR cannot be read is read in full immediately, in the same run. It is not sent to review for having a small, skewed or damaged code, and it does not wait for a second pass.",
+  "The QR pass renders each page at the smallest size that still gives the reader its full 1600-pixel picture, so a named page costs a fraction of what a full read costs.",
+  "The review list, the review sheets and the differences workbook are written at the end, after the comparison, so nothing about them arrives before the names do.",
+  "Nothing else changed: the header band still never names a file, never overrules a QR number and never creates a difference row; the QR name still stands when the printed cell disagrees, with the difference listed and no automatic correction."
  ],
  "notes_ar": [
-  "الـQR هو الذي يسمّي الملف: في الفواتير اللي اتجربت عليه حقوله هي رقم الفاتورة ورقم الإذن وأمر التوريد وطلب الإمداد، والاسم فاتورة-إذن.",
-  "الشريط العلوي لم يعد يسمّي ملف ولا يتجاوز رقم الـQR ولا يعمل صف فروق. على صفحات حقيقية طلّع أرقام مش مطبوعة في أي مكان، فبقى مسموح له بس إنه يحوّل الصفحة للمراجعة.",
-  "لما الخانة المطبوعة تتقرأ بثقة وتختلف عن الـQR، اسم الـQR يفضل والفرق يتسجل بالرقمين والسبب، من غير تصحيح تلقائي.",
-  "ملف الفروق يعرض اللي الـQR شاله واللي الخانة قرأته جنب بعض، ويسجّل أي اسم طلع مرتين في نفس التشغيل، ومعاه لينكين: واحد يفتح الفاتورة وواحد يفتح الفولدر.",
-  "الـQR يسمّي الصفحة بس لو كان القيمة الصحيحة الوحيدة فيها، ورقمه بالشكل المتوقع، ونص الإذن موجود ومختلف عن رقم الفاتورة.",
-  "ملخص التشغيل يقول كام صفحة اتاخد فيها الـQR من غير تحقق، وأكتر من فاتورة تتقرأ في نفس الوقت بنفس حارس الذاكرة والأنوية."
+  "الشغل بقى مرحلتين: المرحلة الأولى تسمّي كل صفحة من الـQR وتطلع الأسماء في المجلد على طول، والمقارنة مع رقم الفاتورة المطبوع بتحصل بعد كده في آخر التشغيل.",
+  "أي صفحة الـQR بتاعها مش مقروء بتتقرا قراءة كاملة فورًا في نفس التشغيل، ومش بتتحوّل للمراجعة عشان الكود صغير أو مايل أو تالف، ومش بتستنى مرحلة تانية.",
+  "مرحلة الـQR بترندر الصفحة بأصغر مقاس لسه بيوصل للقارئ صورته الكاملة 1600 بكسل، فالصفحة اللي بتتسمى بتكلف جزء بسيط من تكلفة القراءة الكاملة.",
+  "قائمة المراجعة وكشوف المراجعة وملف الفروق بيتكتبوا في الآخر بعد المقارنة، فمفيش حاجة منهم بتوصل قبل الأسماء.",
+  "مفيش أي حاجة تانية اتغيرت: شريط العنوان لسه ما بيسمّيش ولا بيعدّل رقم الـQR ولا بيعمل سطر فروق، واسم الـQR لسه هو اللي بيفضل لو المطبوع اختلف، والفرق بيتسجل من غير تصحيح تلقائي."
  ]
 }
