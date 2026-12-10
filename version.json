@@ -1,7 +1,7 @@
 {
- "version": "4.1.27",
- "build_number": 40127,
- "released_at": "2026-12-10T08:48:38Z",
+ "version": "4.1.28",
+ "build_number": 40128,
+ "released_at": "2026-12-10T08:57:37Z",
  "expires": "2027-12-31T23:59:59Z",
  "big": false,
  "schema": 1,
@@ -9,9 +9,9 @@
  "min_allowed_build": 0,
  "deleted": [],
  "delta": {
-  "url": "https://github.com/heem07/worksuite-updates/releases/download/v4.1.27/WorkSuite_delta_4.1.27.zip",
-  "size": 46003,
-  "sha256": "9cdf98a1db845e1bb2c2f649ca55dfb399db2efb66229720c43b97f9cf96b260"
+  "url": "https://github.com/heem07/worksuite-updates/releases/download/v4.1.28/WorkSuite_delta_4.1.28.zip",
+  "size": 78437,
+  "sha256": "2bc2e21af3603789e054f252232068efeae4e9c3615474b6f2551a1b21b60a58"
  },
  "files": [
   {
@@ -261,7 +261,7 @@
   },
   {
    "path": "engines/app_version.py",
-   "sha256": "632b77b4e753aa04a0fe2c12c032bf1d94993d35ac2a18529e4bb8724a8d7765",
+   "sha256": "70a97c69cd48d7039e124a7ad9818d3408efa06903899597d633869cf74aa071",
    "size": 251
   },
   {
@@ -471,8 +471,8 @@
   },
   {
    "path": "engines/searchindex_engine.py",
-   "sha256": "73a6a79a05c82c9ad7c507d1eee67cbcc4944e360eb587a8d8546bfb5c0ebb9a",
-   "size": 21297
+   "sha256": "1f8364fd8655c6b6d3b78150a75685fb20bc7cc806c768f75eb615de537c57a1",
+   "size": 25463
   },
   {
    "path": "engines/searchmake_engine.py",
@@ -586,8 +586,8 @@
   },
   {
    "path": "ui/tools.py",
-   "sha256": "7a70805a48e5c189b86b705593cac4d8e55c76e57bb0b2413fd9d854fad0dc56",
-   "size": 82048
+   "sha256": "886a9c8040858d2a61ad00b288f58114bd15c2e77ba1d6685e6509c14b8bdb9f",
+   "size": 83698
   },
   {
    "path": "ui/unread_export_dialog.py",
@@ -616,15 +616,9 @@
   }
  ],
  "notes_en": [
-  "WorkSuite now saves itself when Windows asks it to shut down, instead of being closed without saving.",
-  "A command that is far past its window is no longer downloaded again every minute; one that is only just past it is retried for up to two hours, so a clock that was briefly fast cannot swallow it.",
-  "Executed command ids are kept for a full day instead of 30 minutes, so a clock jump followed by a correction cannot let an old command run twice.",
-  "A command now has 15 minutes to arrive instead of 10, because the plain update link can serve a copy that is up to 5 minutes old."
+  "First tab: a new mode lists the files in the folder by type (PDF, images, Excel, Word, text, other) and shows how many of each, without opening a single file. It reads the folder itself, not the search index, and the search inside the pages is unchanged."
  ],
  "notes_ar": [
-  "البرنامج بقى بيحفظ نفسه لما ويندوز يطلب منه يقفل، بدل ما يتقفل من غير حفظ.",
-  "الأمر اللي عدّى وقته بكتير مش بيتحمّل تاني كل دقيقة؛ واللي لسه عدّى وقته شوية بيتعاد فحصه لحد ساعتين، فلو الساعة كانت مقدّمة شوية واتظبطت مش بيضيع الأمر.",
-  "أرقام الأوامر اللي اتنفذت بتتحفظ يوم كامل بدل 30 دقيقة، فلو الساعة نطّت واتظبطت مش ممكن أمر قديم يتنفذ مرتين.",
-  "الأمر بقى عنده 15 دقيقة يوصل بدل 10، لأن لينك التحديث العادي ممكن يقدّم نسخة عمرها 5 دقايق."
+  "التاب الأول: وضع جديد بيعرض ملفات المجلد حسب النوع (PDF، صور، Excel، Word، نص، غير ذلك) وعدد كل نوع، من غير ما يفتح أي ملف. بيقرا المجلد نفسه مش فهرس البحث، والبحث جوه الصفحات زي ما هو."
  ]
 }
