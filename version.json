@@ -1,7 +1,7 @@
 {
  "version": "4.1.36",
  "build_number": 40136,
- "released_at": "2026-12-10T11:56:21Z",
+ "released_at": "2026-12-10T11:58:09Z",
  "expires": "2027-12-31T23:59:59Z",
  "big": false,
  "schema": 1,
@@ -10,8 +10,8 @@
  "deleted": [],
  "delta": {
   "url": "https://github.com/heem07/worksuite-updates/releases/download/v4.1.36/WorkSuite_delta_4.1.36.zip",
-  "size": 161285,
-  "sha256": "bc620783d6f8d9afcb50bc0164367f1322fa5aa1f11cf9eb1fa76989e9fbc3ac"
+  "size": 165901,
+  "sha256": "62212707b75fbdd88feb3e0c232d492e3f964dc13900fc11531f3564260035f3"
  },
  "files": [
   {
