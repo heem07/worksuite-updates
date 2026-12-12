@@ -1,7 +1,7 @@
 {
- "version": "4.1.40",
- "build_number": 40140,
- "released_at": "2026-12-12T08:00:58Z",
+ "version": "4.1.42",
+ "build_number": 40142,
+ "released_at": "2026-12-12T13:18:16Z",
  "expires": "2027-12-31T23:59:59Z",
  "big": false,
  "schema": 1,
@@ -9,9 +9,9 @@
  "min_allowed_build": 0,
  "deleted": [],
  "delta": {
-  "url": "https://github.com/heem07/worksuite-updates/releases/download/v4.1.40/WorkSuite_delta_4.1.40.zip",
-  "size": 393035,
-  "sha256": "7594c9e6a99aea251ecedc529fc503829ab1cc58c34e81d1688a7163b0e8db27"
+  "url": "https://github.com/heem07/worksuite-updates/releases/download/v4.1.42/WorkSuite_delta_4.1.42.zip",
+  "size": 400406,
+  "sha256": "9f5e07ccdcfeb03a02c4553b8a745568448668f5a03854221d826dd8f9f5b7f8"
  },
  "files": [
   {
@@ -146,8 +146,8 @@
   },
   {
    "path": "core/namecheck.py",
-   "sha256": "ffed2108350e8d79875442e059e4a06dab0fa904c03687b90ccb0a5ff3ebf559",
-   "size": 63971
+   "sha256": "cb1cf9686b77cd6539da512e3c4541056ce33eaa234116bc7e487213f757189f",
+   "size": 76345
   },
   {
    "path": "core/normalize.py",
@@ -261,7 +261,7 @@
   },
   {
    "path": "engines/app_version.py",
-   "sha256": "0e6493e9cf7a36e8841cc82c07c4a989d3fafbcb1e49faf243847adf8e02d288",
+   "sha256": "9fb6e5d663baa74a2f68125d464dce7ba17d693acbf34ecfde7a97ef992badb3",
    "size": 251
   },
   {
@@ -276,8 +276,8 @@
   },
   {
    "path": "engines/barcode_core.py",
-   "sha256": "55a69355f0afd1f06e126681d6b3bcf4e61fb21b6932108b9b8eaef4dafd2602",
-   "size": 16470
+   "sha256": "e9beeb98398fa7f4acee5ecb03bce6034c15121ae1486c16d01f88b512db7520",
+   "size": 17927
   },
   {
    "path": "engines/batch_engine.py",
@@ -341,13 +341,13 @@
   },
   {
    "path": "engines/nameaudit_engine.py",
-   "sha256": "ad92742feccc956f78d50e5357f9832899de435bd4e246372b031887aa42ed65",
-   "size": 37713
+   "sha256": "68241cc2dce4a8f32bffe5047315a6dd6aec0d86248f8270ac04d69fdcb334fc",
+   "size": 39365
   },
   {
    "path": "engines/namer_engine.py",
-   "sha256": "097c76e9e7dfdb9504e6d0bf8a5309fa7c88ca1856bed17b9ed9db69799ce9f5",
-   "size": 67880
+   "sha256": "86aaf1f0a675ad65f81d69492e4a081a4fc9b4e1ff2f249ed6e0bb778d0d26fe",
+   "size": 75427
   },
   {
    "path": "engines/naming_core.py",
@@ -616,13 +616,11 @@
   }
  ],
  "notes_en": [
-  "PDF reading is lighter: the file is opened once per page instead of eight times, and PDFium calls are serialized.",
-  "If any PDF still comes out sideways, it failed again: sideways is the signal.",
-  "Test build, not a proven fix."
+  "Audit is faster: after the QR matches, only the invoice cell is read instead of a second full pass over the file.",
+  "If the cell cannot be read the page is marked unverified and listed in the exception sheet - not called a difference."
  ],
  "notes_ar": [
-  "قراءة الـPDF اتظبطت: البرنامج بقى يفتح الملف مرة واحدة بدل ثماني مرات للصفحة، وكل استدعاءات قارئ الـPDF بقت واحدة ورا التانية.",
-  "لو أي PDF طلع لسه مايل، يبقى فشل تاني — الميل هو علامة الفشل.",
-  "ده بناء للتجربة، مش إصلاح مثبت."
+  "الفحص بقى أسرع: بعد ما الـQR يطابق، البرنامج بيقرا خانة رقم الفاتورة بس بدل ما يقرا الملف كله تاني.",
+  "لو الخانة ما اتقرتش، الصفحة بتتحسب «غير متحقق» وبتتسجل في ملف الاستثناءات — مش اختلاف."
  ]
 }
