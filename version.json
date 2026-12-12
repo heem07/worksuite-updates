@@ -1,7 +1,7 @@
 {
- "version": "4.1.39",
- "build_number": 40139,
- "released_at": "2026-12-10T13:16:46Z",
+ "version": "4.1.40",
+ "build_number": 40140,
+ "released_at": "2026-12-12T08:00:58Z",
  "expires": "2027-12-31T23:59:59Z",
  "big": false,
  "schema": 1,
@@ -9,9 +9,9 @@
  "min_allowed_build": 0,
  "deleted": [],
  "delta": {
-  "url": "https://github.com/heem07/worksuite-updates/releases/download/v4.1.39/WorkSuite_delta_4.1.39.zip",
-  "size": 290024,
-  "sha256": "7cef7c4849bac6f2f1510b680d203fa57ec2237ff3a189b5e5594cd0b4ebbbd9"
+  "url": "https://github.com/heem07/worksuite-updates/releases/download/v4.1.40/WorkSuite_delta_4.1.40.zip",
+  "size": 393035,
+  "sha256": "7594c9e6a99aea251ecedc529fc503829ab1cc58c34e81d1688a7163b0e8db27"
  },
  "files": [
   {
@@ -171,8 +171,8 @@
   },
   {
    "path": "core/pdfservice.py",
-   "sha256": "1a9ab2dc6131db2a9b68f8345d3673e6457db89d2ef2897bbfcb55eba19980e7",
-   "size": 6686
+   "sha256": "025c929deaf4f28ddcd0295fc790e1a3ae31828d65c477a40aa9df17d75ca4d6",
+   "size": 10824
   },
   {
    "path": "core/portable.py",
@@ -226,7 +226,7 @@
   },
   {
    "path": "core/updater.py",
-   "sha256": "5a698a4017a099d8ad3c809c030bd94f70864dc21c973233e82f0adbf1ce2286",
+   "sha256": "5475dae43bc2f4ee513f2b8dd7de9e7ed985358b273249945a17fe672800bdd2",
    "size": 26786
   },
   {
@@ -261,7 +261,7 @@
   },
   {
    "path": "engines/app_version.py",
-   "sha256": "9506a0ab44ac96d430232eae75f85bc894a5aa1758fd2233bcc8c1c13cf8e4cb",
+   "sha256": "0e6493e9cf7a36e8841cc82c07c4a989d3fafbcb1e49faf243847adf8e02d288",
    "size": 251
   },
   {
@@ -346,18 +346,18 @@
   },
   {
    "path": "engines/namer_engine.py",
-   "sha256": "1de30ab39852e54d89468b0f3b9ff3fc406e3c8501423163738c08c50b66a66e",
-   "size": 67866
+   "sha256": "097c76e9e7dfdb9504e6d0bf8a5309fa7c88ca1856bed17b9ed9db69799ce9f5",
+   "size": 67880
   },
   {
    "path": "engines/naming_core.py",
-   "sha256": "04ebdc3dd72f46cd6cd9565ad71db2a02b5d1f6da7a212e72ff556617f040803",
-   "size": 47897
+   "sha256": "83a0c5cfc6b8c25b13ea7f9c90755d5bebc852d4bf418325293ada151572fa27",
+   "size": 48641
   },
   {
    "path": "engines/naming_engine.py",
-   "sha256": "08a9a35773677004ed1f19aff642d98de31b26fcb4bfa8d9ceea3e2343ac2cbe",
-   "size": 66505
+   "sha256": "3b37aae5fae21fe362fab4968ac3d7ab44ab295e0de69cc289a7845a66235c52",
+   "size": 66631
   },
   {
    "path": "engines/naming_label.py",
@@ -456,7 +456,7 @@
   },
   {
    "path": "engines/remote_cmd_engine.py",
-   "sha256": "6af5d884afeb9bfe2175a53333958f98fed485df20b2bb25507da343cf9f8b6f",
+   "sha256": "f80e29f3dfcb85fabeabb4606612661e708b036ed6926dc7367244158629c4d1",
    "size": 47381
   },
   {
@@ -616,17 +616,13 @@
   }
  ],
  "notes_en": [
-  "The QR read is no longer a single attempt. A page whose whole-page decode comes back empty now gets a staged look before it is given up: the page again, then the four corners of the page at 2x and 3x, then the whole page at 2x, each one plain and once more with the contrast evened out (CLAHE) and a threshold applied.",
-  "Measured on his seven pages, shrunk until the single attempt starts to lose the code: the single attempt read three to five of the seven, the staged read read all seven. On pages where the code is printed and readable nothing changed - it is read at the first step in 5 to 14 ms.",
-  "A page is now only treated as an attachment when there is no QR trace on it at all. A page carrying a printed QR that will not decode is an invoice that failed, so it is read, never glued to the invoice before it. Measured on his seven real invoice pages: five of them fall under the text-count the old test used, so the count alone could not tell them from an attachment.",
-  "zbar is used as a second opinion, once, at the last step of the staged read, and only if it is installed on the machine.",
-  "Nothing else changed: the printed invoice cell, the names, the review sheets, the workbook and the status file are exactly as they were in 4.1.38."
+  "PDF reading is lighter: the file is opened once per page instead of eight times, and PDFium calls are serialized.",
+  "If any PDF still comes out sideways, it failed again: sideways is the signal.",
+  "Test build, not a proven fix."
  ],
  "notes_ar": [
-  "قراءة الـQR مبقتش محاولة واحدة. أي صفحة القراءة الكاملة بتاعتها بترجع فاضية بقى ليها محاولة على مراحل قبل ما تتساب: الصفحة تاني، وبعدها أربع أركان الصفحة بتكبير 2 و3 مرات، وبعدها الصفحة كلها بتكبير 2، كل واحدة عادية ومرة تانية بعد تسوية التباين (CLAHE) وعتبة.",
-  "مقاس على صفحاته السبعة بعد ما صغّرناها لحد ما المحاولة الواحدة تبدأ تفقد الكود: المحاولة الواحدة قرأت من تلاتة لخمسة من السبعة، والقراءة على المراحل قرأت السبعة كلها. والصفحات اللي الكود مطبوع فيها ومقروء ما اتغيرش فيها حاجة - بيتقرا في الخطوة الأولى في 5 لـ14 مللي ثانية.",
-  "الصفحة مبقتش تتسجل كمرفق غير لما يكون مفيها أثر QR خالص. أي صفحة فيها QR مطبوع ومش بيتقرا هي فاتورة فشلت، فبتتقرا، ومش بتتلزق بالفاتورة اللي قبلها. مقاس على صفحاته السبعة الحقيقية: خمسة منهم تحت عدد النصوص اللي الاختبار القديم كان بيستخدمه، يعني العدد لوحده ما كانش بيفرّق بينهم وبين مرفق.",
-  "zbar بقى رأي تاني، مرة واحدة، في آخر خطوة من القراءة على المراحل، وبس لو كان متسطّب على الجهاز.",
-  "مفيش أي حاجة تانية اتغيرت: خانة الرقم المطبوع والأسماء وكشوف المراجعة والملف وملف الحالة زي ما هم في 4.1.38 بالظبط."
+  "قراءة الـPDF اتظبطت: البرنامج بقى يفتح الملف مرة واحدة بدل ثماني مرات للصفحة، وكل استدعاءات قارئ الـPDF بقت واحدة ورا التانية.",
+  "لو أي PDF طلع لسه مايل، يبقى فشل تاني — الميل هو علامة الفشل.",
+  "ده بناء للتجربة، مش إصلاح مثبت."
  ]
 }
