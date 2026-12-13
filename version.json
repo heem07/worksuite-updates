@@ -1,7 +1,7 @@
 {
- "version": "4.1.45",
- "build_number": 40145,
- "released_at": "2026-12-13T08:44:57Z",
+ "version": "4.1.46",
+ "build_number": 40146,
+ "released_at": "2026-12-13T09:05:42Z",
  "expires": "2027-12-31T23:59:59Z",
  "big": false,
  "schema": 1,
@@ -9,9 +9,9 @@
  "min_allowed_build": 0,
  "deleted": [],
  "delta": {
-  "url": "https://github.com/heem07/worksuite-updates/releases/download/v4.1.45/WorkSuite_delta_4.1.45.zip",
-  "size": 306698,
-  "sha256": "d73eea6f6d7a616513f1852b1227c0b763e51a682a82046f429f908e3cf39890"
+  "url": "https://github.com/heem07/worksuite-updates/releases/download/v4.1.46/WorkSuite_delta_4.1.46.zip",
+  "size": 306988,
+  "sha256": "0aa21b585ac858b3bf7970ee470a80b5d4f95d20f555c6887928a275abf564bf"
  },
  "files": [
   {
@@ -261,7 +261,7 @@
   },
   {
    "path": "engines/app_version.py",
-   "sha256": "e8c2ef1fadeedea4ec8f606b6fe98eb4d710bc251b5e5d4b7790c6bd0b1d906b",
+   "sha256": "a96204b42b2f113f43ee6e31200bdc2f8e28df8cbd94ccd51f2f04d3b4046a23",
    "size": 251
   },
   {
@@ -341,8 +341,8 @@
   },
   {
    "path": "engines/nameaudit_engine.py",
-   "sha256": "59ed399509110b8339fc22aec2be6b6b093fc4edb5bad92cebf109353a634c3c",
-   "size": 46162
+   "sha256": "65f8870d305819d447f7cf427881575f016f8adf3cbef0273a6ab79d8474fe9f",
+   "size": 47018
   },
   {
    "path": "engines/namer_engine.py",
@@ -616,21 +616,15 @@
   }
  ],
  "notes_en": [
-  "An audit no longer ends with every counter at zero and files: 0.",
-  "The audit report shows, for every file, the number read inside it and the method that read it; Sources and Methods tried are no longer empty.",
-  "A file with nothing read on either side is \"not verified, check the page\", never \"different\".",
-  "A failed read is never kept in the audit cache, so a bad row cannot be replayed on later runs.",
-  "The run history now records the stage the run ended in and how long each stage took.",
-  "The audit writes the measured free memory, and the memory guard's line when it acts.",
-  "Starting one tool can no longer take over, or zero, the counters of a run that is already going."
+  "A file whose name carries one number, when that number is found inside the page, can no longer come out \"different\".",
+  "If the printed invoice cell disagrees, the row goes to the review list as \"not sure, check the page\" with the printed number named.",
+  "A name carrying two numbers keeps the printed-cell check exactly as before.",
+  "A single-number file whose number is genuinely not inside is still \"different\"; numbers are compared whole, never as substrings."
  ],
  "notes_ar": [
-  "الفحص ما بقاش يخلص وكل العدادات صفر وfiles: 0.",
-  "تقرير الفحص بقى بيوريك لكل ملف الرقم اللي اتقرا جواه والطريقة اللي قرأته؛ خانة المصادر والطرق لم تبقى فاضية.",
-  "ملف ما اتقراش فيه رقم ولا في الاسم بيتكتب «غير متحقق، راجع الصفحة»، وعمره ما يتكتب «مختلف».",
-  "القراءة اللي فشلت ما بتتخزنش في الكاش، فمافيش صف غلط بيتكرر في التشغيل اللي بعده.",
-  "سجل التشغيل بقى بيسجل المرحلة اللي التشغيل خلص فيها ووقت كل مرحلة.",
-  "الفحص بقى بيسجل الذاكرة المتاحة المقاسة، وسطر الحماية لما تتدخل.",
-  "بدء أداة تانية ما بقاش يقدر ياخد عدادات تشغيل شغال أو يصفرها."
+  "الملف اللي اسمه فيه رقم واحد، والرقم ده موجود جوه، ما بقاش يطلع «مختلف» أبداً.",
+  "لو الرقم المطبوع في خانة الفاتورة مختلف، الصف بيروح قائمة المراجعة «مش متأكد، راجع الورقة» والرقم المطبوع مذكور.",
+  "الملف اللي اسمه فيه رقمين بيفضل زي ما هو، والمقارنة بالمطبوع شغالة.",
+  "الملف اللي رقمه مش موجود جوه يفضل «مختلف»، والمقارنة بالرقم الكامل مش جزء منه."
  ]
 }
