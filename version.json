@@ -1,7 +1,7 @@
 {
- "version": "4.1.44",
- "build_number": 40144,
- "released_at": "2026-12-13T04:24:00Z",
+ "version": "4.1.45",
+ "build_number": 40145,
+ "released_at": "2026-12-13T08:44:57Z",
  "expires": "2027-12-31T23:59:59Z",
  "big": false,
  "schema": 1,
@@ -9,9 +9,9 @@
  "min_allowed_build": 0,
  "deleted": [],
  "delta": {
-  "url": "https://github.com/heem07/worksuite-updates/releases/download/v4.1.44/WorkSuite_delta_4.1.44.zip",
-  "size": 403389,
-  "sha256": "a7f39945fd19fb5dbf8d58448d44ab8e8a42b60b65ebc1505201b54424cef3cc"
+  "url": "https://github.com/heem07/worksuite-updates/releases/download/v4.1.45/WorkSuite_delta_4.1.45.zip",
+  "size": 306698,
+  "sha256": "d73eea6f6d7a616513f1852b1227c0b763e51a682a82046f429f908e3cf39890"
  },
  "files": [
   {
@@ -121,8 +121,8 @@
   },
   {
    "path": "core/jobqueue.py",
-   "sha256": "1442753689a168107bfb3800fff5bcf1a005f6af5b847b7f612f1665ee8cc579",
-   "size": 4099
+   "sha256": "819538dfb2f8839772ec1ef2e893089cad8c8b18bd1c4317929ed573e8e48280",
+   "size": 4280
   },
   {
    "path": "core/labels.py",
@@ -146,8 +146,8 @@
   },
   {
    "path": "core/namecheck.py",
-   "sha256": "35e5b427654e164b84107ccdb375b65be4684b99709a49088880495bacdab3ac",
-   "size": 76711
+   "sha256": "c5f067a88310d12eba791c9c2e24f8535523cb66bfbdb8a79a69471d48ed929f",
+   "size": 77405
   },
   {
    "path": "core/normalize.py",
@@ -261,7 +261,7 @@
   },
   {
    "path": "engines/app_version.py",
-   "sha256": "4a2a3410fe0e44d49492265517c2735951997c3734e86dc846d3ec5171ebbcfa",
+   "sha256": "e8c2ef1fadeedea4ec8f606b6fe98eb4d710bc251b5e5d4b7790c6bd0b1d906b",
    "size": 251
   },
   {
@@ -341,8 +341,8 @@
   },
   {
    "path": "engines/nameaudit_engine.py",
-   "sha256": "059ab48760e7a01734504500862d36d0609013b3dda03f8f5b4063fcee791860",
-   "size": 42785
+   "sha256": "59ed399509110b8339fc22aec2be6b6b093fc4edb5bad92cebf109353a634c3c",
+   "size": 46162
   },
   {
    "path": "engines/namer_engine.py",
@@ -486,8 +486,8 @@
   },
   {
    "path": "engines/status_engine.py",
-   "sha256": "7603065cad7f19ab11b2904994373f117b697811158f402046d1cb3d4a07c18b",
-   "size": 23048
+   "sha256": "5bbe3b98bd6eb6f505ee7b27c83e692b7bfe2b2f901c475b16a81b4e6595ac43",
+   "size": 26508
   },
   {
    "path": "engines/unread_export.py",
@@ -606,8 +606,8 @@
   },
   {
    "path": "ui/widgets.py",
-   "sha256": "2202b3b47aa1d4148bc46e495f3a708ff21c52be31c7318eb98dbcd2064724f2",
-   "size": 65887
+   "sha256": "7e11c7fe676d6232379b164ed99969c0fe33d85c451e65c2d282d05dd0b8e1b3",
+   "size": 66061
   },
   {
    "path": "update_config.json",
@@ -616,11 +616,21 @@
   }
  ],
  "notes_en": [
-  "The memory guard always allows the single page; it only governs extra work, and every intervention is logged with available memory.",
-  "The status line shows the current file and «estimating» instead of nothing, and the run history is written even when you stop the run."
+  "An audit no longer ends with every counter at zero and files: 0.",
+  "The audit report shows, for every file, the number read inside it and the method that read it; Sources and Methods tried are no longer empty.",
+  "A file with nothing read on either side is \"not verified, check the page\", never \"different\".",
+  "A failed read is never kept in the audit cache, so a bad row cannot be replayed on later runs.",
+  "The run history now records the stage the run ended in and how long each stage took.",
+  "The audit writes the measured free memory, and the memory guard's line when it acts.",
+  "Starting one tool can no longer take over, or zero, the counters of a run that is already going."
  ],
  "notes_ar": [
-  "حراسة الذاكرة بقت تسمح بالصفحة الواحدة دايمًا: بتحكم بس على أي شغل إضافي، وأي تدخل بيتكتب بالذاكرة المتاحة.",
-  "شريط الحالة بيقول اسم الملف الحالي و«جارٍ التقدير» بدل ما يسكت، وسجل التشغيل بيتكتب حتى لو أوقفت الشغل."
+  "الفحص ما بقاش يخلص وكل العدادات صفر وfiles: 0.",
+  "تقرير الفحص بقى بيوريك لكل ملف الرقم اللي اتقرا جواه والطريقة اللي قرأته؛ خانة المصادر والطرق لم تبقى فاضية.",
+  "ملف ما اتقراش فيه رقم ولا في الاسم بيتكتب «غير متحقق، راجع الصفحة»، وعمره ما يتكتب «مختلف».",
+  "القراءة اللي فشلت ما بتتخزنش في الكاش، فمافيش صف غلط بيتكرر في التشغيل اللي بعده.",
+  "سجل التشغيل بقى بيسجل المرحلة اللي التشغيل خلص فيها ووقت كل مرحلة.",
+  "الفحص بقى بيسجل الذاكرة المتاحة المقاسة، وسطر الحماية لما تتدخل.",
+  "بدء أداة تانية ما بقاش يقدر ياخد عدادات تشغيل شغال أو يصفرها."
  ]
 }
