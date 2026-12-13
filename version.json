@@ -1,7 +1,7 @@
 {
- "version": "4.1.47",
- "build_number": 40147,
- "released_at": "2026-12-13T09:32:09Z",
+ "version": "4.1.48",
+ "build_number": 40148,
+ "released_at": "2026-12-13T09:36:39Z",
  "expires": "2027-12-31T23:59:59Z",
  "big": false,
  "schema": 1,
@@ -9,9 +9,9 @@
  "min_allowed_build": 0,
  "deleted": [],
  "delta": {
-  "url": "https://github.com/heem07/worksuite-updates/releases/download/v4.1.47/WorkSuite_delta_4.1.47.zip",
-  "size": 307533,
-  "sha256": "30aef7b7a50a9aaac95df0a4ae81f588bec3ee39fddbc0def2063771429b8e5a"
+  "url": "https://github.com/heem07/worksuite-updates/releases/download/v4.1.48/WorkSuite_delta_4.1.48.zip",
+  "size": 307848,
+  "sha256": "986b29c4fa4875b58b283160ba78e0f1bcdd849cbb53ec418531a78ca4b961f2"
  },
  "files": [
   {
@@ -261,7 +261,7 @@
   },
   {
    "path": "engines/app_version.py",
-   "sha256": "5efb732def08ed3cd368bcdafc750a5abb98b49d352a67fe152f63ed0f8d2dfd",
+   "sha256": "011b33c1ae1a0689fb9cad4fec7f5e013228f804b69f845571229b95a91fa520",
    "size": 251
   },
   {
@@ -346,8 +346,8 @@
   },
   {
    "path": "engines/namer_engine.py",
-   "sha256": "86aaf1f0a675ad65f81d69492e4a081a4fc9b4e1ff2f249ed6e0bb778d0d26fe",
-   "size": 75427
+   "sha256": "5bd12bfa5da0a87752e6c4e7ff6977e4f2b6164eaf2d52cfd52250d86771032e",
+   "size": 75803
   },
   {
    "path": "engines/naming_core.py",
@@ -356,8 +356,8 @@
   },
   {
    "path": "engines/naming_engine.py",
-   "sha256": "4ce2755f5f17e2032da393cc614ac815ebb22555a87b79c657f5ca1b185f4d36",
-   "size": 68785
+   "sha256": "2dfcfb3757259853b24345468ddd5d4d90ed0d65b7752ceeeb4546242805ef5b",
+   "size": 69458
   },
   {
    "path": "engines/naming_label.py",
@@ -616,15 +616,15 @@
   }
  ],
  "notes_en": [
-  "A page that already carries a valid QR pair is read as it lies, without working out its direction first.",
-  "The direction check is skipped only when the QR gives the name; a page with no usable QR still gets it exactly as before.",
-  "Measured on 23 of his files: 127 s down to 47 s for the same 23 names, same states, same printed verdicts.",
-  "Nothing about the naming rule, the printed comparison or the memory guard changed."
+  "The program no longer pauses when memory is low: it carries on one page at a time, at once, and never stops.",
+  "While memory is low the cell crop is cut to 2400 px and the second reader is closed, so the page needs less memory and about 0.33 s less time.",
+  "The worker step-down and step-up are unchanged.",
+  "A page that runs out of memory fails on its own, the run continues, and the failure is counted honestly."
  ],
  "notes_ar": [
-  "الصفحة اللي فيها QR سليم بيتقرا زي ما هو، من غير ما نحدد اتجاهها الأول.",
-  "تخطي فحص الاتجاه بيحصل بس لما الـQR يدّي الاسم؛ الصفحة اللي مفيش فيها QR سليم بتاخد الفحص زي ما كان بالظبط.",
-  "القياس على 23 ملف من ملفاته: من 127 ثانية لـ47 ثانية، نفس الأسماء ونفس الحالات ونفس حكم المقارنة المطبوعة.",
-  "مفيش أي تغيير في قاعدة التسمية ولا المقارنة المطبوعة ولا حماية الذاكرة."
+  "البرنامج ما بقاش يعمل pause لما الذاكرة تقل: بيكمل صفحة صفحة على طول، وعمره ما بيقف.",
+  "طول ما الذاكرة قليلة، قصّة خانة الفاتورة بتبقى 2400 بكسل والمقري التاني بيتقفل، فالصفحة بتاخد ذاكرة أقل ووقت أقل بحوالي 0.33 ثانية.",
+  "نزول وطلوع عدد الصفحات المتوازية زي ما هو.",
+  "الصفحة اللي تخلص ذاكرة بتفشل لوحدها، والتشغيل بيكمل، والفشل بيتحسب بأمانة."
  ]
 }
