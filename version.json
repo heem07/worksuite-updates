@@ -1,7 +1,7 @@
 {
- "version": "4.1.49",
- "build_number": 40149,
- "released_at": "2026-12-13T10:11:01Z",
+ "version": "4.1.50",
+ "build_number": 40150,
+ "released_at": "2026-12-13T11:50:39Z",
  "expires": "2027-12-31T23:59:59Z",
  "big": false,
  "schema": 1,
@@ -9,9 +9,9 @@
  "min_allowed_build": 0,
  "deleted": [],
  "delta": {
-  "url": "https://github.com/heem07/worksuite-updates/releases/download/v4.1.49/WorkSuite_delta_4.1.49.zip",
-  "size": 309270,
-  "sha256": "6a714c933e29ea96d5df3d043d9b362be2565ca41781783c9101bb254078037f"
+  "url": "https://github.com/heem07/worksuite-updates/releases/download/v4.1.50/WorkSuite_delta_4.1.50.zip",
+  "size": 312113,
+  "sha256": "a2553c3722c5b5c8cbd7f54d9cf12975805626be9eb3bdd95bbd86681b80ebe8"
  },
  "files": [
   {
@@ -261,7 +261,7 @@
   },
   {
    "path": "engines/app_version.py",
-   "sha256": "c939b87427997b8f1232d185d2f7771b989dca1e90c8250d1ef8fc37dbf153e5",
+   "sha256": "12aa25b358864befe0174a0f43459b7c9e15c5d60da7f85fe45424cf6c326e7b",
    "size": 251
   },
   {
@@ -341,8 +341,8 @@
   },
   {
    "path": "engines/nameaudit_engine.py",
-   "sha256": "65f8870d305819d447f7cf427881575f016f8adf3cbef0273a6ab79d8474fe9f",
-   "size": 47018
+   "sha256": "d9db4560099d3725af47b609de9e1ba0dd4f2f9dd2adebe3cfc4cc215e6557ad",
+   "size": 52369
   },
   {
    "path": "engines/namer_engine.py",
@@ -451,8 +451,8 @@
   },
   {
    "path": "engines/printed_check.py",
-   "sha256": "d76f79443425d66c4c45f5275c0d3ce8f0aab2b1a4ead2a48068ef01c93aa37f",
-   "size": 13244
+   "sha256": "f0aff64361b085ada11d898c1790863b00d169264b8a5efd386d73793b02bb19",
+   "size": 18124
   },
   {
    "path": "engines/remote_cmd_engine.py",
@@ -616,15 +616,17 @@
   }
  ],
  "notes_en": [
-  "The printed invoice cell is now looked at a second time, differently, before it is called unread: the page is turned to the orientation where the label is found best, and the cell is read as a block at 3x.",
-  "On his eleven unreadable pages this recovered all eleven, every one reading the number that is actually printed.",
-  "A cell read that disagrees with the QR is now confirmed by that second look; two reads that disagree become «راجع الورقة» with both numbers, never «different».",
-  "On the 23-file set all 23 printed cells now verify instead of going unread, with the same names and the same time."
+  "A Code 128 or PDF417 value is never taken as the invoice number and can never make a file «different».",
+  "The printed invoice cell is now read by word boxes: the 8-digit word in the cell is the number, and the amount beside it is ignored.",
+  "A cell that holds two different 8-digit words goes to review naming both, never a guess.",
+  "A printed read that is not eight digits cannot make a difference.",
+  "On his 92-file folder: 83 match, 9 to review, 0 different - and no permit number is ever shown as the number inside the file."
  ],
  "notes_ar": [
-  "خانة رقم الفاتورة المطبوعة بقت بتتقري تاني بطريقة تانية قبل ما نقول إنها مش مقروءة: الصفحة بتتلف للاتجاه اللي العلامة بتتلقى فيه أحسن، والخانة بتتقري كبلوك بتكبير 3x.",
-  "على الصفحات الإحدى عشرة اللي كانت مش مقروءة، الإحدى عشرة اتقروا، وكل واحدة قرأت الرقم المطبوع فعلاً.",
-  "لو قراءة الخانة اختلفت مع الـQR، القراءة التانية بتأكدها؛ ولو القراءتين مختلفتين بتبقى «راجع الورقة» بالرقمين، وعمرها ما تبقى «مختلف».",
-  "على الـ23 ملف، الـ23 خانة بقت متحققة بدل ما تبقى مش مقروءة، بنفس الأسماء ونفس الوقت."
+  "رقم الباركود (Code 128 أو PDF417) ما بقاش يتاخد كرقم فاتورة، وعمره ما يخلي الملف «مختلف».",
+  "خانة رقم الفاتورة بقت تتقري بكلماتها: الكلمة اللي 8 أرقام هي الرقم، والمبلغ اللي جانبها بيتجاهل.",
+  "لو الخانة فيها رقمين مختلفين كل واحد 8 أرقام، الصف بيروح مراجعة بالرقمين، مش تخمين.",
+  "القراءة اللي مش 8 أرقام ما تقدرش تعمل اختلاف.",
+  "على مجلد الـ92 ملف: 83 مطابق، 9 للمراجعة، 0 مختلف - ومفيش رقم تصريح بيظهر كرقم داخل الملف."
  ]
 }
