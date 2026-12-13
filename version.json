@@ -1,7 +1,7 @@
 {
- "version": "4.1.42",
- "build_number": 40142,
- "released_at": "2026-12-12T13:18:16Z",
+ "version": "4.1.43",
+ "build_number": 40143,
+ "released_at": "2026-12-13T04:17:41Z",
  "expires": "2027-12-31T23:59:59Z",
  "big": false,
  "schema": 1,
@@ -9,9 +9,9 @@
  "min_allowed_build": 0,
  "deleted": [],
  "delta": {
-  "url": "https://github.com/heem07/worksuite-updates/releases/download/v4.1.42/WorkSuite_delta_4.1.42.zip",
-  "size": 400406,
-  "sha256": "9f5e07ccdcfeb03a02c4553b8a745568448668f5a03854221d826dd8f9f5b7f8"
+  "url": "https://github.com/heem07/worksuite-updates/releases/download/v4.1.43/WorkSuite_delta_4.1.43.zip",
+  "size": 402563,
+  "sha256": "b5e537657ffd42bdf645ef5eaf2de28a7b13702f4b3e163ba30a44fa06fe7462"
  },
  "files": [
   {
@@ -146,8 +146,8 @@
   },
   {
    "path": "core/namecheck.py",
-   "sha256": "cb1cf9686b77cd6539da512e3c4541056ce33eaa234116bc7e487213f757189f",
-   "size": 76345
+   "sha256": "35e5b427654e164b84107ccdb375b65be4684b99709a49088880495bacdab3ac",
+   "size": 76711
   },
   {
    "path": "core/normalize.py",
@@ -261,7 +261,7 @@
   },
   {
    "path": "engines/app_version.py",
-   "sha256": "9fb6e5d663baa74a2f68125d464dce7ba17d693acbf34ecfde7a97ef992badb3",
+   "sha256": "2901b32fb5287bacb6f21b2d99cd6f8a6c39675496bcff5d4076e0f7c43168c1",
    "size": 251
   },
   {
@@ -341,8 +341,8 @@
   },
   {
    "path": "engines/nameaudit_engine.py",
-   "sha256": "68241cc2dce4a8f32bffe5047315a6dd6aec0d86248f8270ac04d69fdcb334fc",
-   "size": 39365
+   "sha256": "59d7696eb4c5885511d0a4d3a0ad804185f15f5edbdff07e7f37bf846dd86172",
+   "size": 41331
   },
   {
    "path": "engines/namer_engine.py",
@@ -486,8 +486,8 @@
   },
   {
    "path": "engines/status_engine.py",
-   "sha256": "39b861a41b3bf697f0ba511eb08082a047b4171ed104b2c00f9af1717b30d8c0",
-   "size": 18548
+   "sha256": "2afe5039ee437d57dd906e371c6ed298a5a8b6e3300cb13302d458650a0bf642",
+   "size": 22139
   },
   {
    "path": "engines/unread_export.py",
@@ -606,8 +606,8 @@
   },
   {
    "path": "ui/widgets.py",
-   "sha256": "1896a4fe6a85ed62d3441f85ef7404c0656453b16abe9b30ab4130996abd7c2f",
-   "size": 65232
+   "sha256": "2202b3b47aa1d4148bc46e495f3a708ff21c52be31c7318eb98dbcd2064724f2",
+   "size": 65887
   },
   {
    "path": "update_config.json",
@@ -616,11 +616,13 @@
   }
  ],
  "notes_en": [
-  "Audit is faster: after the QR matches, only the invoice cell is read instead of a second full pass over the file.",
-  "If the cell cannot be read the page is marked unverified and listed in the exception sheet - not called a difference."
+  "The status line shows the file being worked on and «file N of M».",
+  "QR and memory counters start at zero each run; no estimate before real files have run.",
+  "The last ten runs are kept as a one-line history, and the audit now has the same memory guard as the namer."
  ],
  "notes_ar": [
-  "الفحص بقى أسرع: بعد ما الـQR يطابق، البرنامج بيقرا خانة رقم الفاتورة بس بدل ما يقرا الملف كله تاني.",
-  "لو الخانة ما اتقرتش، الصفحة بتتحسب «غير متحقق» وبتتسجل في ملف الاستثناءات — مش اختلاف."
+  "شريط الحالة بقى يقول اسم الملف اللي شغال عليه دلوقتي، وملف كام من كام.",
+  "عدّادات الـQR والذاكرة بتبدأ من صفر مع كل تشغيل، ومفيش تقدير وقت غلط قبل ما تشتغل ملفات فعلًا.",
+  "سجل آخر 10 تشغيلات (المدة والملفات والنتيجة) بقى محفوظ، والذاكرة بقت تحت حراسة زي التسمية."
  ]
 }
