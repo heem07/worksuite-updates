@@ -1,7 +1,7 @@
 {
- "version": "4.1.48",
- "build_number": 40148,
- "released_at": "2026-12-13T09:36:39Z",
+ "version": "4.1.49",
+ "build_number": 40149,
+ "released_at": "2026-12-13T10:11:01Z",
  "expires": "2027-12-31T23:59:59Z",
  "big": false,
  "schema": 1,
@@ -9,9 +9,9 @@
  "min_allowed_build": 0,
  "deleted": [],
  "delta": {
-  "url": "https://github.com/heem07/worksuite-updates/releases/download/v4.1.48/WorkSuite_delta_4.1.48.zip",
-  "size": 307848,
-  "sha256": "986b29c4fa4875b58b283160ba78e0f1bcdd849cbb53ec418531a78ca4b961f2"
+  "url": "https://github.com/heem07/worksuite-updates/releases/download/v4.1.49/WorkSuite_delta_4.1.49.zip",
+  "size": 309270,
+  "sha256": "6a714c933e29ea96d5df3d043d9b362be2565ca41781783c9101bb254078037f"
  },
  "files": [
   {
@@ -261,7 +261,7 @@
   },
   {
    "path": "engines/app_version.py",
-   "sha256": "011b33c1ae1a0689fb9cad4fec7f5e013228f804b69f845571229b95a91fa520",
+   "sha256": "c939b87427997b8f1232d185d2f7771b989dca1e90c8250d1ef8fc37dbf153e5",
    "size": 251
   },
   {
@@ -346,8 +346,8 @@
   },
   {
    "path": "engines/namer_engine.py",
-   "sha256": "5bd12bfa5da0a87752e6c4e7ff6977e4f2b6164eaf2d52cfd52250d86771032e",
-   "size": 75803
+   "sha256": "a4b4b45cd27892ade94cf1cfdbbbd3d4ab4f0876b0dad2673c2472a1267dcd7b",
+   "size": 76092
   },
   {
    "path": "engines/naming_core.py",
@@ -356,8 +356,8 @@
   },
   {
    "path": "engines/naming_engine.py",
-   "sha256": "2dfcfb3757259853b24345468ddd5d4d90ed0d65b7752ceeeb4546242805ef5b",
-   "size": 69458
+   "sha256": "dce00842cc9f7acac5270a7efa752876fa671ed9830b1884bec7acf550520475",
+   "size": 70242
   },
   {
    "path": "engines/naming_label.py",
@@ -451,8 +451,8 @@
   },
   {
    "path": "engines/printed_check.py",
-   "sha256": "7ba13136d9fc8c49f57a44c1d1c59ba348f1529ed1ca65ca7ce4cc2d08af46d6",
-   "size": 10262
+   "sha256": "d76f79443425d66c4c45f5275c0d3ce8f0aab2b1a4ead2a48068ef01c93aa37f",
+   "size": 13244
   },
   {
    "path": "engines/remote_cmd_engine.py",
@@ -486,8 +486,8 @@
   },
   {
    "path": "engines/status_engine.py",
-   "sha256": "5bbe3b98bd6eb6f505ee7b27c83e692b7bfe2b2f901c475b16a81b4e6595ac43",
-   "size": 26508
+   "sha256": "d4b55d3ba32b0cf90cef46e4c824628e390ec03bd0acd38f82a757399df752f2",
+   "size": 27623
   },
   {
    "path": "engines/unread_export.py",
@@ -616,15 +616,15 @@
   }
  ],
  "notes_en": [
-  "The program no longer pauses when memory is low: it carries on one page at a time, at once, and never stops.",
-  "While memory is low the cell crop is cut to 2400 px and the second reader is closed, so the page needs less memory and about 0.33 s less time.",
-  "The worker step-down and step-up are unchanged.",
-  "A page that runs out of memory fails on its own, the run continues, and the failure is counted honestly."
+  "The printed invoice cell is now looked at a second time, differently, before it is called unread: the page is turned to the orientation where the label is found best, and the cell is read as a block at 3x.",
+  "On his eleven unreadable pages this recovered all eleven, every one reading the number that is actually printed.",
+  "A cell read that disagrees with the QR is now confirmed by that second look; two reads that disagree become «راجع الورقة» with both numbers, never «different».",
+  "On the 23-file set all 23 printed cells now verify instead of going unread, with the same names and the same time."
  ],
  "notes_ar": [
-  "البرنامج ما بقاش يعمل pause لما الذاكرة تقل: بيكمل صفحة صفحة على طول، وعمره ما بيقف.",
-  "طول ما الذاكرة قليلة، قصّة خانة الفاتورة بتبقى 2400 بكسل والمقري التاني بيتقفل، فالصفحة بتاخد ذاكرة أقل ووقت أقل بحوالي 0.33 ثانية.",
-  "نزول وطلوع عدد الصفحات المتوازية زي ما هو.",
-  "الصفحة اللي تخلص ذاكرة بتفشل لوحدها، والتشغيل بيكمل، والفشل بيتحسب بأمانة."
+  "خانة رقم الفاتورة المطبوعة بقت بتتقري تاني بطريقة تانية قبل ما نقول إنها مش مقروءة: الصفحة بتتلف للاتجاه اللي العلامة بتتلقى فيه أحسن، والخانة بتتقري كبلوك بتكبير 3x.",
+  "على الصفحات الإحدى عشرة اللي كانت مش مقروءة، الإحدى عشرة اتقروا، وكل واحدة قرأت الرقم المطبوع فعلاً.",
+  "لو قراءة الخانة اختلفت مع الـQR، القراءة التانية بتأكدها؛ ولو القراءتين مختلفتين بتبقى «راجع الورقة» بالرقمين، وعمرها ما تبقى «مختلف».",
+  "على الـ23 ملف، الـ23 خانة بقت متحققة بدل ما تبقى مش مقروءة، بنفس الأسماء ونفس الوقت."
  ]
 }
