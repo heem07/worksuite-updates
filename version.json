@@ -1,7 +1,7 @@
 {
- "version": "4.1.46",
- "build_number": 40146,
- "released_at": "2026-12-13T09:05:42Z",
+ "version": "4.1.47",
+ "build_number": 40147,
+ "released_at": "2026-12-13T09:32:09Z",
  "expires": "2027-12-31T23:59:59Z",
  "big": false,
  "schema": 1,
@@ -9,9 +9,9 @@
  "min_allowed_build": 0,
  "deleted": [],
  "delta": {
-  "url": "https://github.com/heem07/worksuite-updates/releases/download/v4.1.46/WorkSuite_delta_4.1.46.zip",
-  "size": 306988,
-  "sha256": "0aa21b585ac858b3bf7970ee470a80b5d4f95d20f555c6887928a275abf564bf"
+  "url": "https://github.com/heem07/worksuite-updates/releases/download/v4.1.47/WorkSuite_delta_4.1.47.zip",
+  "size": 307533,
+  "sha256": "30aef7b7a50a9aaac95df0a4ae81f588bec3ee39fddbc0def2063771429b8e5a"
  },
  "files": [
   {
@@ -261,7 +261,7 @@
   },
   {
    "path": "engines/app_version.py",
-   "sha256": "a96204b42b2f113f43ee6e31200bdc2f8e28df8cbd94ccd51f2f04d3b4046a23",
+   "sha256": "5efb732def08ed3cd368bcdafc750a5abb98b49d352a67fe152f63ed0f8d2dfd",
    "size": 251
   },
   {
@@ -356,8 +356,8 @@
   },
   {
    "path": "engines/naming_engine.py",
-   "sha256": "3b37aae5fae21fe362fab4968ac3d7ab44ab295e0de69cc289a7845a66235c52",
-   "size": 66631
+   "sha256": "4ce2755f5f17e2032da393cc614ac815ebb22555a87b79c657f5ca1b185f4d36",
+   "size": 68785
   },
   {
    "path": "engines/naming_label.py",
@@ -616,15 +616,15 @@
   }
  ],
  "notes_en": [
-  "A file whose name carries one number, when that number is found inside the page, can no longer come out \"different\".",
-  "If the printed invoice cell disagrees, the row goes to the review list as \"not sure, check the page\" with the printed number named.",
-  "A name carrying two numbers keeps the printed-cell check exactly as before.",
-  "A single-number file whose number is genuinely not inside is still \"different\"; numbers are compared whole, never as substrings."
+  "A page that already carries a valid QR pair is read as it lies, without working out its direction first.",
+  "The direction check is skipped only when the QR gives the name; a page with no usable QR still gets it exactly as before.",
+  "Measured on 23 of his files: 127 s down to 47 s for the same 23 names, same states, same printed verdicts.",
+  "Nothing about the naming rule, the printed comparison or the memory guard changed."
  ],
  "notes_ar": [
-  "الملف اللي اسمه فيه رقم واحد، والرقم ده موجود جوه، ما بقاش يطلع «مختلف» أبداً.",
-  "لو الرقم المطبوع في خانة الفاتورة مختلف، الصف بيروح قائمة المراجعة «مش متأكد، راجع الورقة» والرقم المطبوع مذكور.",
-  "الملف اللي اسمه فيه رقمين بيفضل زي ما هو، والمقارنة بالمطبوع شغالة.",
-  "الملف اللي رقمه مش موجود جوه يفضل «مختلف»، والمقارنة بالرقم الكامل مش جزء منه."
+  "الصفحة اللي فيها QR سليم بيتقرا زي ما هو، من غير ما نحدد اتجاهها الأول.",
+  "تخطي فحص الاتجاه بيحصل بس لما الـQR يدّي الاسم؛ الصفحة اللي مفيش فيها QR سليم بتاخد الفحص زي ما كان بالظبط.",
+  "القياس على 23 ملف من ملفاته: من 127 ثانية لـ47 ثانية، نفس الأسماء ونفس الحالات ونفس حكم المقارنة المطبوعة.",
+  "مفيش أي تغيير في قاعدة التسمية ولا المقارنة المطبوعة ولا حماية الذاكرة."
  ]
 }
