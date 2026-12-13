@@ -1,7 +1,7 @@
 {
- "version": "4.1.43",
- "build_number": 40143,
- "released_at": "2026-12-13T04:17:41Z",
+ "version": "4.1.44",
+ "build_number": 40144,
+ "released_at": "2026-12-13T04:24:00Z",
  "expires": "2027-12-31T23:59:59Z",
  "big": false,
  "schema": 1,
@@ -9,9 +9,9 @@
  "min_allowed_build": 0,
  "deleted": [],
  "delta": {
-  "url": "https://github.com/heem07/worksuite-updates/releases/download/v4.1.43/WorkSuite_delta_4.1.43.zip",
-  "size": 402563,
-  "sha256": "b5e537657ffd42bdf645ef5eaf2de28a7b13702f4b3e163ba30a44fa06fe7462"
+  "url": "https://github.com/heem07/worksuite-updates/releases/download/v4.1.44/WorkSuite_delta_4.1.44.zip",
+  "size": 403389,
+  "sha256": "a7f39945fd19fb5dbf8d58448d44ab8e8a42b60b65ebc1505201b54424cef3cc"
  },
  "files": [
   {
@@ -261,7 +261,7 @@
   },
   {
    "path": "engines/app_version.py",
-   "sha256": "2901b32fb5287bacb6f21b2d99cd6f8a6c39675496bcff5d4076e0f7c43168c1",
+   "sha256": "4a2a3410fe0e44d49492265517c2735951997c3734e86dc846d3ec5171ebbcfa",
    "size": 251
   },
   {
@@ -341,8 +341,8 @@
   },
   {
    "path": "engines/nameaudit_engine.py",
-   "sha256": "59d7696eb4c5885511d0a4d3a0ad804185f15f5edbdff07e7f37bf846dd86172",
-   "size": 41331
+   "sha256": "059ab48760e7a01734504500862d36d0609013b3dda03f8f5b4063fcee791860",
+   "size": 42785
   },
   {
    "path": "engines/namer_engine.py",
@@ -486,8 +486,8 @@
   },
   {
    "path": "engines/status_engine.py",
-   "sha256": "2afe5039ee437d57dd906e371c6ed298a5a8b6e3300cb13302d458650a0bf642",
-   "size": 22139
+   "sha256": "7603065cad7f19ab11b2904994373f117b697811158f402046d1cb3d4a07c18b",
+   "size": 23048
   },
   {
    "path": "engines/unread_export.py",
@@ -616,13 +616,11 @@
   }
  ],
  "notes_en": [
-  "The status line shows the file being worked on and «file N of M».",
-  "QR and memory counters start at zero each run; no estimate before real files have run.",
-  "The last ten runs are kept as a one-line history, and the audit now has the same memory guard as the namer."
+  "The memory guard always allows the single page; it only governs extra work, and every intervention is logged with available memory.",
+  "The status line shows the current file and «estimating» instead of nothing, and the run history is written even when you stop the run."
  ],
  "notes_ar": [
-  "شريط الحالة بقى يقول اسم الملف اللي شغال عليه دلوقتي، وملف كام من كام.",
-  "عدّادات الـQR والذاكرة بتبدأ من صفر مع كل تشغيل، ومفيش تقدير وقت غلط قبل ما تشتغل ملفات فعلًا.",
-  "سجل آخر 10 تشغيلات (المدة والملفات والنتيجة) بقى محفوظ، والذاكرة بقت تحت حراسة زي التسمية."
+  "حراسة الذاكرة بقت تسمح بالصفحة الواحدة دايمًا: بتحكم بس على أي شغل إضافي، وأي تدخل بيتكتب بالذاكرة المتاحة.",
+  "شريط الحالة بيقول اسم الملف الحالي و«جارٍ التقدير» بدل ما يسكت، وسجل التشغيل بيتكتب حتى لو أوقفت الشغل."
  ]
 }
