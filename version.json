@@ -1,7 +1,7 @@
 {
- "version": "4.1.51",
- "build_number": 40151,
- "released_at": "2026-12-13T13:50:40Z",
+ "version": "4.1.52",
+ "build_number": 40152,
+ "released_at": "2026-12-13T14:36:14Z",
  "expires": "2027-12-31T23:59:59Z",
  "big": false,
  "schema": 1,
@@ -9,9 +9,9 @@
  "min_allowed_build": 0,
  "deleted": [],
  "delta": {
-  "url": "https://github.com/heem07/worksuite-updates/releases/download/v4.1.51/WorkSuite_delta_4.1.51.zip",
-  "size": 312359,
-  "sha256": "365cc64f5eed22794966712a5f457da167a628247d5b1116df5865ee74a6e470"
+  "url": "https://github.com/heem07/worksuite-updates/releases/download/v4.1.52/WorkSuite_delta_4.1.52.zip",
+  "size": 312596,
+  "sha256": "042dec3d7b68d70916c523cf61c865bdb1eb370fc477625ec726f81c56398d69"
  },
  "files": [
   {
@@ -261,7 +261,7 @@
   },
   {
    "path": "engines/app_version.py",
-   "sha256": "1e2d61421534f1ad08c5b62ce7b91e69c259083e740abf3ce8f923b6619aba58",
+   "sha256": "d269a1054b3f7eef5eb317772cec5556e7f52007e65df5ea730c232a42dfe67c",
    "size": 251
   },
   {
@@ -341,8 +341,8 @@
   },
   {
    "path": "engines/nameaudit_engine.py",
-   "sha256": "c3a98cecbc2b511ed5f425b7efa2b941f4cbcdfda5111e5c7b7c180eff5f5ab5",
-   "size": 52988
+   "sha256": "6fd3b8a06eb7e4c3ac09fb58bf594c842fd4c6f450774ff76302593b2b4ea8dc",
+   "size": 53773
   },
   {
    "path": "engines/namer_engine.py",
@@ -616,13 +616,15 @@
   }
  ],
  "notes_en": [
-  "The shadow self-check now shows its verdict in the first 80 characters: «Shadow: 3 checked, 0 agreed, 0 disagreed, 3 inconclusive».",
-  "When the old full path finds no invoice-labelled number, the next line says so: nothing to compare, not a pass.",
-  "A stage that never ran no longer reports «cell 0»; the timing is only written when the stage actually ran."
+  "The result line now counts the review rows and splits them: Different, printed cell read and disagrees, printed cell unreadable, unread.",
+  "A printed cell that was read and disagrees is a candidate difference he has to look at; a cell that could not be read is not the same thing and is counted apart.",
+  "The Technical log carries a Printed cell column per file: verified, differs, doubt, unread, none.",
+  "The deep OCR stage timing is now named «deep» instead of «cell», so it can never be read as the printed-cell read."
  ],
  "notes_ar": [
-  "سطر الفحص الذاتي بقى بيوري حكمه في أول 80 حرف: «Shadow: 3 checked, 0 agreed, 0 disagreed, 3 inconclusive».",
-  "لما المسار القديم ما يلاقيش رقم فاتورة، السطر اللي بعده بيقول كده: مفيش حاجة نقارنها، ومش معناه إن الفحص نجح.",
-  "المرحلة اللي ما اشتغلتش ما بقتش تكتب «cell 0»؛ التوقيت بيتكتب بس لما المرحلة تشتغل فعلاً."
+  "سطر النتيجة بقى بيحسب صفوف المراجعة ويفصلها: مختلف، المطبوع اتقرا واختلف، خانة المطبوع مش مقروءة، مش مقروء.",
+  "الخانة اللي اتقرت واختلفت دي فرق محتمل لازم يبصله؛ والخانة اللي ما اتقرتش حاجة تانية خالص وبتتحسب لوحدها.",
+  "ملف التفاصيل (Technical log) فيه عمود Printed cell لكل ملف: verified / differs / doubt / unread / none.",
+  "توقيت مرحلة القراءة الكاملة بقى اسمه «deep» بدل «cell»، فما ينفعش يتقري على إنه قراءة خانة المطبوع."
  ]
 }
