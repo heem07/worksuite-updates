@@ -1,7 +1,7 @@
 {
- "version": "4.1.52",
- "build_number": 40152,
- "released_at": "2026-12-13T14:36:14Z",
+ "version": "4.1.53",
+ "build_number": 40153,
+ "released_at": "2026-12-14T11:15:50Z",
  "expires": "2027-12-31T23:59:59Z",
  "big": false,
  "schema": 1,
@@ -9,9 +9,9 @@
  "min_allowed_build": 0,
  "deleted": [],
  "delta": {
-  "url": "https://github.com/heem07/worksuite-updates/releases/download/v4.1.52/WorkSuite_delta_4.1.52.zip",
-  "size": 312596,
-  "sha256": "042dec3d7b68d70916c523cf61c865bdb1eb370fc477625ec726f81c56398d69"
+  "url": "https://github.com/heem07/worksuite-updates/releases/download/v4.1.53/WorkSuite_delta_4.1.53.zip",
+  "size": 318249,
+  "sha256": "000bd55ba35a8d02f101e3e20bfdd702bdce921d6f104fb469a4e359afe14a11"
  },
  "files": [
   {
@@ -146,8 +146,8 @@
   },
   {
    "path": "core/namecheck.py",
-   "sha256": "c5f067a88310d12eba791c9c2e24f8535523cb66bfbdb8a79a69471d48ed929f",
-   "size": 77405
+   "sha256": "f9a17e2c929f4a6a263335ddcbb0c4350cc6d188545f2066eb7bd65aba4aab25",
+   "size": 77630
   },
   {
    "path": "core/normalize.py",
@@ -168,6 +168,11 @@
    "path": "core/outputs.py",
    "sha256": "8495ebfa609459f6653c51b7ffd2da165f56d07d37cb09307ca878f9ac8fdbaf",
    "size": 12571
+  },
+  {
+   "path": "core/pagetiming.py",
+   "sha256": "84d9ab036772b7d516c4200a0989cc847c26a9aefc47e112870847b305e69923",
+   "size": 15492
   },
   {
    "path": "core/pdfservice.py",
@@ -261,7 +266,7 @@
   },
   {
    "path": "engines/app_version.py",
-   "sha256": "d269a1054b3f7eef5eb317772cec5556e7f52007e65df5ea730c232a42dfe67c",
+   "sha256": "7fc855d97a5efdb762f07a9627f6463ff12f0a905e28d90ee861310d4fd15600",
    "size": 251
   },
   {
@@ -341,8 +346,8 @@
   },
   {
    "path": "engines/nameaudit_engine.py",
-   "sha256": "6fd3b8a06eb7e4c3ac09fb58bf594c842fd4c6f450774ff76302593b2b4ea8dc",
-   "size": 53773
+   "sha256": "6b14fead5db2086b1e0f730fb13521a9c78a95f753e671c8b33142007cb646bc",
+   "size": 55571
   },
   {
    "path": "engines/namer_engine.py",
@@ -616,15 +621,13 @@
   }
  ],
  "notes_en": [
-  "The result line now counts the review rows and splits them: Different, printed cell read and disagrees, printed cell unreadable, unread.",
-  "A printed cell that was read and disagrees is a candidate difference he has to look at; a cell that could not be read is not the same thing and is counted apart.",
-  "The Technical log carries a Printed cell column per file: verified, differs, doubt, unread, none.",
-  "The deep OCR stage timing is now named «deep» instead of «cell», so it can never be read as the printed-cell read."
+  "Records where the time of a page read goes: every step is timed by name (open, pre, qr, row, ocr, cmp), per file and per page.",
+  "It also records the highest memory a page read used, next to the 1024 MB the program reserves per page, and the free memory at the start and at the end of the run with the page count.",
+  "Nothing about the reading changes: same result, same screen, same files. Measured on 23 pages: 21.4 s before, 21.4 s after."
  ],
  "notes_ar": [
-  "سطر النتيجة بقى بيحسب صفوف المراجعة ويفصلها: مختلف، المطبوع اتقرا واختلف، خانة المطبوع مش مقروءة، مش مقروء.",
-  "الخانة اللي اتقرت واختلفت دي فرق محتمل لازم يبصله؛ والخانة اللي ما اتقرتش حاجة تانية خالص وبتتحسب لوحدها.",
-  "ملف التفاصيل (Technical log) فيه عمود Printed cell لكل ملف: verified / differs / doubt / unread / none.",
-  "توقيت مرحلة القراءة الكاملة بقى اسمه «deep» بدل «cell»، فما ينفعش يتقري على إنه قراءة خانة المطبوع."
+  "البرنامج بقى يسجّل وقت كل خطوة في قراءة الصفحة باسمها (فتح، تجهيز، QR، قراءة الصف، OCR، المقارنة)، لكل ملف ولكل صفحة.",
+  "وبيسجّل كمان أعلى ذاكرة استخدمتها قراءة الصفحة، جنب الـ1024 ميجا المحجوزة للصفحة، والذاكرة الفاضية في أول التشغيل وآخره مع عدد الصفحات.",
+  "مفيش أي تغيير في القراءة نفسها: نفس النتيجة ونفس الشاشة ونفس الملفات. القياس على 23 صفحة: 21.4 ثانية قبل و21.4 ثانية بعد."
  ]
 }
