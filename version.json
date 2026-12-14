@@ -1,7 +1,7 @@
 {
- "version": "4.1.54",
- "build_number": 40154,
- "released_at": "2026-12-14T16:07:56Z",
+ "version": "4.1.55",
+ "build_number": 40155,
+ "released_at": "2026-12-14T16:43:37Z",
  "expires": "2027-12-31T23:59:59Z",
  "big": false,
  "schema": 1,
@@ -9,9 +9,9 @@
  "min_allowed_build": 0,
  "deleted": [],
  "delta": {
-  "url": "https://github.com/heem07/worksuite-updates/releases/download/v4.1.54/WorkSuite_delta_4.1.54.zip",
-  "size": 324727,
-  "sha256": "e10cc5fff157564030b0f2b346ee538b7ea09626007b806ce2d5a5da3d890c4c"
+  "url": "https://github.com/heem07/worksuite-updates/releases/download/v4.1.55/WorkSuite_delta_4.1.55.zip",
+  "size": 325655,
+  "sha256": "f337f22c5f5e44c0f0a23edd9f40f2f7ae3b7b69fb3e02167c3a4dcf67140fa2"
  },
  "files": [
   {
@@ -266,7 +266,7 @@
   },
   {
    "path": "engines/app_version.py",
-   "sha256": "7cabe1f00754c5107ed2cbefe01083587c4878666fb78f493c9fbe502c913e57",
+   "sha256": "8fee0b4b6b1fa4a659e23e956a8da005089c919134473846b322860913ec0a51",
    "size": 251
   },
   {
@@ -461,8 +461,8 @@
   },
   {
    "path": "engines/remote_cmd_engine.py",
-   "sha256": "f80e29f3dfcb85fabeabb4606612661e708b036ed6926dc7367244158629c4d1",
-   "size": 47381
+   "sha256": "66f37a6bf587572c1bfa3fe2929ebdc163976fffd6751ccc2fcdec047f79bdab",
+   "size": 48894
   },
   {
    "path": "engines/rotate_engine.py",
@@ -491,8 +491,8 @@
   },
   {
    "path": "engines/status_engine.py",
-   "sha256": "feea51eff63c6fdc7b580c94881a8a9a2f926acc2da1b58efd675890df2fd0a2",
-   "size": 28618
+   "sha256": "78bd60db3b6ad66573fd7737f23e90103b566a7aa0b32a262f427294925d6f1a",
+   "size": 29994
   },
   {
    "path": "engines/tess_session.py",
@@ -626,15 +626,15 @@
   }
  ],
  "notes_en": [
-  "The run no longer reads the page a second time to fill the QR column: when the name check already scanned the page, that scan is used, and when it found no QR the column is empty without a second scan. On his 1-2024 folder this is the whole gain: the QR step fell from 28% of the page to 5%.",
-  "OCR runs in one open Tesseract engine for the run instead of a new process and a fresh language load per call. It is used only when its library is found beside the bundled tesseract, and every other call stays on the command line as before.",
-  "The last line of the run is never cut any more: it is written whole, split on two lines when long, and the same numbers go into the report and into the status file as numbers.",
-  "The attempt ladder is unchanged: same reads, same order, same rules."
+  "Every remote command the PC reads now leaves a trace in the status feed: the command id, its time, when it was read, what the PC decided and why. It is written once when the command is accepted, before the countdown starts, and again with the result.",
+  "A refused command says the reason (too old, signature, meant for the other PC, still busy, could not save), so a shutdown can never again be sent with no way to tell whether it was read.",
+  "The last three commands are kept in the feed.",
+  "Nothing else changes: the commands, the signature, the countdown and the one-shot rule are exactly as they were."
  ],
  "notes_ar": [
-  "التشغيل بقى ما يقرأش الصفحة تاني عشان عمود الـQR: لو الفحص السريع قرأ الصفحة خلاص بنستخدم قراءته، ولو ما لقيش QR العمود يفضل فاضي بدون قراءة تانية. على فولدر 1-2024 ده هو المكسب كله: خطوة الـQR نزلت من 28% من الصفحة لـ5%.",
-  "الـOCR بقى شغال في محرك Tesseract واحد مفتوح للتشغيل كله، بدل عملية جديدة وتحميل لغة من أول وجديد في كل نداء. بيستخدمه بس لما يلاقي مكتبته جنب الـtesseract المرفق، وأي نداء تاني بيفضل على سطر الأوامر زي ما كان.",
-  "آخر سطر في التشغيل ما بيتقصش خلاص: بيتكتب كامل، ولو طويل بيتقسم على سطرين، ونفس الأرقام بتتكتب في التقرير وفي ملف الحالة كأرقام.",
-  "سلّم المحاولات زي ما هو: نفس القراءات ونفس الترتيب ونفس القواعد."
+  "أي أمر عن بُعد الجهاز بيقراه بقى بيسيب أثر في ملف الحالة: الآي دي، ووقته، وامتى اتقرا، والجهاز قرر إيه وليه. بيتكتب مرة لما الأمر يتقبل قبل العد التنازلي يبدأ، ومرة تانية بالنتيجة.",
+  "الأمر المرفوض بيقول السبب (قديم، التوقيع، مش للجهاز ده، لسه مشغول، ما قدرش يحفظ)، فمش هيحصل تاني إن أمر إغلاق يتبعت وما نعرفش اتقرا ولا لأ.",
+  "آخر ثلاثة أوامر بتتحفظ في الفيد.",
+  "مفيش أي تغيير تاني: الأوامر والتوقيع والعد التنازلي وقاعدة الاستخدام مرة واحدة زي ما هي."
  ]
 }
