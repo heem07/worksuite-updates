@@ -1,7 +1,7 @@
 {
- "version": "4.1.53",
- "build_number": 40153,
- "released_at": "2026-12-14T11:15:50Z",
+ "version": "4.1.54",
+ "build_number": 40154,
+ "released_at": "2026-12-14T16:07:56Z",
  "expires": "2027-12-31T23:59:59Z",
  "big": false,
  "schema": 1,
@@ -9,9 +9,9 @@
  "min_allowed_build": 0,
  "deleted": [],
  "delta": {
-  "url": "https://github.com/heem07/worksuite-updates/releases/download/v4.1.53/WorkSuite_delta_4.1.53.zip",
-  "size": 318249,
-  "sha256": "000bd55ba35a8d02f101e3e20bfdd702bdce921d6f104fb469a4e359afe14a11"
+  "url": "https://github.com/heem07/worksuite-updates/releases/download/v4.1.54/WorkSuite_delta_4.1.54.zip",
+  "size": 324727,
+  "sha256": "e10cc5fff157564030b0f2b346ee538b7ea09626007b806ce2d5a5da3d890c4c"
  },
  "files": [
   {
@@ -146,8 +146,8 @@
   },
   {
    "path": "core/namecheck.py",
-   "sha256": "f9a17e2c929f4a6a263335ddcbb0c4350cc6d188545f2066eb7bd65aba4aab25",
-   "size": 77630
+   "sha256": "ac690ca28812d5137f88846a0f9e6d1875a34b40657b99d53f625d51cf17cdc9",
+   "size": 78884
   },
   {
    "path": "core/normalize.py",
@@ -266,7 +266,7 @@
   },
   {
    "path": "engines/app_version.py",
-   "sha256": "7fc855d97a5efdb762f07a9627f6463ff12f0a905e28d90ee861310d4fd15600",
+   "sha256": "7cabe1f00754c5107ed2cbefe01083587c4878666fb78f493c9fbe502c913e57",
    "size": 251
   },
   {
@@ -346,8 +346,8 @@
   },
   {
    "path": "engines/nameaudit_engine.py",
-   "sha256": "6b14fead5db2086b1e0f730fb13521a9c78a95f753e671c8b33142007cb646bc",
-   "size": 55571
+   "sha256": "f6459b5936d2a916e23e7ca77d37fe68f27fcd310257b8d898a1b31996644562",
+   "size": 59858
   },
   {
    "path": "engines/namer_engine.py",
@@ -491,8 +491,13 @@
   },
   {
    "path": "engines/status_engine.py",
-   "sha256": "d4b55d3ba32b0cf90cef46e4c824628e390ec03bd0acd38f82a757399df752f2",
-   "size": 27623
+   "sha256": "feea51eff63c6fdc7b580c94881a8a9a2f926acc2da1b58efd675890df2fd0a2",
+   "size": 28618
+  },
+  {
+   "path": "engines/tess_session.py",
+   "sha256": "a9d1d19b697d15f0473e6edd3aec4b958216590153cd9520c1f652af9dc497b6",
+   "size": 13373
   },
   {
    "path": "engines/unread_export.py",
@@ -621,13 +626,15 @@
   }
  ],
  "notes_en": [
-  "Records where the time of a page read goes: every step is timed by name (open, pre, qr, row, ocr, cmp), per file and per page.",
-  "It also records the highest memory a page read used, next to the 1024 MB the program reserves per page, and the free memory at the start and at the end of the run with the page count.",
-  "Nothing about the reading changes: same result, same screen, same files. Measured on 23 pages: 21.4 s before, 21.4 s after."
+  "The run no longer reads the page a second time to fill the QR column: when the name check already scanned the page, that scan is used, and when it found no QR the column is empty without a second scan. On his 1-2024 folder this is the whole gain: the QR step fell from 28% of the page to 5%.",
+  "OCR runs in one open Tesseract engine for the run instead of a new process and a fresh language load per call. It is used only when its library is found beside the bundled tesseract, and every other call stays on the command line as before.",
+  "The last line of the run is never cut any more: it is written whole, split on two lines when long, and the same numbers go into the report and into the status file as numbers.",
+  "The attempt ladder is unchanged: same reads, same order, same rules."
  ],
  "notes_ar": [
-  "البرنامج بقى يسجّل وقت كل خطوة في قراءة الصفحة باسمها (فتح، تجهيز، QR، قراءة الصف، OCR، المقارنة)، لكل ملف ولكل صفحة.",
-  "وبيسجّل كمان أعلى ذاكرة استخدمتها قراءة الصفحة، جنب الـ1024 ميجا المحجوزة للصفحة، والذاكرة الفاضية في أول التشغيل وآخره مع عدد الصفحات.",
-  "مفيش أي تغيير في القراءة نفسها: نفس النتيجة ونفس الشاشة ونفس الملفات. القياس على 23 صفحة: 21.4 ثانية قبل و21.4 ثانية بعد."
+  "التشغيل بقى ما يقرأش الصفحة تاني عشان عمود الـQR: لو الفحص السريع قرأ الصفحة خلاص بنستخدم قراءته، ولو ما لقيش QR العمود يفضل فاضي بدون قراءة تانية. على فولدر 1-2024 ده هو المكسب كله: خطوة الـQR نزلت من 28% من الصفحة لـ5%.",
+  "الـOCR بقى شغال في محرك Tesseract واحد مفتوح للتشغيل كله، بدل عملية جديدة وتحميل لغة من أول وجديد في كل نداء. بيستخدمه بس لما يلاقي مكتبته جنب الـtesseract المرفق، وأي نداء تاني بيفضل على سطر الأوامر زي ما كان.",
+  "آخر سطر في التشغيل ما بيتقصش خلاص: بيتكتب كامل، ولو طويل بيتقسم على سطرين، ونفس الأرقام بتتكتب في التقرير وفي ملف الحالة كأرقام.",
+  "سلّم المحاولات زي ما هو: نفس القراءات ونفس الترتيب ونفس القواعد."
  ]
 }
