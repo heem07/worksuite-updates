@@ -1,7 +1,7 @@
 {
- "version": "4.1.55",
- "build_number": 40155,
- "released_at": "2026-12-14T16:43:37Z",
+ "version": "4.1.56",
+ "build_number": 40156,
+ "released_at": "2026-12-15T09:53:58Z",
  "expires": "2027-12-31T23:59:59Z",
  "big": false,
  "schema": 1,
@@ -9,9 +9,9 @@
  "min_allowed_build": 0,
  "deleted": [],
  "delta": {
-  "url": "https://github.com/heem07/worksuite-updates/releases/download/v4.1.55/WorkSuite_delta_4.1.55.zip",
-  "size": 325655,
-  "sha256": "f337f22c5f5e44c0f0a23edd9f40f2f7ae3b7b69fb3e02167c3a4dcf67140fa2"
+  "url": "https://github.com/heem07/worksuite-updates/releases/download/v4.1.56/WorkSuite_delta_4.1.56.zip",
+  "size": 329906,
+  "sha256": "d63e0a628cf0e58397e6466ea38f4cc0f224efd94e3c5d5661fafe721e17b23b"
  },
  "files": [
   {
@@ -266,7 +266,7 @@
   },
   {
    "path": "engines/app_version.py",
-   "sha256": "8fee0b4b6b1fa4a659e23e956a8da005089c919134473846b322860913ec0a51",
+   "sha256": "4bdd379812c676e7f60cfd80bf9d4feabb2e1db24bb171d807b85699481caac6",
    "size": 251
   },
   {
@@ -346,8 +346,8 @@
   },
   {
    "path": "engines/nameaudit_engine.py",
-   "sha256": "f6459b5936d2a916e23e7ca77d37fe68f27fcd310257b8d898a1b31996644562",
-   "size": 59858
+   "sha256": "9a77b65a7475e9f21db3949b62f8e0bc40628a9f9c90f6af1d1f1463f0e5acf0",
+   "size": 68849
   },
   {
    "path": "engines/namer_engine.py",
@@ -456,8 +456,8 @@
   },
   {
    "path": "engines/printed_check.py",
-   "sha256": "f0aff64361b085ada11d898c1790863b00d169264b8a5efd386d73793b02bb19",
-   "size": 18124
+   "sha256": "0cdacd5d1b5f13cd0e05304aa3cb0df7e171966b241adb5a16180f08d4e9ddc0",
+   "size": 23548
   },
   {
    "path": "engines/remote_cmd_engine.py",
@@ -491,8 +491,8 @@
   },
   {
    "path": "engines/status_engine.py",
-   "sha256": "78bd60db3b6ad66573fd7737f23e90103b566a7aa0b32a262f427294925d6f1a",
-   "size": 29994
+   "sha256": "ca613349cb17985664515f279ce874364d7c0cedacfd7677911bfe09444a4126",
+   "size": 30482
   },
   {
    "path": "engines/tess_session.py",
@@ -626,15 +626,19 @@
   }
  ],
  "notes_en": [
-  "Every remote command the PC reads now leaves a trace in the status feed: the command id, its time, when it was read, what the PC decided and why. It is written once when the command is accepted, before the countdown starts, and again with the result.",
-  "A refused command says the reason (too old, signature, meant for the other PC, still busy, could not save), so a shutdown can never again be sent with no way to tell whether it was read.",
-  "The last three commands are kept in the feed.",
-  "Nothing else changes: the commands, the signature, the countdown and the one-shot rule are exactly as they were."
+  "The verdict is decided by the reader that gets this paper right: when the printed invoice label scores low, the cell is read by word boxes (the invoice as a whole word, the amount beside it ignored) before the page is called unread.",
+  "A printed number that differs from the file name by exactly one digit is never recorded as a difference: it goes to review with both values. Three of his files were false differences this way.",
+  "A difference that the second look could not confirm is no longer written as a match: it is a new state, \"difference not confirmed\", with both values and the reason.",
+  "Every verdict now carries the comparison: what was printed, what the page gave up, from where, and what the second look returned.",
+  "The review sheet takes every row whose printed cell was read and disagrees, or could not be read, whatever the verdict; the Matches sheet holds confirmed matches only.",
+  "The run logs how many files were found, how many reached the report and why the rest did not, and the stage timings no longer go missing."
  ],
  "notes_ar": [
-  "أي أمر عن بُعد الجهاز بيقراه بقى بيسيب أثر في ملف الحالة: الآي دي، ووقته، وامتى اتقرا، والجهاز قرر إيه وليه. بيتكتب مرة لما الأمر يتقبل قبل العد التنازلي يبدأ، ومرة تانية بالنتيجة.",
-  "الأمر المرفوض بيقول السبب (قديم، التوقيع، مش للجهاز ده، لسه مشغول، ما قدرش يحفظ)، فمش هيحصل تاني إن أمر إغلاق يتبعت وما نعرفش اتقرا ولا لأ.",
-  "آخر ثلاثة أوامر بتتحفظ في الفيد.",
-  "مفيش أي تغيير تاني: الأوامر والتوقيع والعد التنازلي وقاعدة الاستخدام مرة واحدة زي ما هي."
+  "الحكم بقى بيتقرر بالقارئ اللي بيقرا الورق ده صح: لما سكور علامة «رقم الفاتورة» يطلع ضعيف، الخانة بتتقرا بقراءة الكلمات (رقم الفاتورة ككلمة، والمبلغ اللي جنبه بيتجاهل) قبل ما نقول الصفحة مش مقروءة.",
+  "رقم مطبوع يفرق رقم واحد عن رقم الاسم ما بيتسجلش «مختلف»: بيروح مراجعة بالقيمتين. تلات ملفات عنده كانت إيجابيات غلط بالطريقة دي.",
+  "الاختلاف اللي التأكيد التاني ما قدرش يأكده ما بقاش يتكتب «مطابق»: بقى حالة اسمها «فرق غير مؤكد» بالقيمتين والسبب.",
+  "كل حكم بقى معاه المقارنة: المطبوع، واللي الصفحة أدته، ومن فين، والتأكيد رجع إيه.",
+  "قايمة المراجعة بقت بتاخد أي صف خانته اتقرت واختلفت أو ما اتقرتش، مهما كان حكمه؛ وشيت المطابقات بقى فيه المطابقات المؤكدة بس.",
+  "السجل بقى بيقول كام ملف اتلقى وكام وصل التقرير وليه الباقي ما وصلش، وتوقيتات المراحل ما بقتش تضيع."
  ]
 }
