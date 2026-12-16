@@ -1,7 +1,7 @@
 {
- "version": "4.1.58",
- "build_number": 40158,
- "released_at": "2026-12-16T09:59:39Z",
+ "version": "4.1.59",
+ "build_number": 40159,
+ "released_at": "2026-12-16T10:51:43Z",
  "expires": "2027-12-31T23:59:59Z",
  "big": false,
  "schema": 1,
@@ -9,9 +9,9 @@
  "min_allowed_build": 0,
  "deleted": [],
  "delta": {
-  "url": "https://github.com/heem07/worksuite-updates/releases/download/v4.1.58/WorkSuite_delta_4.1.58.zip",
-  "size": 330884,
-  "sha256": "6fd65c3e60bc9da7e9b76866b1412b4832f8ed704d410c96eb6150871bfa874a"
+  "url": "https://github.com/heem07/worksuite-updates/releases/download/v4.1.59/WorkSuite_delta_4.1.59.zip",
+  "size": 333062,
+  "sha256": "8db34a769d57401a6ae0c4981ae66fa7cb861483309e6cd6a0bc21dac4f96f86"
  },
  "files": [
   {
@@ -146,8 +146,8 @@
   },
   {
    "path": "core/namecheck.py",
-   "sha256": "ac690ca28812d5137f88846a0f9e6d1875a34b40657b99d53f625d51cf17cdc9",
-   "size": 78884
+   "sha256": "b7f645ba939a898e37f25b5861e9344a1991dde90742eecab265cd57ecca6745",
+   "size": 82069
   },
   {
    "path": "core/normalize.py",
@@ -266,7 +266,7 @@
   },
   {
    "path": "engines/app_version.py",
-   "sha256": "ee99b137fc290501a1fdc42911273ea98da4134a26f3a54f2f609c1f16c46020",
+   "sha256": "8713a9c4d11f20379b9a097918553e9b125a82be4e70cc2a7295f8002f5ad0ae",
    "size": 251
   },
   {
@@ -366,8 +366,8 @@
   },
   {
    "path": "engines/naming_label.py",
-   "sha256": "79b69144b7fed83dbb80f74bf3d7c0987ec31f9b1b4573d178c9b05cd93a2a25",
-   "size": 14148
+   "sha256": "08f8e6efa98b6eb3feaf47c9512267f25c3afdc88a1597683484e020c9f0f6e5",
+   "size": 14165
   },
   {
    "path": "engines/ocr_core.py",
@@ -456,8 +456,8 @@
   },
   {
    "path": "engines/printed_check.py",
-   "sha256": "0cdacd5d1b5f13cd0e05304aa3cb0df7e171966b241adb5a16180f08d4e9ddc0",
-   "size": 23548
+   "sha256": "8e31bf6445cd1c8e65d3acca125f973fc81993d0e7c87a4b5182b1a47bd43156",
+   "size": 26561
   },
   {
    "path": "engines/remote_cmd_engine.py",
@@ -626,11 +626,15 @@
   }
  ],
  "notes_en": [
-  "Every page's timing line is now also written to a file in the report folder, page_timings.csv, one line per page: the page number, the file, the verdict, open, pre, qr, row, ocr, cmp, write, the rest, the Tesseract calls, the page's total seconds and the memory it used.",
-  "It is written and flushed the moment each page finishes, not at the end, so a run that is stopped still keeps everything it did. The window log keeps its own lines as before; this file is the record."
+  "Two changes, both measured on 73 of his own pages with every verdict identical before and after.",
+  "The second look at the invoice cell no longer reads every rotation. It scores them and reads only the best, which is the same rule it always had, so the answer cannot change - it just costs fewer Tesseract calls. It also no longer runs twice on the same page.",
+  "The 300 dpi band read is skipped on a page that is turned inside its own frame. On those pages the top band is the margin of the text, so the invoice row is nowhere in it: measured, 6.6 s and 13.4 s spent and the number found at neither width. The direction is decided by comparing the label template across the four rotations - the rotation that is clearly better than the others wins - never from the file's metadata, because these pages carry no orientation tag at all. The band read is unchanged, widened band included, on every page that lies flat: that is what verifies them.",
+  "Measured on the 73 pages: mean 3.39 s -> 2.49 s a page, 503 -> 455 Tesseract calls, 8 pages faster, none slower, and not one verdict changed. The known-truth set passes unchanged. A page that cannot be read is still written into the review list with its reason."
  ],
  "notes_ar": [
-  "سطر توقيت كل صفحة بقى بيتكتب كمان في ملف في فولدر التقرير اسمه page_timings.csv، سطر لكل صفحة: رقم الصفحة، والملف، والحكم، وopen وpre وqr وrow وocr وcmp وwrite والباقي، وعدد نداءات Tesseract، وزمن الصفحة كله، والذاكرة اللي استخدمتها.",
-  "بيتكتب ويتحفظ لحظة ما كل صفحة تخلص، مش في آخر التشغيل، فلو التشغيل اتوقف بيفضل فيه كل اللي اتعمل. سطور الشاشة زي ما هي؛ الملف ده هو السجل."
+  "تغييرين، الاتنين متقاسين على ٧٣ صفحة من صفحاته، وكل حكم زي ما هو قبل وبعد.",
+  "النظرة التانية على خانة الرقم مبقتش تقرا كل الدورانات. بتقيّمهم وتقرا الأحسن بس، وده نفس الحكم اللي كان، فالنتيجة مش ممكن تتغير، بس بتكلف نداءات Tesseract أقل. ومبقتش تتكرر مرتين على نفس الصفحة.",
+  "قراية الشريط عند ٣٠٠ نقطة بقت بتتخطى على الصفحة اللي محتواها ملفوف جوه إطارها. على الصفحات دي الشريط اللي فوق هو هامش النص، فصف الفاتورة مش موجود فيه أصلاً: متقاس، ٦٫٦ ثانية و١٣٫٤ ثانية والرقم مش موجود في العرضين. الاتجاه بيتقرر من مقارنة قالب العلامة على الأربع لفات — اللفة اللي أعلى من الباقي بوضوح هي اللي تكسب — ومش من بيانات الملف، لأن الصفحات دي مفيهاش وسم اتجاه أصلاً. قراية الشريط زي ما هي، بالعرض الأوسع، على كل صفحة نايمة عدل: دي اللي بتأكدها.",
+  "متقاس على الـ٧٣ صفحة: المتوسط ٣٫٣٩ ثانية ← ٢٫٤٩ ثانية للصفحة، والنداءات ٥٠٣ ← ٤٥٥، و٨ صفحات بقت أسرع، ومفيش ولا صفحة بقت أبطأ، ومفيش ولا حكم اتغير. مجموعة الحقيقة المعروفة بتعدي زي ما هي. والصفحة اللي مش بتتقرا لسه بتتكتب في قايمة المراجعة بسببها."
  ]
 }
