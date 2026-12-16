@@ -1,7 +1,7 @@
 {
- "version": "4.1.56",
- "build_number": 40156,
- "released_at": "2026-12-15T09:53:58Z",
+ "version": "4.1.57",
+ "build_number": 40157,
+ "released_at": "2026-12-16T09:55:01Z",
  "expires": "2027-12-31T23:59:59Z",
  "big": false,
  "schema": 1,
@@ -9,9 +9,9 @@
  "min_allowed_build": 0,
  "deleted": [],
  "delta": {
-  "url": "https://github.com/heem07/worksuite-updates/releases/download/v4.1.56/WorkSuite_delta_4.1.56.zip",
-  "size": 329906,
-  "sha256": "d63e0a628cf0e58397e6466ea38f4cc0f224efd94e3c5d5661fafe721e17b23b"
+  "url": "https://github.com/heem07/worksuite-updates/releases/download/v4.1.57/WorkSuite_delta_4.1.57.zip",
+  "size": 330134,
+  "sha256": "8dd6785c1eb291d2d934ac050dc21a721fa52de6bd5e4f595fc7fdbd7035ca46"
  },
  "files": [
   {
@@ -266,7 +266,7 @@
   },
   {
    "path": "engines/app_version.py",
-   "sha256": "4bdd379812c676e7f60cfd80bf9d4feabb2e1db24bb171d807b85699481caac6",
+   "sha256": "eb029b74c655d4f2b582c73089c226e5850e4bb99bce84869282fed357810045",
    "size": 251
   },
   {
@@ -346,8 +346,8 @@
   },
   {
    "path": "engines/nameaudit_engine.py",
-   "sha256": "9a77b65a7475e9f21db3949b62f8e0bc40628a9f9c90f6af1d1f1463f0e5acf0",
-   "size": 68849
+   "sha256": "732f3c6e2b520537b432cd5a95509b6c72a09fa493267b542248fa26be97f5c4",
+   "size": 69725
   },
   {
    "path": "engines/namer_engine.py",
@@ -626,19 +626,11 @@
   }
  ],
  "notes_en": [
-  "The verdict is decided by the reader that gets this paper right: when the printed invoice label scores low, the cell is read by word boxes (the invoice as a whole word, the amount beside it ignored) before the page is called unread.",
-  "A printed number that differs from the file name by exactly one digit is never recorded as a difference: it goes to review with both values. Three of his files were false differences this way.",
-  "A difference that the second look could not confirm is no longer written as a match: it is a new state, \"difference not confirmed\", with both values and the reason.",
-  "Every verdict now carries the comparison: what was printed, what the page gave up, from where, and what the second look returned.",
-  "The review sheet takes every row whose printed cell was read and disagrees, or could not be read, whatever the verdict; the Matches sheet holds confirmed matches only.",
-  "The run logs how many files were found, how many reached the report and why the rest did not, and the stage timings no longer go missing."
+  "The status feed's QR block now says what the audit actually saw: how many pages carried a QR, how many matched the file name, how many are in review, and how many had none. Until now the block was the namer's counter and the audit never wrote it, so every audit run showed seven zeros while the barcode was what named the files.",
+  "Nothing else changes: no reading, no verdict, no screen."
  ],
  "notes_ar": [
-  "الحكم بقى بيتقرر بالقارئ اللي بيقرا الورق ده صح: لما سكور علامة «رقم الفاتورة» يطلع ضعيف، الخانة بتتقرا بقراءة الكلمات (رقم الفاتورة ككلمة، والمبلغ اللي جنبه بيتجاهل) قبل ما نقول الصفحة مش مقروءة.",
-  "رقم مطبوع يفرق رقم واحد عن رقم الاسم ما بيتسجلش «مختلف»: بيروح مراجعة بالقيمتين. تلات ملفات عنده كانت إيجابيات غلط بالطريقة دي.",
-  "الاختلاف اللي التأكيد التاني ما قدرش يأكده ما بقاش يتكتب «مطابق»: بقى حالة اسمها «فرق غير مؤكد» بالقيمتين والسبب.",
-  "كل حكم بقى معاه المقارنة: المطبوع، واللي الصفحة أدته، ومن فين، والتأكيد رجع إيه.",
-  "قايمة المراجعة بقت بتاخد أي صف خانته اتقرت واختلفت أو ما اتقرتش، مهما كان حكمه؛ وشيت المطابقات بقى فيه المطابقات المؤكدة بس.",
-  "السجل بقى بيقول كام ملف اتلقى وكام وصل التقرير وليه الباقي ما وصلش، وتوقيتات المراحل ما بقتش تضيع."
+  "بلوك الـQR في ملف الحالة بقى يقول اللي الأوديت شافه فعلًا: كام صفحة فيها QR، وكام اتطابق مع اسم الملف، وكام في المراجعة، وكام مفيهوش QR. قبل كده البلوك ده كان عدّاد أداة التسمية والأوديت ما كانش بيكتبه، فكان بيظهر سبع أصفار في كل تشغيلة أوديت رغم إن الباركود هو اللي بيسمّي الملفات.",
+  "مفيش أي تغيير تاني: لا قراءة ولا حكم ولا شاشة."
  ]
 }
