@@ -1,7 +1,7 @@
 {
- "version": "4.1.57",
- "build_number": 40157,
- "released_at": "2026-12-16T09:55:01Z",
+ "version": "4.1.58",
+ "build_number": 40158,
+ "released_at": "2026-12-16T09:59:39Z",
  "expires": "2027-12-31T23:59:59Z",
  "big": false,
  "schema": 1,
@@ -9,9 +9,9 @@
  "min_allowed_build": 0,
  "deleted": [],
  "delta": {
-  "url": "https://github.com/heem07/worksuite-updates/releases/download/v4.1.57/WorkSuite_delta_4.1.57.zip",
-  "size": 330134,
-  "sha256": "8dd6785c1eb291d2d934ac050dc21a721fa52de6bd5e4f595fc7fdbd7035ca46"
+  "url": "https://github.com/heem07/worksuite-updates/releases/download/v4.1.58/WorkSuite_delta_4.1.58.zip",
+  "size": 330884,
+  "sha256": "6fd65c3e60bc9da7e9b76866b1412b4832f8ed704d410c96eb6150871bfa874a"
  },
  "files": [
   {
@@ -266,7 +266,7 @@
   },
   {
    "path": "engines/app_version.py",
-   "sha256": "eb029b74c655d4f2b582c73089c226e5850e4bb99bce84869282fed357810045",
+   "sha256": "ee99b137fc290501a1fdc42911273ea98da4134a26f3a54f2f609c1f16c46020",
    "size": 251
   },
   {
@@ -346,8 +346,8 @@
   },
   {
    "path": "engines/nameaudit_engine.py",
-   "sha256": "732f3c6e2b520537b432cd5a95509b6c72a09fa493267b542248fa26be97f5c4",
-   "size": 69725
+   "sha256": "a32a9f76b5011c9d6c2d3c6e4d2a8239ce50b3eeeda611fd57f80aeb5426a6a1",
+   "size": 72031
   },
   {
    "path": "engines/namer_engine.py",
@@ -626,11 +626,11 @@
   }
  ],
  "notes_en": [
-  "The status feed's QR block now says what the audit actually saw: how many pages carried a QR, how many matched the file name, how many are in review, and how many had none. Until now the block was the namer's counter and the audit never wrote it, so every audit run showed seven zeros while the barcode was what named the files.",
-  "Nothing else changes: no reading, no verdict, no screen."
+  "Every page's timing line is now also written to a file in the report folder, page_timings.csv, one line per page: the page number, the file, the verdict, open, pre, qr, row, ocr, cmp, write, the rest, the Tesseract calls, the page's total seconds and the memory it used.",
+  "It is written and flushed the moment each page finishes, not at the end, so a run that is stopped still keeps everything it did. The window log keeps its own lines as before; this file is the record."
  ],
  "notes_ar": [
-  "بلوك الـQR في ملف الحالة بقى يقول اللي الأوديت شافه فعلًا: كام صفحة فيها QR، وكام اتطابق مع اسم الملف، وكام في المراجعة، وكام مفيهوش QR. قبل كده البلوك ده كان عدّاد أداة التسمية والأوديت ما كانش بيكتبه، فكان بيظهر سبع أصفار في كل تشغيلة أوديت رغم إن الباركود هو اللي بيسمّي الملفات.",
-  "مفيش أي تغيير تاني: لا قراءة ولا حكم ولا شاشة."
+  "سطر توقيت كل صفحة بقى بيتكتب كمان في ملف في فولدر التقرير اسمه page_timings.csv، سطر لكل صفحة: رقم الصفحة، والملف، والحكم، وopen وpre وqr وrow وocr وcmp وwrite والباقي، وعدد نداءات Tesseract، وزمن الصفحة كله، والذاكرة اللي استخدمتها.",
+  "بيتكتب ويتحفظ لحظة ما كل صفحة تخلص، مش في آخر التشغيل، فلو التشغيل اتوقف بيفضل فيه كل اللي اتعمل. سطور الشاشة زي ما هي؛ الملف ده هو السجل."
  ]
 }
