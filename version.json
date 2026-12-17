@@ -1,7 +1,7 @@
 {
- "version": "4.1.64",
- "build_number": 40164,
- "released_at": "2026-12-17T12:21:33Z",
+ "version": "4.1.65",
+ "build_number": 40165,
+ "released_at": "2026-12-17T12:25:16Z",
  "expires": "2027-12-31T23:59:59Z",
  "big": false,
  "schema": 1,
@@ -9,9 +9,9 @@
  "min_allowed_build": 0,
  "deleted": [],
  "delta": {
-  "url": "https://github.com/heem07/worksuite-updates/releases/download/v4.1.64/WorkSuite_delta_4.1.64.zip",
-  "size": 340151,
-  "sha256": "9f07addea075ef4e735126bac6ff89de02528871e4146b7df49cc63715a6daa9"
+  "url": "https://github.com/heem07/worksuite-updates/releases/download/v4.1.65/WorkSuite_delta_4.1.65.zip",
+  "size": 340890,
+  "sha256": "58bbf40984fc9f9f37c7e7c21f64a578773fc52f55dd88ec7a98b349058bec70"
  },
  "files": [
   {
@@ -266,7 +266,7 @@
   },
   {
    "path": "engines/app_version.py",
-   "sha256": "1d770f665bc3ed1ac1990f7c1c5c9da5c40fae666d5e4b1b029105c5f3e889dd",
+   "sha256": "82d3703f980cf455ac96971fba849a3a6f4fdb46e968015521a8ec25243c6cc9",
    "size": 251
   },
   {
@@ -351,8 +351,8 @@
   },
   {
    "path": "engines/nameaudit_engine.py",
-   "sha256": "fd9618fc1068a52d4eea2ff1d576a30148fdb790e196ed801fd40d47548f211d",
-   "size": 79463
+   "sha256": "7c389c716df4b218a1c6290f47234c90f2747f764ef6d6a3b9506f7a342a42c7",
+   "size": 79918
   },
   {
    "path": "engines/namer_engine.py",
@@ -461,8 +461,8 @@
   },
   {
    "path": "engines/printed_check.py",
-   "sha256": "71acef58319b7bc07a64c6b87005857ca4cb76692272453c62c6cda28a12b7dc",
-   "size": 29908
+   "sha256": "338f30c530e39dc56d3625190942fc9dbda1be13b1fb3478daa1c32a6d54e62f",
+   "size": 30434
   },
   {
    "path": "engines/remote_cmd_engine.py",
@@ -601,8 +601,8 @@
   },
   {
    "path": "ui/tools.py",
-   "sha256": "70a24479264631aff6d521a1852211d710dc8ffd4eefa91ddad3875fbd7c84e4",
-   "size": 84321
+   "sha256": "60d6409a8f1cdd46a66c3d113e703201118cdbd94e94af12663404da7d101258",
+   "size": 84393
   },
   {
    "path": "ui/unread_export_dialog.py",
@@ -621,8 +621,8 @@
   },
   {
    "path": "ui/widgets.py",
-   "sha256": "7e11c7fe676d6232379b164ed99969c0fe33d85c451e65c2d282d05dd0b8e1b3",
-   "size": 66061
+   "sha256": "a9e8c25c2cdcb3e1d304ea6353dc51b582f883a6a13a757b5500c0de244695b7",
+   "size": 67650
   },
   {
    "path": "update_config.json",
@@ -631,15 +631,13 @@
   }
  ],
  "notes_en": [
-  "The printed invoice number is now read on the scans where it used to fail, and a number that is not there is reported as missing instead of unread.",
-  "Two things were stopping the reader on his own files. The invoice cell prints the number with a hyphen after it, so the word came back one character too long and was thrown away although the number was right there; edge punctuation is now stripped before the eight-digit test, and the test still demands exactly eight digits, so a number glued to the amount beside it is still rejected. And some pages are saved sideways: the paper is portrait and every line runs vertically, so a horizontal label could never match; a page that is not read as it stands is now tried turned 90 and 270 degrees. A page that already reads never enters either path, so it cannot change.",
-  "Measured on 100 pages of his archive at three times the size, the same condition that was failing: 0 of 100 read before, 99 of 100 read now, no wrong number, and 0.93 s per page instead of 8.4. On 100 pages at their natural size: 97 read, no wrong number, and nothing that read in 4.1.63 stopped reading.",
-  "An empty cell and an unreadable cell now say different things. When the invoice cell on the paper is blank, the report says there is no number in the cell; \"could not be read\" is kept for the case where a number is there and the program missed it."
+  "The audit report gets its own button, and the end of the run says how many differences there are in one line.",
+  "The report was always written, but finding it meant reading the log. The run now names the report file and closes with one line: how many differences, and \"open the report\". A button next to the log opens the report itself, not just its folder.",
+  "Also: a printed invoice number glued to a prefix in the same cell (\"122.10/16586794\") is now read. The token is split on anything that is not a digit and the eight-digit part is taken only when there is exactly one, so a number glued to the amount still has no eight-digit part and is still refused rather than guessed."
  ],
  "notes_ar": [
-  "الرقم المطبوع بقى بيتقرأ على المسحات اللي كان بيفشل فيها، والرقم اللي مش موجود بقى بيتقال عليه «مفيش رقم» بدل «مش مقروء».",
-  "حاجتين كانوا بيوقفوا القارئ على ملفاته. الخانة بتطبع الرقم وراه شرطة، فالكلمة بترجع حرف زيادة وبتترمي رغم إن الرقم موجود صح — بقى بيتشال أي علامة مش رقم من الطرف قبل اختبار الـ٨ أرقام، والاختبار لسه بيطلب ٨ أرقام بالظبط، فالرقم الملزوق بالمبلغ اللي جنبه بيترفض زي ما هو. وصفحات بتتحفظ ملفوفة: الورق طولي والكلام كله عمودي، فمستحيل لافتة أفقية تطابق — الصفحة اللي مش بتتقرأ زي ما هي بقى بيتجرب تتدوّر ٩٠ و٢٧٠ درجة. والصفحة اللي بتتقرأ أصلاً مش بتدخل أي مسار من دول، فمستحيل تتغير.",
-  "متقاس على ١٠٠ صفحة من أرشيفه بتلات أضعاف الحجم، نفس الحالة اللي كانت بتفشل: ٠ من ١٠٠ اتقرأوا قبل، ٩٩ من ١٠٠ بقوا بيتقروا دلوقتي، صفر رقم غلط، و٠٫٩٣ ثانية للصفحة بدل ٨٫٤. وعلى ١٠٠ صفحة بمقاسها الطبيعي: ٩٧ اتقرأوا، صفر رقم غلط، ومفيش صفحة كانت بتتقرأ في ٤٫١٫٦٣ وقفت.",
-  "الخانة الفاضية والخانة اللي مش بتتقرأ بقوا بيقولوا حاجتين مختلفتين. لما الخانة على الورق فاضية، التقرير بيقول مفيش رقم في الخانة؛ و«مش مقروء» بتفضل للحالة اللي الرقم موجود فيها والبرنامج فوّته."
+  "تقرير التدقيق بقى ليه زرار لوحده، وآخر التشغيل بيقول عدد الاختلافات في سطر واحد.",
+  "التقرير كان بيتكتب دايماً، بس الوصول ليه كان محتاج تقرا اللوج. دلوقتي التشغيلة بتقول مسار ملف التقرير وبتقفل بسطر واحد: كام اختلاف، و«افتح التقرير». وفيه زرار جنب اللوج بيفتح التقرير نفسه، مش الفولدر بس.",
+  "وكمان: الرقم المطبوع الملزوق فيه بادئة في نفس الخانة («122.10/16586794») بقى بيتقرأ. الكلمة بتتقسم على أي حاجة مش رقم، والجزء اللي ٨ أرقام بيتاخد بس لو كان واحد بالظبط، فالرقم الملزوق بالمبلغ لسه مافيهوش جزء ٨ أرقام وبيترفض زي ما هو."
  ]
 }
