@@ -1,7 +1,7 @@
 {
- "version": "4.1.62",
- "build_number": 40162,
- "released_at": "2026-12-17T10:27:55Z",
+ "version": "4.1.63",
+ "build_number": 40163,
+ "released_at": "2026-12-17T11:49:56Z",
  "expires": "2027-12-31T23:59:59Z",
  "big": false,
  "schema": 1,
@@ -9,9 +9,9 @@
  "min_allowed_build": 0,
  "deleted": [],
  "delta": {
-  "url": "https://github.com/heem07/worksuite-updates/releases/download/v4.1.62/WorkSuite_delta_4.1.62.zip",
-  "size": 337184,
-  "sha256": "13b5b497366579dacf8b8aac79cc83bbde87bf8eecb6b906740fdc51ec3bce21"
+  "url": "https://github.com/heem07/worksuite-updates/releases/download/v4.1.63/WorkSuite_delta_4.1.63.zip",
+  "size": 339418,
+  "sha256": "aad48b2ab6ccd4a6bb47def5bfff645973e20a7b876a17e904222763aef337cb"
  },
  "files": [
   {
@@ -266,7 +266,7 @@
   },
   {
    "path": "engines/app_version.py",
-   "sha256": "c9813c552f72f85bd68fa74a3339af841df2509755c56fe6a66bd3a61dc364b3",
+   "sha256": "985e7344807078adba8916bf7ff5342f39288c91e3f53d6c12b79da9d0c7f3d2",
    "size": 251
   },
   {
@@ -351,13 +351,13 @@
   },
   {
    "path": "engines/nameaudit_engine.py",
-   "sha256": "9b74afe30d26ba2149e9b7b3a33065f5ad3ff2fec866fde2831e7922679d53b2",
-   "size": 73450
+   "sha256": "f9c9c21f2acd732b676f4682aae2a5f33c4dae8a2edd08920b2e4d3b42f65e16",
+   "size": 79361
   },
   {
    "path": "engines/namer_engine.py",
-   "sha256": "a4b4b45cd27892ade94cf1cfdbbbd3d4ab4f0876b0dad2673c2472a1267dcd7b",
-   "size": 76092
+   "sha256": "01d41179aed2d90aa3a6f2f7783f22d3b3f1ecd662ffb4268f7e514588bb1e57",
+   "size": 76639
   },
   {
    "path": "engines/naming_core.py",
@@ -461,8 +461,8 @@
   },
   {
    "path": "engines/printed_check.py",
-   "sha256": "8e31bf6445cd1c8e65d3acca125f973fc81993d0e7c87a4b5182b1a47bd43156",
-   "size": 26561
+   "sha256": "36ab55c4900636a77391534fd1047769c83723314dcd7f55ab65efb09ad0e097",
+   "size": 27496
   },
   {
    "path": "engines/remote_cmd_engine.py",
@@ -631,15 +631,19 @@
   }
  ],
  "notes_en": [
-  "Three changes, all in what the log says, not in what the tool decides.",
-  "Every row that needs a look now has its own line in the run log: the row number in the Doubtful files sheet, the file name, the page, the printed value, the name number and where it came from, and the verdict. Until now the log carried totals only, so \"which invoice came out different?\" had no answer in it.",
-  "That line goes to the status feed with the file name and the numbers masked as before, but the row number is kept, so the feed line can be matched to the row in the workbook.",
-  "A page the direction tool reads clearly as upright now says so and counts as fine, instead of being reported as undecided. A page it genuinely cannot settle still says undecided and still gives its reason."
+  "The audit no longer contradicts itself, and it can no longer end without a report and without a word.",
+  "A row whose printed cell was read and differs can no longer be called a match. On one of his files the row said \"match, OCR only\" in English while its own reason said the numbers differ. It now says \"difference not confirmed\" in both languages, and the totals count it: the run that said \"Different: 2\" while four rows carried two different numbers now counts four.",
+  "\"Printed cell read and disagrees\" no longer counts a row whose printed value was empty - a cell that produced no number is unread, never \"differs\". The reconciliation line, the report and the totals now agree with each other.",
+  "A review line whose printed cell was never read says \"the printed number was not read\", instead of \"read partially\" next to a dash.",
+  "The report has a new column that says WHY the printed number was not read, in words: the label was not found, the cell gave no 8-digit number, only the band had a number, the cell held two numbers, and so on.",
+  "If the report cannot be written, the run says so with the full path and the reason, and stops - it never finishes quietly with no report. The report folder is announced in the log before anything is written."
  ],
  "notes_ar": [
-  "تلاتة تعديلات، كلها في اللي السجل بيقوله، مش في اللي الأداة بتحكم بيه.",
-  "كل صف محتاج نظرة بقى له سطر لوحده في سجل التشغيل: رقم الصف في شيت «ملفات مشكوك فيها»، واسم الملف، والصفحة، والرقم المطبوع، ورقم الاسم ومصدره، والحكم. لحد دلوقتي السجل كان فيه إجماليات بس، فسؤال «أنهي فاتورة طلعت مختلفة؟» مكنش له جواب فيه.",
-  "السطر ده بيروح للحالة باسم الملف والأرقام متمشّطين زي ما كان، بس رقم الصف بيفضل ظاهر، عشان سطر الحالة يتلاقى مع الصف في التقرير.",
-  "والصفحة اللي أداة الاتجاه بتقراها سليمة بوضوح بقت تقول كده وتتحسب سليمة، بدل ما تتكتب undecided. والصفحة اللي الأداة فعلاً مش قادرة تحسمها لسه بتقول undecided وبتقول سببها."
+  "المراجعة مبقتش تناقض نفسها، ومبقتش تخلص من غير تقرير ومن غير ما تقول كلمة.",
+  "الصف اللي الخانة المطبوعة فيه اتقرت واختلفت مستحيل يتسمى «مطابق». في واحد من ملفاته الصف كان بيقول «match, OCR only» بالإنجليزي وسببه العربي بيقول الأرقام مختلفة. بقى يقول «فرق غير مؤكد» في اللغتين، والإجمالي بيعدّه: التشغيلة اللي قالت «Different: 2» وفعلاً ٤ صفوف فيها رقمين مختلفين بقت تعد ٤.",
+  "«الخانة المطبوعة اتقرت واختلفت» مبقتش تعد صف الخانة فيه فاضية — خانة مطلعتش رقم تبقى «مقروءة لأ»، مش «مختلفة». سطر المطابقة والتقرير والإجماليات بقوا متفقين.",
+  "سطر المراجعة اللي الخانة المطبوعة فيه مااتقرأتش بقى يقول «الرقم المطبوع لم يُقرأ»، بدل «مقروء جزئيًا» جنب شرطة.",
+  "التقرير فيه عمود جديد بيقول **ليه** الرقم المطبوع مااتقراش بالكلام: اللافتة مش موجودة، أو الخانة مطلعتش رقم ٨ أرقام، أو الشريط بس اللي فيه رقم، أو الخانة فيها رقمين، وهكذا.",
+  "ولو التقرير مااتكتبش، التشغيلة بتقول كده بالمسار الكامل والسبب وبتوقف — مش بتخلص بهدوء من غير تقرير. وفولدر التقرير بيتقال في اللوج قبل أي كتابة."
  ]
 }
