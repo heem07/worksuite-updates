@@ -1,7 +1,7 @@
 {
- "version": "4.1.61",
- "build_number": 40161,
- "released_at": "2026-12-17T07:59:29Z",
+ "version": "4.1.62",
+ "build_number": 40162,
+ "released_at": "2026-12-17T10:27:55Z",
  "expires": "2027-12-31T23:59:59Z",
  "big": false,
  "schema": 1,
@@ -9,9 +9,9 @@
  "min_allowed_build": 0,
  "deleted": [],
  "delta": {
-  "url": "https://github.com/heem07/worksuite-updates/releases/download/v4.1.61/WorkSuite_delta_4.1.61.zip",
-  "size": 336324,
-  "sha256": "d1a8da366504bd6fe2f5bd3ce5f10d32925bfab04a3abe3aa338e08bf2165701"
+  "url": "https://github.com/heem07/worksuite-updates/releases/download/v4.1.62/WorkSuite_delta_4.1.62.zip",
+  "size": 337184,
+  "sha256": "13b5b497366579dacf8b8aac79cc83bbde87bf8eecb6b906740fdc51ec3bce21"
  },
  "files": [
   {
@@ -266,7 +266,7 @@
   },
   {
    "path": "engines/app_version.py",
-   "sha256": "34b4eacbdd02c032d31d7d1eb3f5eee253415e08fb3fd304f9e808a90959ff65",
+   "sha256": "c9813c552f72f85bd68fa74a3339af841df2509755c56fe6a66bd3a61dc364b3",
    "size": 251
   },
   {
@@ -351,8 +351,8 @@
   },
   {
    "path": "engines/nameaudit_engine.py",
-   "sha256": "a32a9f76b5011c9d6c2d3c6e4d2a8239ce50b3eeeda611fd57f80aeb5426a6a1",
-   "size": 72031
+   "sha256": "9b74afe30d26ba2149e9b7b3a33065f5ad3ff2fec866fde2831e7922679d53b2",
+   "size": 73450
   },
   {
    "path": "engines/namer_engine.py",
@@ -471,8 +471,8 @@
   },
   {
    "path": "engines/rotate_engine.py",
-   "sha256": "60b3f394fd5c604de7caee4ba423a25894243b0fed9527a862ed26b8aae18b59",
-   "size": 27532
+   "sha256": "027bc3226ecd6943df4d1ebb1a0d356bb5b483e59cd63223bba93bc9da0ab2a7",
+   "size": 28008
   },
   {
    "path": "engines/scan_ocr.py",
@@ -496,8 +496,8 @@
   },
   {
    "path": "engines/status_engine.py",
-   "sha256": "ca613349cb17985664515f279ce874364d7c0cedacfd7677911bfe09444a4126",
-   "size": 30482
+   "sha256": "bafe69eaf26752ff5ba3ad4c4839c93484842b8f04eeedc1f6f7ad41e4f7d846",
+   "size": 31115
   },
   {
    "path": "engines/tess_session.py",
@@ -631,15 +631,15 @@
   }
  ],
  "notes_en": [
-  "Two fixes, both from his own invoices.",
-  "The direction tool now uses the same check for pictures as it does for PDF pages. Pictures were skipping the barcode and form-layout check and going straight to a second opinion that cannot work: it compared the page turned one way with the page turned the other way, and those two are 180 degrees apart, so the numbers came out identical (4.33 against 4.33 on his files) and it always answered \"not sure\". His invoices now come out turned, 90 degrees, in 0.2 seconds, where they used to come out undecided.",
-  "A file that is left alone now says which page and why in the log line, instead of the bare word \"undecided\".",
-  "Measured on 586 pictures with no orientation tag: 0 wrong turns. 510 of them have a known right answer by construction: 166 of 170 upright left alone, 163 of 170 turned correctly, 166 of 170 upside down turned correctly; 8 were left alone that needed a turn and 7 came out undecided, which is the safe side."
+  "Three changes, all in what the log says, not in what the tool decides.",
+  "Every row that needs a look now has its own line in the run log: the row number in the Doubtful files sheet, the file name, the page, the printed value, the name number and where it came from, and the verdict. Until now the log carried totals only, so \"which invoice came out different?\" had no answer in it.",
+  "That line goes to the status feed with the file name and the numbers masked as before, but the row number is kept, so the feed line can be matched to the row in the workbook.",
+  "A page the direction tool reads clearly as upright now says so and counts as fine, instead of being reported as undecided. A page it genuinely cannot settle still says undecided and still gives its reason."
  ],
  "notes_ar": [
-  "تعديلين، الاتنين من فواتير بتوعه.",
-  "أداة الاتجاه بقت بتستخدم نفس الفحص للصور زي صفحات الـPDF. الصور كانت بتتخطى فحص الباركود وتخطيط النموذج وتروح على رأي تاني مستحيل يشتغل: كان بيقارن الصفحة ملفوفة في اتجاه بالصفحة ملفوفة في الاتجاه التاني، والاتنين بيفرقوا ١٨٠ درجة، فالنتايج بتطلع متطابقة (٤٫٣٣ مقابل ٤٫٣٣ على ملفاته) ويرجع «مش متأكد» على طول. فواتيره بقت تطلع ملفوفة ٩٠ درجة في ٠٫٢ ثانية، بعد ما كانت undecided.",
-  "والملف اللي بيتساب بقى بيقول أنهي صفحة وليه في سطر السجل، بدل كلمة undecided لوحدها.",
-  "متقاس على ٥٨٦ صورة من غير علامة اتجاه: صفر لف غلط. منهم ٥١٠ إجابتهم الصح معروفة بالبناء: ١٦٦ من ١٧٠ سليمة اتسابت، و١٦٣ من ١٧٠ جانبية اتلفت صح، و١٦٦ من ١٧٠ مقلوبة ١٨٠ اتلفت صح؛ و٨ اتسابوا وكانوا محتاجين لف، و٧ طلعوا undecided، وده الجانب الآمن."
+  "تلاتة تعديلات، كلها في اللي السجل بيقوله، مش في اللي الأداة بتحكم بيه.",
+  "كل صف محتاج نظرة بقى له سطر لوحده في سجل التشغيل: رقم الصف في شيت «ملفات مشكوك فيها»، واسم الملف، والصفحة، والرقم المطبوع، ورقم الاسم ومصدره، والحكم. لحد دلوقتي السجل كان فيه إجماليات بس، فسؤال «أنهي فاتورة طلعت مختلفة؟» مكنش له جواب فيه.",
+  "السطر ده بيروح للحالة باسم الملف والأرقام متمشّطين زي ما كان، بس رقم الصف بيفضل ظاهر، عشان سطر الحالة يتلاقى مع الصف في التقرير.",
+  "والصفحة اللي أداة الاتجاه بتقراها سليمة بوضوح بقت تقول كده وتتحسب سليمة، بدل ما تتكتب undecided. والصفحة اللي الأداة فعلاً مش قادرة تحسمها لسه بتقول undecided وبتقول سببها."
  ]
 }
