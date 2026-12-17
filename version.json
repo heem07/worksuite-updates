@@ -1,7 +1,7 @@
 {
- "version": "4.1.60",
- "build_number": 40160,
- "released_at": "2026-12-16T17:17:27Z",
+ "version": "4.1.61",
+ "build_number": 40161,
+ "released_at": "2026-12-17T07:59:29Z",
  "expires": "2027-12-31T23:59:59Z",
  "big": false,
  "schema": 1,
@@ -9,9 +9,9 @@
  "min_allowed_build": 0,
  "deleted": [],
  "delta": {
-  "url": "https://github.com/heem07/worksuite-updates/releases/download/v4.1.60/WorkSuite_delta_4.1.60.zip",
-  "size": 335917,
-  "sha256": "a24d74b79a6f41ec75290922ad7a9cda411938712dcdf943b6fd974699cc0c1f"
+  "url": "https://github.com/heem07/worksuite-updates/releases/download/v4.1.61/WorkSuite_delta_4.1.61.zip",
+  "size": 336324,
+  "sha256": "d1a8da366504bd6fe2f5bd3ce5f10d32925bfab04a3abe3aa338e08bf2165701"
  },
  "files": [
   {
@@ -266,7 +266,7 @@
   },
   {
    "path": "engines/app_version.py",
-   "sha256": "f5d60d22ece1edd9cee06759a6cd62e012e7a41375b2fa2c3f74481a960e8857",
+   "sha256": "34b4eacbdd02c032d31d7d1eb3f5eee253415e08fb3fd304f9e808a90959ff65",
    "size": 251
   },
   {
@@ -471,8 +471,8 @@
   },
   {
    "path": "engines/rotate_engine.py",
-   "sha256": "86d1ecb72e3dbcf5c5c9ce878561e080867dc0095aa96cfb25ce0634cade1ded",
-   "size": 26363
+   "sha256": "60b3f394fd5c604de7caee4ba423a25894243b0fed9527a862ed26b8aae18b59",
+   "size": 27532
   },
   {
    "path": "engines/scan_ocr.py",
@@ -631,15 +631,15 @@
   }
  ],
  "notes_en": [
-  "The direction tool now follows his decision, and its speed on his archive changes completely.",
-  "A picture that carries an orientation tag is left exactly as it is: the tag already displays it upright, so it is not rewritten and not checked. On his archive that is 96.5% of the pictures, and each one now costs about a millisecond instead of 2.36 seconds. A picture without a tag, and every PDF page, still gets the full check.",
-  "The 180-degree detector is new. It never asks Tesseract's orientation reading anything - that single reading is what turned a straight bonus invoice. It compares the page with itself turned, by recognition: the readable direction is the one that gives up real Arabic words at real confidence. Measured on the bonus-form shape that caused the incident and on real invoice pages: 16 of 16 correct, both directions, and no page that was already upright was turned. When it is not sure it does not turn, and the log says what the two directions measured.",
-  "Measured on 200 real pictures from his archive: 0.161 s a file, down from 2.36 s, with 0 files turned and 0 wrong turns."
+  "Two fixes, both from his own invoices.",
+  "The direction tool now uses the same check for pictures as it does for PDF pages. Pictures were skipping the barcode and form-layout check and going straight to a second opinion that cannot work: it compared the page turned one way with the page turned the other way, and those two are 180 degrees apart, so the numbers came out identical (4.33 against 4.33 on his files) and it always answered \"not sure\". His invoices now come out turned, 90 degrees, in 0.2 seconds, where they used to come out undecided.",
+  "A file that is left alone now says which page and why in the log line, instead of the bare word \"undecided\".",
+  "Measured on 586 pictures with no orientation tag: 0 wrong turns. 510 of them have a known right answer by construction: 166 of 170 upright left alone, 163 of 170 turned correctly, 166 of 170 upside down turned correctly; 8 were left alone that needed a turn and 7 came out undecided, which is the safe side."
  ],
  "notes_ar": [
-  "أداة الاتجاه بقت ماشية على قراره، وسرعتها على أرشيفه اتغيرت خالص.",
-  "الصورة اللي عليها علامة اتجاه بتتساب زي ما هي: العلامة أصلًا بتعرضها صح، فمش بتتعاد كتابتها ومش بتتفحص. ده ٩٦٫٥٪ من صور أرشيفه، وكل واحدة بقت تاخد حوالي مللي ثانية بدل ٢٫٣٦ ثانية. الصورة اللي من غير علامة، وكل صفحة PDF، لسه بتاخد الفحص الكامل.",
-  "كاشف الـ١٨٠ جديد. مبيسألش قراءة Tesseract عن الاتجاه خالص — القراءة الواحدة دي هي اللي لفّت فاتورة بون سليمة. بيقارن الصفحة بنفسها ملفوفة، بالتعرف: الاتجاه المقروء هو اللي بيطلّع كلمات عربية حقيقية بثقة حقيقية. متقاس على شكل فاتورة البون اللي عملت الحادثة وعلى صفحات فواتير حقيقية: ١٦ من ١٦ صح، في الاتجاهين، ومفيش صفحة كانت سليمة اتلفت. ولما مش بيتأكد ما بيلفش، والسجل بيقول الاتجاهين قاسوا إيه.",
-  "متقاس على ٢٠٠ صورة حقيقية من أرشيفه: ٠٫١٦١ ثانية للملف بدل ٢٫٣٦، وصفر ملفات اتلفت وصفر لف غلط."
+  "تعديلين، الاتنين من فواتير بتوعه.",
+  "أداة الاتجاه بقت بتستخدم نفس الفحص للصور زي صفحات الـPDF. الصور كانت بتتخطى فحص الباركود وتخطيط النموذج وتروح على رأي تاني مستحيل يشتغل: كان بيقارن الصفحة ملفوفة في اتجاه بالصفحة ملفوفة في الاتجاه التاني، والاتنين بيفرقوا ١٨٠ درجة، فالنتايج بتطلع متطابقة (٤٫٣٣ مقابل ٤٫٣٣ على ملفاته) ويرجع «مش متأكد» على طول. فواتيره بقت تطلع ملفوفة ٩٠ درجة في ٠٫٢ ثانية، بعد ما كانت undecided.",
+  "والملف اللي بيتساب بقى بيقول أنهي صفحة وليه في سطر السجل، بدل كلمة undecided لوحدها.",
+  "متقاس على ٥٨٦ صورة من غير علامة اتجاه: صفر لف غلط. منهم ٥١٠ إجابتهم الصح معروفة بالبناء: ١٦٦ من ١٧٠ سليمة اتسابت، و١٦٣ من ١٧٠ جانبية اتلفت صح، و١٦٦ من ١٧٠ مقلوبة ١٨٠ اتلفت صح؛ و٨ اتسابوا وكانوا محتاجين لف، و٧ طلعوا undecided، وده الجانب الآمن."
  ]
 }
