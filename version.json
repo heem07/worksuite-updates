@@ -1,7 +1,7 @@
 {
- "version": "4.1.71",
- "build_number": 40171,
- "released_at": "2026-12-21T10:50:00Z",
+ "version": "4.1.72",
+ "build_number": 40172,
+ "released_at": "2026-12-21T11:00:00Z",
  "expires": "2027-12-31T23:59:59Z",
  "big": false,
  "schema": 1,
@@ -9,9 +9,9 @@
  "min_allowed_build": 0,
  "deleted": [],
  "delta": {
-  "url": "https://github.com/heem07/worksuite-updates/releases/download/v4.1.71/WorkSuite_delta_4.1.71.zip",
-  "size": 371886,
-  "sha256": "481157e02b484d51729f6f9113d685adebd980dbf874fd3807370a9f24231250"
+  "url": "https://github.com/heem07/worksuite-updates/releases/download/v4.1.72/WorkSuite_delta_4.1.72.zip",
+  "size": 372548,
+  "sha256": "908fc107d84ae1c00f4fbb5c76596826916fe0bdf3316a820c70708d9399ea2b"
  },
  "files": [
   {
@@ -266,7 +266,7 @@
   },
   {
    "path": "engines/app_version.py",
-   "sha256": "242172a0ab9f010c7da4b4f2f6987553bf038503c7c721a0ac81bc0b534008f0",
+   "sha256": "1c629d49205110f7471c834dba4f3d11916319e068ffb8cdf8e6763d5fb90190",
    "size": 103
   },
   {
@@ -471,8 +471,8 @@
   },
   {
    "path": "engines/rotate_engine.py",
-   "sha256": "b5647b0fd80fde8c95261862270c31f54b6250f012e1b2e7faa078bad2cfdef9",
-   "size": 40769
+   "sha256": "efe8af6b5078eb3144534aa5b3a22a6ce1f8bc61aed311a94b2634c03c83b614",
+   "size": 42573
   },
   {
    "path": "engines/scan_ocr.py",
@@ -631,17 +631,13 @@
   }
  ],
  "notes_en": [
-  "Direction is decided on a 400 px copy alone: all four turns are tried and the one whose text lines run horizontally wins (row-band measure 1.0-1.18 upright against 0.33-0.39 sideways on his own pages). No OCR, no full-size decode: 0.029 s per picture measured, 21 of 21 turned copies recovered.",
-  "The full check is the rare fallback now: only a picture whose best two turns come within 10% goes there, and a close call ALWAYS goes to the full check. A page is never left unturned because the cheap look was unsure.",
-  "A run of pictures no longer loads the reading stack: naming_core, naming_engine and orient_engine are imported inside the functions that need them, and Tesseract is set up only when a PDF is in the run.",
-  "A second run over the same folder skips pictures whose size and modification time are unchanged.",
-  "A picture that could not be decided is named in the report by file name and never counted as checked."
+  "Fixed: a turn is now always a quarter turn. core.auto_orient can answer with a small skew on top of the quarter (270 + 10 = 280), and that 280 was applied as it came, so pictures were laid 10 degrees off instead of straightened. Every angle is now brought to the nearest quarter in one place before any rotate, with a barrier that refuses anything else and names the file.",
+  "Fixed: the undo turned the picture the same way the fix had turned it, so a 90 fix came back as 270. It now counter-turns: 90 comes back to exactly where it was. Measured on a real file, and the 21-rotation test passes 21 of 21 with every applied angle a quarter turn.",
+  "A picture that is off by a few degrees is left as it is: this tool only turns by 90."
  ],
  "notes_ar": [
-  "اتجاه الصورة بقى يتحدد من نسخة ٤٠٠ بكسل بس: الأربع دورات بتتجرب واللي سطور النص فيها أفقية بيكسب (١٫٠–١٫١٨ للصفحة المستقيمة مقابل ٠٫٣٣–٠٫٣٩ للمايلة على ملفاته). من غير OCR ومن غير فك الصورة الكاملة: ٠٫٠٢٩ ثانية للصورة، و٢١ من ٢١ نسخة مقلوبة رجعت صح.",
-  "الفحص الكامل بقى احتياطي نادر: بس الصورة اللي أحسن دورتين فيها قريبين من بعض أقل من ١٠٪ هي اللي تروح له، والحالة القريبة بتروح للفحص الكامل دايمًا. مفيش صفحة هتتساب مقلوبة لأن النظرة السريعة ما كانتش متأكدة.",
-  "تشغيل مجلد صور بقى مش بيحمّل محرّك القراءة أصلًا: naming_core وnaming_engine وorient_engine بيتستوردوا جوه الدالة اللي محتاجاهم، وإعداد Tesseract بيشتغل بس لو فيه PDF في التشغيل.",
-  "التشغيل التاني على نفس المجلد بيتخطى الصور اللي حجمها ووقت تعديلها ما اتغيروش.",
-  "الصورة اللي ما اتقررش اتجاهها بتتسمى في التقرير باسم الملف، وعمرها ما تتحسب كإنها اتفحصت."
+  "اتصلح: اللف بقى دايماً ربع لفة. محرّك الاتجاه ممكن يرجّع ميل صغير فوق الربع (٢٧٠ + ١٠ = ٢٨٠)، والـ٢٨٠ كانت بتتطبق زي ما هي فالصور تطلع مايلة ١٠ درجات بدل ما تتعدل. دلوقتي كل زاوية بتتقرب لأقرب ربع لفة في مكان واحد قبل أي لف، وفيه حاجز بيرفض أي زاوية تانية وبيسمّي الملف.",
+  "اتصلح: زر التراجع كان بيلف الصورة في نفس اتجاه التصحيح، فصورة اتعدلت ٩٠ كانت بترجع ٢٧٠. دلوقتي بيلف بالعكس: الـ٩٠ بترجع مكانها بالظبط. متأكد على ملف حقيقي، واختبار الـ٢١ نسخة المقلوبة عدّى ٢١ من ٢١ وكل زاوية اتطبقت كانت ربع لفة.",
+  "الصورة اللي مايلة شوية بتتساب زي ما هي: الأداة دي بتلف بـ٩٠ بس."
  ]
 }
