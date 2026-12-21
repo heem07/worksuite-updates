@@ -1,7 +1,7 @@
 {
- "version": "4.1.82",
- "build_number": 40182,
- "released_at": "2026-12-21T12:45:00Z",
+ "version": "4.1.83",
+ "build_number": 40183,
+ "released_at": "2026-12-21T12:55:00Z",
  "expires": "2027-12-31T23:59:59Z",
  "big": false,
  "schema": 1,
@@ -9,9 +9,9 @@
  "min_allowed_build": 0,
  "deleted": [],
  "delta": {
-  "url": "https://github.com/heem07/worksuite-updates/releases/download/v4.1.82/WorkSuite_delta_4.1.82.zip",
-  "size": 382016,
-  "sha256": "8e7d39606c2a1d551bcaab1f4bb4eb3718594e54d8f3fcc0813cdb424b51111c"
+  "url": "https://github.com/heem07/worksuite-updates/releases/download/v4.1.83/WorkSuite_delta_4.1.83.zip",
+  "size": 382432,
+  "sha256": "fa67a7877bab6796fbebb70fa02a9286ff775a9018ede2b6f9299097b8f083e9"
  },
  "files": [
   {
@@ -266,7 +266,7 @@
   },
   {
    "path": "engines/app_version.py",
-   "sha256": "57db25134c300b1578cc9248d88117351431765fe9da948a49b81457b3002cef",
+   "sha256": "94502dfa8dac7442a88f90ebc2cd6ebee91e1b07b233fd589535e70258e0a2de",
    "size": 103
   },
   {
@@ -476,8 +476,8 @@
   },
   {
    "path": "engines/rotate_engine.py",
-   "sha256": "205de58b836057a38d7a70c70f4fb2adc0a21c5c2cec80bc225419b0ecf9ee18",
-   "size": 69537
+   "sha256": "6f0c28bf5b49af09fee472dcfd10fa9e0db913739fe688585ed7c5d434f18723",
+   "size": 71376
   },
   {
    "path": "engines/scan_ocr.py",
@@ -636,17 +636,15 @@
   }
  ],
  "notes_en": [
-  "A corner QR that DECODES now decides the page on its own, before the footer box or the text strips are consulted. Four pages in the log had a QR at a corner that the whole-page read missed, and they were marked not decided even though that corner was the only place worth looking: the decoder is now aimed at the busiest corner of the page and reads it at full resolution, with the reader's denoise pass.",
-  "The aim is not evidence and never decides anything. It only tells the decoder where to look; the page moves only when a code actually decodes there. A busy corner with no readable code changes nothing.",
-  "Measured with the whole-page QR read forced to fail on all 17 pages - the situation of those four - 7 are now decided by the corner QR alone and all 17 still come out right, 0 turned the wrong way.",
-  "The text strips now say only what was measured: a band carrying solid ink far thicker than text is a shadow along the page edge, and the strips keep quiet there instead of reading it as content.",
-  "Unchanged from 4.1.81: 10 upside-down pages corrected, 7 upright pages left byte-identical, 0 undecided, 0 wrongly turned, second run writes nothing, 0.20 s per picture on this machine. Rotation test over 51 cases: 35 upright, 16 left alone, 0 turned the wrong way."
+  "A picture whose STORED pixels are upright but which carries an orientation tag of 3, 6 or 8 is now settled first, before the displayed page is judged at all. Those four files hold upright pixels and a tag on top, so any viewer that honours the tag shows the page lying on its side while the scan is already straight; the program used to judge the displayed page, find it sideways, fail to choose 90 against 270 and mark the file undecided. Now the stored pixels are asked first: if they settle upright, the tag is set to 1 and no pixel is touched.",
+  "That is a one-byte change to the header, never a re-encode, and it is the only fix that leaves the page upright in every viewer: turning the pixels 180 would have left it upside down, because the pixels were already straight.",
+  "The corner QR read now looks at the same pixels the rest of the program judges - the page as a viewer shows it - instead of the stored bytes. On a tagged file those two are different pictures, and a corner answer from one of them is not an answer about the other.",
+  "Unchanged and re-measured on the 17 pages: 10 upside-down corrected, 7 upright left byte-identical, 0 undecided, 0 wrongly turned, second run writes nothing, 0.19 s per picture. Rotation test over 51 cases: 35 upright, 16 left alone, 0 turned the wrong way."
  ],
  "notes_ar": [
-  "الـQR اللي بيتفك في ركن بقى بيحسم الصفحة لوحده، قبل ما الفوتر أو شرائط النص تتسأل. أربع صفحات في اللوج كان فيها QR في ركن القراءة على الصفحة كلها فوّتته، واتسجلوا غير محسومين مع إن الركن ده كان المكان الوحيد اللي يستاهل النظر: القارئ بقى بيتوجّه لأكتر ركن فيه تفاصيل في الصفحة وبيقراه بارتفاع كامل، مع مرحلة تنضيف الصورة.",
-  "التوجيه مش دليل وعمره ما بيحسم حاجة. هو بس بيقول للقارئ يبص فين؛ الصفحة بتتحرك بس لما كود فعلاً يتفك هناك. ركن مليان تفاصيل ومفيهوش كود مقروء ما بيغيّرش حاجة.",
-  "مقاس مع تعطيل قراءة الـQR على الصفحة كلها في الـ١٧ صفحة — نفس وضع الأربع دول — ٧ بقوا محسومين بالـQR في الركن لوحده، والـ١٧ كلهم لسه طالعين صح، ٠ اتلفوا في الاتجاه الغلط.",
-  "شرائط النص بقت تقول اللي اتقاس بس: باند فيه حبر مصمت أتخن بكتير من النص ده ظل على حرف الورقة، والشرائط بتسكت هناك بدل ما تقراه كمحتوى.",
-  "زي ٤.١.٨١: ١٠ صفحات مقلوبة اتصلحوا، ٧ مستقيمة زي ما هم بايت، ٠ غير محسوم، ٠ اتلفوا غلط، والتشغيل التاني ما بيكتبش حاجة، ٠٫٢٠ ثانية للصورة على الجهاز ده. اختبار اللف على ٥١ حالة: ٣٥ مستقيم، ١٦ اتسابوا، ٠ غلط."
+  "الصورة اللي بكسلاتها المخزنة مستقيمة وعليها تاج ٣ أو ٦ أو ٨ بقت بتتحسم الأول، قبل ما الصفحة المعروضة تتقيّم أصلاً. الأربع ملفات دي بكسلاتها مستقيمة والتاج فوقها، فأي عارض بيحترم التاج بيوري الصفحة نايمة على جنبها والسكان أصلاً مظبوط؛ البرنامج كان بيقيّم الصفحة المعروضة، يلاقيها على جنبها، ما يعرفش يفرّق ٩٠ من ٢٧٠، ويسجّل الملف غير محسوم. دلوقتي بيسأل البكسلات المخزنة الأول: لو طلعت مستقيمة، التاج بيتحط ١ ومفيش بكسل بيتلمس.",
+  "ده تغيير بايت واحد في الهيدر، مش إعادة ترميز، وهو الحل الوحيد اللي بيسيب الصفحة مستقيمة في كل عارض: لف البكسلات ١٨٠ كان هيسيبها مقلوبة، لأن البكسلات أصلاً مظبوطة.",
+  "قراءة الـQR في الأركان بقت تبص على نفس البكسلات اللي باقي البرنامج بيحكم عليها — الصفحة زي ما العارض بيوريها — مش على البايتات المخزنة. في ملف عليه تاج، الاتنين صورتين مختلفتين، وإجابة من واحدة منهم مش إجابة عن التانية.",
+  "زي ما هو ومقاس تاني على الـ١٧ صفحة: ١٠ مقلوبة اتصلحوا، ٧ مستقيمة زي ما هم بايت، ٠ غير محسوم، ٠ اتلفوا غلط، التشغيل التاني ما بيكتبش حاجة، ٠٫١٩ ثانية للصورة. اختبار اللف ٥١ حالة: ٣٥ مستقيم، ١٦ اتسابوا، ٠ غلط."
  ]
 }
