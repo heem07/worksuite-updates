@@ -1,7 +1,7 @@
 {
- "version": "4.1.70",
- "build_number": 40170,
- "released_at": "2026-12-21T10:37:12Z",
+ "version": "4.1.71",
+ "build_number": 40171,
+ "released_at": "2026-12-21T10:50:00Z",
  "expires": "2027-12-31T23:59:59Z",
  "big": false,
  "schema": 1,
@@ -9,9 +9,9 @@
  "min_allowed_build": 0,
  "deleted": [],
  "delta": {
-  "url": "https://github.com/heem07/worksuite-updates/releases/download/v4.1.70/WorkSuite_delta_4.1.70.zip",
-  "size": 369602,
-  "sha256": "d7d8f862fac4dd4be15f60ee3f0fc7c70b254e3d3b87a8654b38d604b3b00695"
+  "url": "https://github.com/heem07/worksuite-updates/releases/download/v4.1.71/WorkSuite_delta_4.1.71.zip",
+  "size": 371886,
+  "sha256": "481157e02b484d51729f6f9113d685adebd980dbf874fd3807370a9f24231250"
  },
  "files": [
   {
@@ -266,8 +266,8 @@
   },
   {
    "path": "engines/app_version.py",
-   "sha256": "71632144f89e75b6734beff0b8e3b83bfe41536ca9f7d745111874e6712aec43",
-   "size": 251
+   "sha256": "242172a0ab9f010c7da4b4f2f6987553bf038503c7c721a0ac81bc0b534008f0",
+   "size": 103
   },
   {
    "path": "engines/arith_checks.py",
@@ -471,8 +471,8 @@
   },
   {
    "path": "engines/rotate_engine.py",
-   "sha256": "1c4371b2d9e8f5a4f95f0163fed80f459d4f79e771d2bdcbe1e143f51a4e2f71",
-   "size": 33062
+   "sha256": "b5647b0fd80fde8c95261862270c31f54b6250f012e1b2e7faa078bad2cfdef9",
+   "size": 40769
   },
   {
    "path": "engines/scan_ocr.py",
@@ -631,13 +631,17 @@
   }
  ],
  "notes_en": [
-  "Orientation is now fast without giving up the check: a picture that carries a tag is first looked at on a 400 px copy with no OCR (QR position and the direction the text lines run). If that copy says upright, the tag is believed and the run moves on - measured on his own files: 0.031 s per picture. If it says turned or cannot tell, the full check runs and the pixels beat the tag.",
-  "The tag is never the judge: tag 1 or no tag take the same path as everything else, and tag 3/6/8 are confirmed on the pixels.",
-  "A page that was not really checked counts as 'skipped' and is named in the report; the closing line reads rotated / ok / skipped / failed. Every run also writes its own log in %LOCALAPPDATA%\\WorkSuite\\logs\\."
+  "Direction is decided on a 400 px copy alone: all four turns are tried and the one whose text lines run horizontally wins (row-band measure 1.0-1.18 upright against 0.33-0.39 sideways on his own pages). No OCR, no full-size decode: 0.029 s per picture measured, 21 of 21 turned copies recovered.",
+  "The full check is the rare fallback now: only a picture whose best two turns come within 10% goes there, and a close call ALWAYS goes to the full check. A page is never left unturned because the cheap look was unsure.",
+  "A run of pictures no longer loads the reading stack: naming_core, naming_engine and orient_engine are imported inside the functions that need them, and Tesseract is set up only when a PDF is in the run.",
+  "A second run over the same folder skips pictures whose size and modification time are unchanged.",
+  "A picture that could not be decided is named in the report by file name and never counted as checked."
  ],
  "notes_ar": [
-  "تصحيح الاتجاه بقى سريع من غير ما يضحّي بالفحص: الصورة اللي عليها علامة اتجاه بتتبص الأول على نسخة صغيرة ٤٠٠ بكسل من غير أي OCR (موضع الـQR واتجاه خطوط النص). لو الصغيرة قالت إنها معتدلة، البرنامج بيثق في العلامة ويكمّل — قياس حقيقي على ملفاته: ٠٫٠٣١ ثانية للصورة. ولو قالت مقلوبة أو مش واضحة، بيشغّل الفحص الكامل والصورة تكسب على العلامة.",
-  "العلامة ما بقتش هي الحكم في أي حالة: tag=1 أو من غير tag زي أي صورة، وtag ٣/٦/٨ بيتأكد بالبكسل.",
-  "الصفحة اللي ماتفحصتش بقت «skipped» باسمها في التقرير، وسطر الخلاصة: rotated / ok / skipped / failed. وكل تشغيل بقى بيكتب لوج في %LOCALAPPDATA%\\WorkSuite\\logs\\."
+  "اتجاه الصورة بقى يتحدد من نسخة ٤٠٠ بكسل بس: الأربع دورات بتتجرب واللي سطور النص فيها أفقية بيكسب (١٫٠–١٫١٨ للصفحة المستقيمة مقابل ٠٫٣٣–٠٫٣٩ للمايلة على ملفاته). من غير OCR ومن غير فك الصورة الكاملة: ٠٫٠٢٩ ثانية للصورة، و٢١ من ٢١ نسخة مقلوبة رجعت صح.",
+  "الفحص الكامل بقى احتياطي نادر: بس الصورة اللي أحسن دورتين فيها قريبين من بعض أقل من ١٠٪ هي اللي تروح له، والحالة القريبة بتروح للفحص الكامل دايمًا. مفيش صفحة هتتساب مقلوبة لأن النظرة السريعة ما كانتش متأكدة.",
+  "تشغيل مجلد صور بقى مش بيحمّل محرّك القراءة أصلًا: naming_core وnaming_engine وorient_engine بيتستوردوا جوه الدالة اللي محتاجاهم، وإعداد Tesseract بيشتغل بس لو فيه PDF في التشغيل.",
+  "التشغيل التاني على نفس المجلد بيتخطى الصور اللي حجمها ووقت تعديلها ما اتغيروش.",
+  "الصورة اللي ما اتقررش اتجاهها بتتسمى في التقرير باسم الملف، وعمرها ما تتحسب كإنها اتفحصت."
  ]
 }
