@@ -1,7 +1,7 @@
 {
- "version": "4.1.77",
- "build_number": 40177,
- "released_at": "2026-12-21T12:00:00Z",
+ "version": "4.1.78",
+ "build_number": 40178,
+ "released_at": "2026-12-21T12:05:00Z",
  "expires": "2027-12-31T23:59:59Z",
  "big": false,
  "schema": 1,
@@ -9,9 +9,9 @@
  "min_allowed_build": 0,
  "deleted": [],
  "delta": {
-  "url": "https://github.com/heem07/worksuite-updates/releases/download/v4.1.77/WorkSuite_delta_4.1.77.zip",
-  "size": 375708,
-  "sha256": "9f6b3f24d185f00208f53954b342c6fdd6a2b382d7400dada5931444a8914d0c"
+  "url": "https://github.com/heem07/worksuite-updates/releases/download/v4.1.78/WorkSuite_delta_4.1.78.zip",
+  "size": 377404,
+  "sha256": "265d057d5f05820b26f7e01a2eac2c46751fe31abd518bf849e0560f2a61eac0"
  },
  "files": [
   {
@@ -266,7 +266,7 @@
   },
   {
    "path": "engines/app_version.py",
-   "sha256": "a33e5c29f6eb69504033c7bcd57b0bc37725f4bc985603ca0e600a83ea1c9b12",
+   "sha256": "f26b3860e6d8f6b9ebf35cd268ab56aabb7f31c807fb6e18d33b37ddc0d4f30b",
    "size": 103
   },
   {
@@ -323,6 +323,11 @@
    "path": "engines/dn_scan_items.py",
    "sha256": "65896267402c9f0b7d68065ef6fc79a20320e0ecf4fd97073ff990acc889d0ae",
    "size": 10946
+  },
+  {
+   "path": "engines/exif_fix.py",
+   "sha256": "b781e40096a4e76593dce98ffad973090eb217a61943b58caa6631e7dddb2599",
+   "size": 3361
   },
   {
    "path": "engines/firstpage_engine.py",
@@ -471,8 +476,8 @@
   },
   {
    "path": "engines/rotate_engine.py",
-   "sha256": "c6bf9de7b4169582cfc550e3ad91ffbdb9294579913f0749bf7bb2c4b6922283",
-   "size": 53233
+   "sha256": "1f1e4ee2525e761c5afe0a16c55af3a5303f69507121d2a82d0601199facdc10",
+   "size": 55407
   },
   {
    "path": "engines/scan_ocr.py",
@@ -631,13 +636,13 @@
   }
  ],
  "notes_en": [
-  "Fixed the QR rule: the QR is not always at the left. His pages come in two printings - QR at the top-left on one, at the top-right on the other - and both are upright, so left and right say nothing. The QR now answers only upright or upside down, by which half of the page it sits in: top half = 0, bottom half = 180. A QR near the middle answers nothing.",
-  "The QR is asked only when the two best turns are 0 and 180 - the one question it can answer. For a page whose lines are settled and only the quarter turn is open (90 against 270) the header decides, because left and right would depend on which printing the page is.",
-  "Report line, for example: 'the QR reads at (0.93, 0.91) - bottom half, so 180'."
+  "A file whose stored pixels are already upright but which carries an orientation tag is now fixed at the tag: it is set to 1 in the file itself, one byte, no pixel touched, no re-encode. Before this the program reported such a file as fine while the browser turned it and showed a page on its side.",
+  "The edit is a byte patch inside the JPEG header (engines/exif_fix.py), so the picture data stays bit-for-bit what it was.",
+  "Nothing else changed in the direction decision: the 21-rotation test is still 21 of 21, every applied angle a quarter turn."
  ],
  "notes_ar": [
-  "اتصلحت قاعدة الـQR: الـQR مش دايمًا شمال. أوراقه بنسختين — الـQR فوق شمال في واحدة وفوق يمين في التانية — والاتنين مستقيمين، فالشمال واليمين مش بيفرقوا. الـQR بقى بيجاوب بس على مستقيم/مقلوب ١٨٠، بالنص اللي هو فيه: النص العلوي = ٠، النص السفلي = ١٨٠. ولو قريب من النص ما بيجاوبش حاجة.",
-  "الـQR بيتسأل بس لما أحسن دورتين يبقوا ٠ و١٨٠ — السؤال الوحيد اللي يقدر يجاوب عليه. أما الصفحة اللي سطورها محسومة وفاضل بس الربع (٩٠ ضد ٢٧٠) فالهيدر هو اللي بيحسم، لأن الشمال واليمين بيتوقفوا على نسخة الورقة.",
-  "سطر التقرير مثلاً: 'the QR reads at (0.93, 0.91) - bottom half, so 180'."
+  "الملف اللي بكسلاته المخزنة عدلة أصلًا وعليه علامة اتجاه بقى بيتصلح من العلامة: بتتحول لـ١ جوه الملف نفسه، بايت واحد، من غير ما بكسل يتحرك ومن غير إعادة ترميز. قبل كده البرنامج كان يقول عليه سليم والمتصفح يلفه ويعرضه على جنبه.",
+  "تعديل العلامة باتش بايتات جوه هيدر الـJPEG (engines/exif_fix.py)، فبيانات الصورة زي ما هي بالظبط.",
+  "مفيش تغيير تاني في قرار الاتجاه: اختبار الـ٢١ نسخة المقلوبة لسه ٢١/٢١ وكل زاوية ربع لفة."
  ]
 }
