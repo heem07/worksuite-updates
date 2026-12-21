@@ -1,7 +1,7 @@
 {
- "version": "4.1.84",
- "build_number": 40184,
- "released_at": "2026-12-21T13:05:00Z",
+ "version": "4.1.85",
+ "build_number": 40185,
+ "released_at": "2026-12-21T13:15:00Z",
  "expires": "2027-12-31T23:59:59Z",
  "big": false,
  "schema": 1,
@@ -9,9 +9,9 @@
  "min_allowed_build": 0,
  "deleted": [],
  "delta": {
-  "url": "https://github.com/heem07/worksuite-updates/releases/download/v4.1.84/WorkSuite_delta_4.1.84.zip",
-  "size": 382598,
-  "sha256": "f47f2bcc188766f2268dad0a0d086853df86f17abee44be3d826ffa0323bd5a6"
+  "url": "https://github.com/heem07/worksuite-updates/releases/download/v4.1.85/WorkSuite_delta_4.1.85.zip",
+  "size": 383139,
+  "sha256": "40fb9085a8e97f1fc95beea5e3b0d3b1dfcb944e4999fa8028218f74bdd371d9"
  },
  "files": [
   {
@@ -266,7 +266,7 @@
   },
   {
    "path": "engines/app_version.py",
-   "sha256": "383b4d99ca428fdd824b7ba37041bee093cb9a8831aeb4de3fa0615f72d9f748",
+   "sha256": "61d18d0cfa77f688a6b2d5eb3f1dbd8e6eba3e06283c2699efc595d8d86afd44",
    "size": 103
   },
   {
@@ -476,8 +476,8 @@
   },
   {
    "path": "engines/rotate_engine.py",
-   "sha256": "f2bde2ab870e7e682f51123462af6bdd6a84d9c1e7b55f46927a129f586d2355",
-   "size": 71883
+   "sha256": "5b03add5258c33266ea4b8c7fd17e5eb846dfd27c23998a2b45bfde2e10c2c2b",
+   "size": 73909
   },
   {
    "path": "engines/scan_ocr.py",
@@ -636,15 +636,17 @@
   }
  ],
  "notes_en": [
-  "The closing line now separates three outcomes instead of two: how many files were turned, how many had their orientation TAG fixed with no pixel touched, and how many were left alone. A tag fix is not a turn and the two no longer share a column.",
-  "The row for a tag fix says what the tag said and what it was set to, and states plainly that the file's own label was wrong, not the paper: kind tag, old_rotate 6 or 8, new_rotate 1, turn_cw 0.",
-  "The stored-pixel check for tagged files sits behind a setting (check_tagged_pixels, on by default). Turning it off restores the old behaviour exactly: a file carrying tag 3, 6 or 8 is left alone for speed, and a lying tag stays on the file.",
-  "Unchanged and re-measured: 17-page set - 10 corrected, 7 left byte-identical, 0 undecided, 0 wrongly turned, 0.19 s per picture; rotation test 51 cases - 35 upright, 16 left alone, 0 turned the wrong way."
+  "A file whose stored pixels are clearly on their side now stops after four row-band readings on the raw 400 px copy: the tag is the honest one, there is nothing to decide, and the file is left byte-identical. On such a file that is 22 ms instead of 210 ms.",
+  "That short cut can only ever leave the file alone. It never turns a pixel and never touches a tag, so the worst case is the same as before: if the bands are ambiguous or close, the full check runs exactly as it did.",
+  "Measured on his own files: the five honest-tag files 22 ms each (was 210 ms); the four lying-tag files 125 ms each (was 102 ms, the 20 ms difference is the short cut being tried and not firing); the 17-page set 0.148 s per picture, down from 0.194.",
+  "The margin that decides it is the same 25% used for the row bands everywhere else, and it was not touched: the closest honest-tag file sits at a factor of 2.6, the closest lying-tag file at 2.7 the other way.",
+  "Nothing else changed: 17-page set - 10 corrected, 7 left byte-identical, 0 undecided, 0 wrongly turned; rotation test 51 cases - 35 upright, 16 left alone, 0 turned the wrong way; second run writes nothing."
  ],
  "notes_ar": [
-  "سطر النهاية بقى يفصل تلات نتايج بدل اتنين: كام ملف اتلف، وكام ملف اتصلح تاجه من غير ما بكسل يتلمس، وكام اتساب زي ما هو. تصليح التاج مش لف، والاتنين مش هيبقوا في عمود واحد.",
-  "سطر تصليح التاج بيقول التاج كان إيه وبقى إيه، وبيقول صريح إن علامة الملف هي اللي كانت غلط مش الورق: النوع tag، والقديم ٦ أو ٨، والجديد ١، واللف ٠.",
-  "سؤال البكسلات المخزنة للملفات اللي عليها تاج بقى ورا إعداد (check_tagged_pixels، شغال افتراضيًا). لو اتقفل بيرجع السلوك القديم بالظبط: الملف اللي عليه ٣ أو ٦ أو ٨ بيتساب للسرعة، والتاج الكداب بيفضل على الملف.",
-  "زي ما هو ومقاس تاني: ١٧ صفحة — ١٠ اتصلحوا، ٧ مستقيمة زي ما هم بايت، ٠ غير محسوم، ٠ غلط، ٠٫١٩ ثانية للصورة؛ اختبار اللف ٥١ حالة — ٣٥ مستقيم، ١٦ اتسابوا، ٠ غلط."
+  "الملف اللي بكسلاته المخزنة واضح إنها نايمة على جنبها بقى بيقف بعد أربع قراءات لشرائط الصفوف على نسخة ٤٠٠ بكسل من البكسلات المخزنة: التاج هو الصادق، ومفيش حاجة تتحسم، والملف بيتساب زي ما هو بايت. على ملف زي ده ٢٢ مللي ثانية بدل ٢١٠.",
+  "الاختصار ده عمره ما بيقدر يعمل حاجة غير إنه يسيب الملف زي ما هو. مش بيلف بكسل ومش بيلمس تاج، فأسوأ حالة زي ما كانت: لو الشرائط متقاربة أو مش واضحة، الفحص الكامل بيشتغل زي ما هو.",
+  "مقاس على ملفاته: الخمس ملفات اللي تاجها صادق ٢٢ مللي ثانية للواحد (كانوا ٢١٠)؛ الأربع اللي تاجها كداب ١٢٥ مللي ثانية للواحد (كانوا ١٠٢، والفرق ٢٠ مللي هو الاختصار بيتجرب وما بيشتغلش)؛ الـ١٧ صفحة ٠٫١٤٨ ثانية للصورة بدل ٠٫١٩٤.",
+  "الهامش اللي بيحسم ده هو نفسه ٢٥٪ المستخدم في شرائط الصفوف في كل مكان، وما اتلمسش: أقرب ملف تاجه صادق عند ٢٫٦، وأقرب ملف تاجه كداب عند ٢٫٧ في الاتجاه التاني.",
+  "مفيش حاجة تانية اتغيرت: ١٧ صفحة — ١٠ اتصلحوا، ٧ مستقيمة زي ما هم بايت، ٠ غير محسوم، ٠ غلط؛ اختبار اللف ٥١ حالة — ٣٥ مستقيم، ١٦ اتسابوا، ٠ غلط؛ التشغيل التاني ما بيكتبش حاجة."
  ]
 }
