@@ -1,7 +1,7 @@
 {
- "version": "4.1.83",
- "build_number": 40183,
- "released_at": "2026-12-21T12:55:00Z",
+ "version": "4.1.84",
+ "build_number": 40184,
+ "released_at": "2026-12-21T13:05:00Z",
  "expires": "2027-12-31T23:59:59Z",
  "big": false,
  "schema": 1,
@@ -9,9 +9,9 @@
  "min_allowed_build": 0,
  "deleted": [],
  "delta": {
-  "url": "https://github.com/heem07/worksuite-updates/releases/download/v4.1.83/WorkSuite_delta_4.1.83.zip",
-  "size": 382432,
-  "sha256": "fa67a7877bab6796fbebb70fa02a9286ff775a9018ede2b6f9299097b8f083e9"
+  "url": "https://github.com/heem07/worksuite-updates/releases/download/v4.1.84/WorkSuite_delta_4.1.84.zip",
+  "size": 382598,
+  "sha256": "f47f2bcc188766f2268dad0a0d086853df86f17abee44be3d826ffa0323bd5a6"
  },
  "files": [
   {
@@ -266,7 +266,7 @@
   },
   {
    "path": "engines/app_version.py",
-   "sha256": "94502dfa8dac7442a88f90ebc2cd6ebee91e1b07b233fd589535e70258e0a2de",
+   "sha256": "383b4d99ca428fdd824b7ba37041bee093cb9a8831aeb4de3fa0615f72d9f748",
    "size": 103
   },
   {
@@ -476,8 +476,8 @@
   },
   {
    "path": "engines/rotate_engine.py",
-   "sha256": "6f0c28bf5b49af09fee472dcfd10fa9e0db913739fe688585ed7c5d434f18723",
-   "size": 71376
+   "sha256": "f2bde2ab870e7e682f51123462af6bdd6a84d9c1e7b55f46927a129f586d2355",
+   "size": 71883
   },
   {
    "path": "engines/scan_ocr.py",
@@ -636,15 +636,15 @@
   }
  ],
  "notes_en": [
-  "A picture whose STORED pixels are upright but which carries an orientation tag of 3, 6 or 8 is now settled first, before the displayed page is judged at all. Those four files hold upright pixels and a tag on top, so any viewer that honours the tag shows the page lying on its side while the scan is already straight; the program used to judge the displayed page, find it sideways, fail to choose 90 against 270 and mark the file undecided. Now the stored pixels are asked first: if they settle upright, the tag is set to 1 and no pixel is touched.",
-  "That is a one-byte change to the header, never a re-encode, and it is the only fix that leaves the page upright in every viewer: turning the pixels 180 would have left it upside down, because the pixels were already straight.",
-  "The corner QR read now looks at the same pixels the rest of the program judges - the page as a viewer shows it - instead of the stored bytes. On a tagged file those two are different pictures, and a corner answer from one of them is not an answer about the other.",
-  "Unchanged and re-measured on the 17 pages: 10 upside-down corrected, 7 upright left byte-identical, 0 undecided, 0 wrongly turned, second run writes nothing, 0.19 s per picture. Rotation test over 51 cases: 35 upright, 16 left alone, 0 turned the wrong way."
+  "The closing line now separates three outcomes instead of two: how many files were turned, how many had their orientation TAG fixed with no pixel touched, and how many were left alone. A tag fix is not a turn and the two no longer share a column.",
+  "The row for a tag fix says what the tag said and what it was set to, and states plainly that the file's own label was wrong, not the paper: kind tag, old_rotate 6 or 8, new_rotate 1, turn_cw 0.",
+  "The stored-pixel check for tagged files sits behind a setting (check_tagged_pixels, on by default). Turning it off restores the old behaviour exactly: a file carrying tag 3, 6 or 8 is left alone for speed, and a lying tag stays on the file.",
+  "Unchanged and re-measured: 17-page set - 10 corrected, 7 left byte-identical, 0 undecided, 0 wrongly turned, 0.19 s per picture; rotation test 51 cases - 35 upright, 16 left alone, 0 turned the wrong way."
  ],
  "notes_ar": [
-  "الصورة اللي بكسلاتها المخزنة مستقيمة وعليها تاج ٣ أو ٦ أو ٨ بقت بتتحسم الأول، قبل ما الصفحة المعروضة تتقيّم أصلاً. الأربع ملفات دي بكسلاتها مستقيمة والتاج فوقها، فأي عارض بيحترم التاج بيوري الصفحة نايمة على جنبها والسكان أصلاً مظبوط؛ البرنامج كان بيقيّم الصفحة المعروضة، يلاقيها على جنبها، ما يعرفش يفرّق ٩٠ من ٢٧٠، ويسجّل الملف غير محسوم. دلوقتي بيسأل البكسلات المخزنة الأول: لو طلعت مستقيمة، التاج بيتحط ١ ومفيش بكسل بيتلمس.",
-  "ده تغيير بايت واحد في الهيدر، مش إعادة ترميز، وهو الحل الوحيد اللي بيسيب الصفحة مستقيمة في كل عارض: لف البكسلات ١٨٠ كان هيسيبها مقلوبة، لأن البكسلات أصلاً مظبوطة.",
-  "قراءة الـQR في الأركان بقت تبص على نفس البكسلات اللي باقي البرنامج بيحكم عليها — الصفحة زي ما العارض بيوريها — مش على البايتات المخزنة. في ملف عليه تاج، الاتنين صورتين مختلفتين، وإجابة من واحدة منهم مش إجابة عن التانية.",
-  "زي ما هو ومقاس تاني على الـ١٧ صفحة: ١٠ مقلوبة اتصلحوا، ٧ مستقيمة زي ما هم بايت، ٠ غير محسوم، ٠ اتلفوا غلط، التشغيل التاني ما بيكتبش حاجة، ٠٫١٩ ثانية للصورة. اختبار اللف ٥١ حالة: ٣٥ مستقيم، ١٦ اتسابوا، ٠ غلط."
+  "سطر النهاية بقى يفصل تلات نتايج بدل اتنين: كام ملف اتلف، وكام ملف اتصلح تاجه من غير ما بكسل يتلمس، وكام اتساب زي ما هو. تصليح التاج مش لف، والاتنين مش هيبقوا في عمود واحد.",
+  "سطر تصليح التاج بيقول التاج كان إيه وبقى إيه، وبيقول صريح إن علامة الملف هي اللي كانت غلط مش الورق: النوع tag، والقديم ٦ أو ٨، والجديد ١، واللف ٠.",
+  "سؤال البكسلات المخزنة للملفات اللي عليها تاج بقى ورا إعداد (check_tagged_pixels، شغال افتراضيًا). لو اتقفل بيرجع السلوك القديم بالظبط: الملف اللي عليه ٣ أو ٦ أو ٨ بيتساب للسرعة، والتاج الكداب بيفضل على الملف.",
+  "زي ما هو ومقاس تاني: ١٧ صفحة — ١٠ اتصلحوا، ٧ مستقيمة زي ما هم بايت، ٠ غير محسوم، ٠ غلط، ٠٫١٩ ثانية للصورة؛ اختبار اللف ٥١ حالة — ٣٥ مستقيم، ١٦ اتسابوا، ٠ غلط."
  ]
 }
