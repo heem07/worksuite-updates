@@ -1,7 +1,7 @@
 {
- "version": "4.1.76",
- "build_number": 40176,
- "released_at": "2026-12-21T11:55:00Z",
+ "version": "4.1.77",
+ "build_number": 40177,
+ "released_at": "2026-12-21T12:00:00Z",
  "expires": "2027-12-31T23:59:59Z",
  "big": false,
  "schema": 1,
@@ -9,9 +9,9 @@
  "min_allowed_build": 0,
  "deleted": [],
  "delta": {
-  "url": "https://github.com/heem07/worksuite-updates/releases/download/v4.1.76/WorkSuite_delta_4.1.76.zip",
-  "size": 375554,
-  "sha256": "1628451d491741774a7a92ab97afed22135b08c9b4a6dfdd4feb176b457c7d6a"
+  "url": "https://github.com/heem07/worksuite-updates/releases/download/v4.1.77/WorkSuite_delta_4.1.77.zip",
+  "size": 375708,
+  "sha256": "9f6b3f24d185f00208f53954b342c6fdd6a2b382d7400dada5931444a8914d0c"
  },
  "files": [
   {
@@ -266,7 +266,7 @@
   },
   {
    "path": "engines/app_version.py",
-   "sha256": "02f9c6c7ccc59e69c4e67844eaeab5e2e633c2241cb75120eef5a84082e96cf6",
+   "sha256": "a33e5c29f6eb69504033c7bcd57b0bc37725f4bc985603ca0e600a83ea1c9b12",
    "size": 103
   },
   {
@@ -471,8 +471,8 @@
   },
   {
    "path": "engines/rotate_engine.py",
-   "sha256": "715c87c0e911c898d57498df7c5550ef774ce328356f7b16654710619f3a8e4c",
-   "size": 52823
+   "sha256": "c6bf9de7b4169582cfc550e3ad91ffbdb9294579913f0749bf7bb2c4b6922283",
+   "size": 53233
   },
   {
    "path": "engines/scan_ocr.py",
@@ -631,13 +631,13 @@
   }
  ],
  "notes_en": [
-  "When the two best turns are a 180 pair, the QR reader the naming stack already uses is asked first: it knows a QR from a barcode, and the corner it reports settles the turn (top-left 0, top-right 90, bottom-right 180, bottom-left 270). Its numbers go into the report.",
-  "The QR reader reads a QR on 1 of the 7 sample pages at 900 px, at 1600 px and at full resolution - the printed QRs on the others do not decode at all, so the header and then the 180 detector stay in the chain. Measured, not assumed.",
-  "Everything else is unchanged: the row bands decide, the 180 detector answers what is left, and a page nothing can decide is named as skipped."
+  "Fixed the QR rule: the QR is not always at the left. His pages come in two printings - QR at the top-left on one, at the top-right on the other - and both are upright, so left and right say nothing. The QR now answers only upright or upside down, by which half of the page it sits in: top half = 0, bottom half = 180. A QR near the middle answers nothing.",
+  "The QR is asked only when the two best turns are 0 and 180 - the one question it can answer. For a page whose lines are settled and only the quarter turn is open (90 against 270) the header decides, because left and right would depend on which printing the page is.",
+  "Report line, for example: 'the QR reads at (0.93, 0.91) - bottom half, so 180'."
  ],
  "notes_ar": [
-  "لما أحسن دورتين يبقوا زوج ١٨٠، بيتسأل قارئ الـQR اللي بيستخدمه النيمنج الأول: بيفرّق بين الـQR والباركود، والركن اللي بيرجّعه بيحسم اللفة (فوق شمال ٠، فوق يمين ٩٠، تحت يمين ١٨٠، تحت شمال ٢٧٠). وأرقامه بتتكتب في التقرير.",
-  "قارئ الـQR قرا QR في ملف واحد من السبعة — على ٩٠٠ بكسل وعلى ١٦٠٠ وعلى المقاس الكامل — الـQR المطبوع في الباقي مش بيتقرا خالص، فالهيدر ومحقق الـ١٨٠ بيفضلوا في السلسلة. ده مقاس مش مفترض.",
-  "الباقي زي ما هو: صفوف النص بتحسم، ومحقق الـ١٨٠ بيجاوب على اللي فاضل، والصفحة اللي مفيش حاجة تحسمها بتتسجل skipped باسمها."
+  "اتصلحت قاعدة الـQR: الـQR مش دايمًا شمال. أوراقه بنسختين — الـQR فوق شمال في واحدة وفوق يمين في التانية — والاتنين مستقيمين، فالشمال واليمين مش بيفرقوا. الـQR بقى بيجاوب بس على مستقيم/مقلوب ١٨٠، بالنص اللي هو فيه: النص العلوي = ٠، النص السفلي = ١٨٠. ولو قريب من النص ما بيجاوبش حاجة.",
+  "الـQR بيتسأل بس لما أحسن دورتين يبقوا ٠ و١٨٠ — السؤال الوحيد اللي يقدر يجاوب عليه. أما الصفحة اللي سطورها محسومة وفاضل بس الربع (٩٠ ضد ٢٧٠) فالهيدر هو اللي بيحسم، لأن الشمال واليمين بيتوقفوا على نسخة الورقة.",
+  "سطر التقرير مثلاً: 'the QR reads at (0.93, 0.91) - bottom half, so 180'."
  ]
 }
