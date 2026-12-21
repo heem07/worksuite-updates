@@ -1,7 +1,7 @@
 {
- "version": "4.1.65",
- "build_number": 40165,
- "released_at": "2026-12-17T12:25:16Z",
+ "version": "4.1.66",
+ "build_number": 40166,
+ "released_at": "2026-12-21T09:42:32Z",
  "expires": "2027-12-31T23:59:59Z",
  "big": false,
  "schema": 1,
@@ -9,9 +9,9 @@
  "min_allowed_build": 0,
  "deleted": [],
  "delta": {
-  "url": "https://github.com/heem07/worksuite-updates/releases/download/v4.1.65/WorkSuite_delta_4.1.65.zip",
-  "size": 340890,
-  "sha256": "58bbf40984fc9f9f37c7e7c21f64a578773fc52f55dd88ec7a98b349058bec70"
+  "url": "https://github.com/heem07/worksuite-updates/releases/download/v4.1.66/WorkSuite_delta_4.1.66.zip",
+  "size": 364570,
+  "sha256": "c491ceeb2ed99b951a8f63d741cab675418db69ca67bdb8c00715eda336593cc"
  },
  "files": [
   {
@@ -266,7 +266,7 @@
   },
   {
    "path": "engines/app_version.py",
-   "sha256": "82d3703f980cf455ac96971fba849a3a6f4fdb46e968015521a8ec25243c6cc9",
+   "sha256": "803cd39302dea86a6eeb546d8b4223ce50271d989a753d8f645a0acd4f81f45c",
    "size": 251
   },
   {
@@ -306,8 +306,8 @@
   },
   {
    "path": "engines/deliverynote_engine.py",
-   "sha256": "76d70130bbb5d364a591e95fab4a5de42bbc539fa886e61daf79b691f044aa7c",
-   "size": 72797
+   "sha256": "a7b8fd37aeaeb5f04e88091d67c1a1d6356277202b3450c07a5c9c53d2c0f38f",
+   "size": 72905
   },
   {
    "path": "engines/dn_codes.py",
@@ -351,8 +351,8 @@
   },
   {
    "path": "engines/nameaudit_engine.py",
-   "sha256": "7c389c716df4b218a1c6290f47234c90f2747f764ef6d6a3b9506f7a342a42c7",
-   "size": 79918
+   "sha256": "8d94ff4486de7bf7e13f155267fb1ef41c0ddac988f60201d9e8bba7d9463ead",
+   "size": 80738
   },
   {
    "path": "engines/namer_engine.py",
@@ -471,8 +471,8 @@
   },
   {
    "path": "engines/rotate_engine.py",
-   "sha256": "027bc3226ecd6943df4d1ebb1a0d356bb5b483e59cd63223bba93bc9da0ab2a7",
-   "size": 28008
+   "sha256": "111db638dae5ff33f77febfabfdbb12a38a3ea5bd847310f57ea29f360c18080",
+   "size": 28473
   },
   {
    "path": "engines/scan_ocr.py",
@@ -601,8 +601,8 @@
   },
   {
    "path": "ui/tools.py",
-   "sha256": "60d6409a8f1cdd46a66c3d113e703201118cdbd94e94af12663404da7d101258",
-   "size": 84393
+   "sha256": "6a6a26688187afea336a837700fde382fc126fcd91cfbfd5decf524a3052c04d",
+   "size": 84319
   },
   {
    "path": "ui/unread_export_dialog.py",
@@ -631,13 +631,13 @@
   }
  ],
  "notes_en": [
-  "The audit report gets its own button, and the end of the run says how many differences there are in one line.",
-  "The report was always written, but finding it meant reading the log. The run now names the report file and closes with one line: how many differences, and \"open the report\". A button next to the log opens the report itself, not just its folder.",
-  "Also: a printed invoice number glued to a prefix in the same cell (\"122.10/16586794\") is now read. The token is split on anything that is not a digit and the eight-digit part is taken only when there is exactly one, so a number glued to the amount still has no eight-digit part and is still refused rather than guessed."
+  "The \"Also write a CSV next to each Excel\" option is gone from the Delivery Notes tab - from the screen and from the code - and it cannot come back with an update.",
+  "Every report the program writes is Excel: the second Delivery Notes file, the supply-order split report (its option said \"Save a CSV report\" and now says \"Save a report (Excel)\"), the invoice combine report, the invoice-number differences sheet and the rotation report.",
+  "The audit run's internal per-page timing file no longer lands in your results folder; it stays inside the program's own folder. The rotation log the Undo button reads is now hidden, and the file you see is the Excel one."
  ],
  "notes_ar": [
-  "تقرير التدقيق بقى ليه زرار لوحده، وآخر التشغيل بيقول عدد الاختلافات في سطر واحد.",
-  "التقرير كان بيتكتب دايماً، بس الوصول ليه كان محتاج تقرا اللوج. دلوقتي التشغيلة بتقول مسار ملف التقرير وبتقفل بسطر واحد: كام اختلاف، و«افتح التقرير». وفيه زرار جنب اللوج بيفتح التقرير نفسه، مش الفولدر بس.",
-  "وكمان: الرقم المطبوع الملزوق فيه بادئة في نفس الخانة («122.10/16586794») بقى بيتقرأ. الكلمة بتتقسم على أي حاجة مش رقم، والجزء اللي ٨ أرقام بيتاخد بس لو كان واحد بالظبط، فالرقم الملزوق بالمبلغ لسه مافيهوش جزء ٨ أرقام وبيترفض زي ما هو."
+  "خيار «اكتب ملف CSV بجانب كل ملف إكسل» اتشال من تبويب أذونات التسليم — من الشاشة ومن الكود، ومش هيرجع تاني مع أي تحديث.",
+  "كل تقارير البرنامج بتطلع إكسل: التقرير التاني في أذونات التسليم، وتقرير تقسيم أوامر التوريد (اسم الخيار كان «حفظ تقرير CSV» وبقى «حفظ تقرير (إكسل)»)، ودمج الفواتير، وسجل اختلاف أرقام الفواتير، وتقرير الدوران.",
+  "سجل التوقيت الداخلي بتاع الفحص مابقاش ينزل في مجلد النتائج بتاعك؛ بقى جوه مجلد البرنامج. وسجل الدوران اللي زرار التراجع بيقراه بقى مخفي، واللي بتشوفه هو ملف الإكسل."
  ]
 }
