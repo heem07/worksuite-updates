@@ -1,7 +1,7 @@
 {
- "version": "4.1.79",
- "build_number": 40179,
- "released_at": "2026-12-21T12:10:00Z",
+ "version": "4.1.80",
+ "build_number": 40180,
+ "released_at": "2026-12-21T12:15:00Z",
  "expires": "2027-12-31T23:59:59Z",
  "big": false,
  "schema": 1,
@@ -9,9 +9,9 @@
  "min_allowed_build": 0,
  "deleted": [],
  "delta": {
-  "url": "https://github.com/heem07/worksuite-updates/releases/download/v4.1.79/WorkSuite_delta_4.1.79.zip",
-  "size": 377908,
-  "sha256": "db4e21241f43ffefcc7ff10e1cecce7eea416eaf827d138c5ba245d64d389b03"
+  "url": "https://github.com/heem07/worksuite-updates/releases/download/v4.1.80/WorkSuite_delta_4.1.80.zip",
+  "size": 378957,
+  "sha256": "d0ec4732791e35a47a42fdadc6d10a6234357063b2143e24635605699844c968"
  },
  "files": [
   {
@@ -266,7 +266,7 @@
   },
   {
    "path": "engines/app_version.py",
-   "sha256": "411ca29577c76fec6153674fd307d8adb44ff29cffb311fa3df8df7a52fcf879",
+   "sha256": "26a0d295e12f144ec07981e7a15db38c799a4fa11b31b89cb7d01513bbfbd71c",
    "size": 103
   },
   {
@@ -476,8 +476,8 @@
   },
   {
    "path": "engines/rotate_engine.py",
-   "sha256": "0fff76a5dd6047807dce916f1fd50d11db71d81e52878672f3c286356ec8c186",
-   "size": 57011
+   "sha256": "a47700eea2a0dfca004cd0d051a846defe6cce5a247b55920ea02ef607f3f93e",
+   "size": 59801
   },
   {
    "path": "engines/scan_ocr.py",
@@ -636,15 +636,15 @@
   }
  ],
  "notes_en": [
-  "The remembered answer is keyed on the CONTENT (size + the first 64 KB, hashed) and on the decision algorithm's own version - never on a folder path. A file that was turned, edited or replaced cannot inherit its old answer, and a renamed folder gives exactly the same decisions. Measured: 11 of 11 answered from the cache after renaming the folder, and a second run on the same folder wrote nothing.",
-  "The line direction must be settled before any quarter turn: the horizontal reading and the vertical reading are compared, and a turn needs one of them 25% ahead. On his files the gap is 60-76%. Anything closer is left alone and named undecided, never turned on a guess.",
-  "The quarter turn inside a settled pair is decided by the QR (upright or upside down only, by which half of the page it sits in) and then by a cheap text measure: three strips of the text region, top against bottom. A gap of 0.15 is needed; on his upright pages the gap is 0.35-0.87.",
-  "A file that needs nothing is not written at all - not a pixel, not a header. The one exception is a file whose stored pixels are upright and whose EXIF tag turns it: the tag alone is set to 1, one byte."
+  "180 is now detected. A page turned upside down still has horizontal text lines, so the row bands cannot see it; three independent signals answer that question and the report prints all three: the QR reader, the footer box (the bordered Data / Algorithm / Certificate URL band - at the bottom upright, at the top when the page is turned), and the ink in three strips of the text region.",
+  "A page is turned 180 only when the QR says so, or when the footer box and the text strips agree. When they disagree, or only one fires, the file is left exactly as it is and named in the undecided list - a wrong turn is worse than no turn.",
+  "An undecided page no longer goes on to the OCR ladder: it stops at the review list, so the run stays fast.",
+  "Measured on 17 real pages: the ten upside-down ones - 7 corrected, 3 left undecided, 0 wrongly turned; the seven upright ones - 7 left alone, 0 turned. A second run over the same folder wrote nothing."
  ],
  "notes_ar": [
-  "القرار المحفوظ مفتاحه محتوى الملف (الحجم + أول ٦٤ كيلوبايت متشفّر) + رقم إصدار الخوارزمية — مش مسار الفولدر. ملف اتلف أو اتعدل أو اتبدل مستحيل يرث قراره القديم، والفولدر لو اتغير اسمه القرارات تطلع هي هي. مقاس: ١١ من ١١ اتقروا من الكاش بعد تغيير اسم الفولدر، والتشغيل التاني على نفس الفولدر ما كتبش ولا ملف.",
-  "اتجاه السطور لازم يتحسم قبل أي ربع لفة: قراية الصفحة أفقياً بتتقارن بقرايتها رأسياً، واللف محتاج واحد منهم متقدم ٢٥٪. على ملفاته الفرق ٦٠–٧٦٪. أي حاجة أقرب بتتساب زي ما هي وبتتسجل غير محسومة، مش بتتلف بتخمين.",
-  "الربع لفة جوه الاتجاه المحسوم بيحدده الـQR (مستقيم أو ١٨٠ بس، بالنص اللي هو فيه) وبعده مقياس نصي رخيص: تلات شرائط من منطقة النص، فوق ضد تحت. محتاج فرق ٠٫١٥؛ وعلى صفحاته المستقيمة الفرق ٠٫٣٥–٠٫٨٧.",
-  "الملف اللي مش محتاج حاجة مش بيتكتب خالص — لا بكسل ولا ترويسة. الاستثناء الوحيد ملف بكسلاته المخزنة عدلة وعلامة الـEXIF بتلفه: العلامة لوحدها بتتحول ١، بايت واحد."
+  "الـ١٨٠ بقى بيتكشف. الصفحة المقلوبة ١٨٠ سطورها لسه أفقية، فقياس اتجاه السطور ما بيشوفهاش؛ تلات إشارات مستقلة بتجاوب على السؤال ده والتقرير بيطبعهم كلهم: قارئ الـQR، ومربع الفوتر (اللي فيه Data / Algorithm / Certificate URL — تحت في الصفحة المستقيمة وفوق في المقلوبة)، والحبر في تلات شرائط من منطقة النص.",
+  "الصفحة بتتلف ١٨٠ بس لما الـQR يقول كده، أو لما الفوتر والشرائط يتفقوا. ولو اختلفوا أو واحدة بس اشتغلت، الملف بيتساب زي ما هو وبيتسجل في قايمة غير المحسوم — اللف الغلط أسوأ من عدم اللف.",
+  "الصفحة غير المحسومة مبقتش تكمل لمسار الـOCR: بتوقف عند قايمة المراجعة، فالتشغيل يفضل سريع.",
+  "مقاس على ١٧ صفحة حقيقية: العشرة المقلوبة — ٧ اتصلحوا، ٣ اتسابوا غير محسومين، ٠ اتلفوا غلط؛ والسبعة المستقيمة — ٧ اتسابوا، ٠ اتلفوا. والتشغيل التاني على نفس الفولدر ما كتبش ولا ملف."
  ]
 }
