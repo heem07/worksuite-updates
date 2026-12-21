@@ -1,7 +1,7 @@
 {
- "version": "4.1.80",
- "build_number": 40180,
- "released_at": "2026-12-21T12:15:00Z",
+ "version": "4.1.81",
+ "build_number": 40181,
+ "released_at": "2026-12-21T12:35:00Z",
  "expires": "2027-12-31T23:59:59Z",
  "big": false,
  "schema": 1,
@@ -9,9 +9,9 @@
  "min_allowed_build": 0,
  "deleted": [],
  "delta": {
-  "url": "https://github.com/heem07/worksuite-updates/releases/download/v4.1.80/WorkSuite_delta_4.1.80.zip",
-  "size": 378957,
-  "sha256": "d0ec4732791e35a47a42fdadc6d10a6234357063b2143e24635605699844c968"
+  "url": "https://github.com/heem07/worksuite-updates/releases/download/v4.1.81/WorkSuite_delta_4.1.81.zip",
+  "size": 381585,
+  "sha256": "8310ccf3d6ed73fb64baaf963e926f5c5dbc36ccd49b3c249755baf1a9e68d69"
  },
  "files": [
   {
@@ -266,7 +266,7 @@
   },
   {
    "path": "engines/app_version.py",
-   "sha256": "26a0d295e12f144ec07981e7a15db38c799a4fa11b31b89cb7d01513bbfbd71c",
+   "sha256": "fb2c3542d736eab8b3cf81f7a163329843a47768166cd047b229d8cc9a82be7e",
    "size": 103
   },
   {
@@ -476,8 +476,8 @@
   },
   {
    "path": "engines/rotate_engine.py",
-   "sha256": "a47700eea2a0dfca004cd0d051a846defe6cce5a247b55920ea02ef607f3f93e",
-   "size": 59801
+   "sha256": "bbc4ba495a41e96415b6c4d7a3d5989f47f4d9eb0604e8e8a05d57a788ecf4aa",
+   "size": 68261
   },
   {
    "path": "engines/scan_ocr.py",
@@ -636,15 +636,17 @@
   }
  ],
  "notes_en": [
-  "180 is now detected. A page turned upside down still has horizontal text lines, so the row bands cannot see it; three independent signals answer that question and the report prints all three: the QR reader, the footer box (the bordered Data / Algorithm / Certificate URL band - at the bottom upright, at the top when the page is turned), and the ink in three strips of the text region.",
-  "A page is turned 180 only when the QR says so, or when the footer box and the text strips agree. When they disagree, or only one fires, the file is left exactly as it is and named in the undecided list - a wrong turn is worse than no turn.",
-  "An undecided page no longer goes on to the OCR ladder: it stops at the review list, so the run stays fast.",
-  "Measured on 17 real pages: the ten upside-down ones - 7 corrected, 3 left undecided, 0 wrongly turned; the seven upright ones - 7 left alone, 0 turned. A second run over the same folder wrote nothing."
+  "The three pages 4.1.80 left upside down are fixed, and the cause of each was different. 58004477: the QR is small and faint, so the whole-page read missed it - each corner is now cropped at full resolution and read on its own, with the reader's denoise pass, and that read it. 50001118: a dark scanner shadow across the top of the page made the text strips read 0.715 and call an upside-down page upright - the strips now measure how thick the ink is, and when it is thicker than text (a shadow, or a solid stamp) they say nothing instead of lying. 53006017: the footer box's border is broken up in that faint scan, so the footer band was reading a band with no border in it and calling the page upright - a band with no long horizontal rule in it now says nothing.",
+  "A detector that does not decode is no longer taken for a QR. The fallback read used to accept a position from a detector that had not decoded anything, and on 53006017 it invented a code in the middle of an upright page. Only a code that decodes counts now.",
+  "Measured on the 17 real pages: the ten upside-down ones - 10 corrected, 0 left undecided, 0 wrongly turned; the seven upright ones - 7 left byte-identical, 0 turned. A second run over the same folder wrote nothing. 0.19 s per picture on this machine.",
+  "Rotation test, 17 pages each laid at 90, 180 and 270 (51 cases): 35 brought back upright and 16 left alone, 0 turned the wrong way. 4.1.80 turned 5 of them the wrong way.",
+  "The speed is unchanged: the corner QR read only runs on a page the other signals could not settle, which is the page that used to be skipped anyway."
  ],
  "notes_ar": [
-  "الـ١٨٠ بقى بيتكشف. الصفحة المقلوبة ١٨٠ سطورها لسه أفقية، فقياس اتجاه السطور ما بيشوفهاش؛ تلات إشارات مستقلة بتجاوب على السؤال ده والتقرير بيطبعهم كلهم: قارئ الـQR، ومربع الفوتر (اللي فيه Data / Algorithm / Certificate URL — تحت في الصفحة المستقيمة وفوق في المقلوبة)، والحبر في تلات شرائط من منطقة النص.",
-  "الصفحة بتتلف ١٨٠ بس لما الـQR يقول كده، أو لما الفوتر والشرائط يتفقوا. ولو اختلفوا أو واحدة بس اشتغلت، الملف بيتساب زي ما هو وبيتسجل في قايمة غير المحسوم — اللف الغلط أسوأ من عدم اللف.",
-  "الصفحة غير المحسومة مبقتش تكمل لمسار الـOCR: بتوقف عند قايمة المراجعة، فالتشغيل يفضل سريع.",
-  "مقاس على ١٧ صفحة حقيقية: العشرة المقلوبة — ٧ اتصلحوا، ٣ اتسابوا غير محسومين، ٠ اتلفوا غلط؛ والسبعة المستقيمة — ٧ اتسابوا، ٠ اتلفوا. والتشغيل التاني على نفس الفولدر ما كتبش ولا ملف."
+  "التلات صفحات اللي ٤.١.٨٠ سابهم مقلوبين اتصلحوا، وسبب كل واحدة كان مختلف. ٥٨٠٠٤٤٧٧: الـQR صغير وباهت فالقراءة على الصفحة كلها فوّتته — بقى كل ركن بيتقص بارتفاع كامل وبيتقرا لوحده، مع مرحلة تنضيف الصورة، وهي اللي قرأته. ٥٠٠٠١١١٨: ظل غامق من الاسكانر على أعلى الصفحة خلّى شرائط النص تقرا ٠٫٧١٥ وتقول إن صفحة مقلوبة مستقيمة — الشرائط بقيت تقيس سمك الحبر، ولو أتخن من النص (ظل أو ختم) بتسكت بدل ما تغلط. ٥٣٠٠٦٠١٧: إطار مربع الفوتر مقطّع في السكان الباهت ده، فباند الفوتر كان بيقرا باند مفيهوش إطار أصلاً ويقول الصفحة مستقيمة — الباند اللي مفيهوش خط أفقي طويل بقى يسكت.",
+  "القاري اللي مش بيفك الكود مبقتش تتحسب قراءته QR. القراءة الاحتياطية كانت بتقبل مكان من كاشف ما فكّش حاجة، وعلى ٥٣٠٠٦٠١٧ اخترع كود في نص صفحة مستقيمة. دلوقتي مفيش غير الكود اللي بيتفك.",
+  "مقاس على الـ١٧ صفحة الحقيقية: العشرة المقلوبة — ١٠ اتصلحوا، ٠ اتسابوا غير محسومين، ٠ اتلفوا غلط؛ والسبعة المستقيمة — ٧ زي ما هم بايت، ٠ اتلفوا. والتشغيل التاني على نفس الفولدر ما كتبش ولا ملف. ٠٫١٩ ثانية للصورة على الجهاز ده.",
+  "اختبار اللف: ١٧ صفحة كل واحدة متحطة على ٩٠ و١٨٠ و٢٧٠ (٥١ حالة): ٣٥ رجعوا مستقيمين و١٦ اتسابوا، ٠ اتلفوا في الاتجاه الغلط. ٤.١.٨٠ لف ٥ منهم غلط.",
+  "السرعة زي ما هي: قراءة الـQR في الأركان بتشتغل بس على صفحة الإشارات التانية ما حسمتهاش، يعني الصفحة اللي كانت بتتساب أصلاً."
  ]
 }
