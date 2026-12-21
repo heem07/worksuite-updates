@@ -1,7 +1,7 @@
 {
- "version": "4.1.66",
- "build_number": 40166,
- "released_at": "2026-12-21T09:42:32Z",
+ "version": "4.1.67",
+ "build_number": 40167,
+ "released_at": "2026-12-21T10:06:31Z",
  "expires": "2027-12-31T23:59:59Z",
  "big": false,
  "schema": 1,
@@ -9,9 +9,9 @@
  "min_allowed_build": 0,
  "deleted": [],
  "delta": {
-  "url": "https://github.com/heem07/worksuite-updates/releases/download/v4.1.66/WorkSuite_delta_4.1.66.zip",
-  "size": 364570,
-  "sha256": "c491ceeb2ed99b951a8f63d741cab675418db69ca67bdb8c00715eda336593cc"
+  "url": "https://github.com/heem07/worksuite-updates/releases/download/v4.1.67/WorkSuite_delta_4.1.67.zip",
+  "size": 366398,
+  "sha256": "c2ec39f04b4b0df774f427f6938340ef7e34039f9fb21cd96a5ff677f8707dbf"
  },
  "files": [
   {
@@ -146,8 +146,8 @@
   },
   {
    "path": "core/namecheck.py",
-   "sha256": "b7f645ba939a898e37f25b5861e9344a1991dde90742eecab265cd57ecca6745",
-   "size": 82069
+   "sha256": "6a913e48712d90c0c699e11a17366be9365f2c9fa79fb2eaa3989299a04bacbe",
+   "size": 83137
   },
   {
    "path": "core/normalize.py",
@@ -266,7 +266,7 @@
   },
   {
    "path": "engines/app_version.py",
-   "sha256": "803cd39302dea86a6eeb546d8b4223ce50271d989a753d8f645a0acd4f81f45c",
+   "sha256": "236126e6f422745c314fc0a68c567ed28b994413f58de750d0590ad0c138995d",
    "size": 251
   },
   {
@@ -351,8 +351,8 @@
   },
   {
    "path": "engines/nameaudit_engine.py",
-   "sha256": "8d94ff4486de7bf7e13f155267fb1ef41c0ddac988f60201d9e8bba7d9463ead",
-   "size": 80738
+   "sha256": "05c98aa1d0b1c1e8d8eea29898ff4aa1b3ff59a871f449238126abbb8a87bd6b",
+   "size": 83160
   },
   {
    "path": "engines/namer_engine.py",
@@ -461,8 +461,8 @@
   },
   {
    "path": "engines/printed_check.py",
-   "sha256": "338f30c530e39dc56d3625190942fc9dbda1be13b1fb3478daa1c32a6d54e62f",
-   "size": 30434
+   "sha256": "08eb7a0da67c205974ebe8f3e8fdd4ae503d1967c6bf6e9e0bc6b9b39a6da8a3",
+   "size": 32884
   },
   {
    "path": "engines/remote_cmd_engine.py",
@@ -631,13 +631,13 @@
   }
  ],
  "notes_en": [
-  "The \"Also write a CSV next to each Excel\" option is gone from the Delivery Notes tab - from the screen and from the code - and it cannot come back with an update.",
-  "Every report the program writes is Excel: the second Delivery Notes file, the supply-order split report (its option said \"Save a CSV report\" and now says \"Save a report (Excel)\"), the invoice combine report, the invoice-number differences sheet and the rotation report.",
-  "The audit run's internal per-page timing file no longer lands in your results folder; it stays inside the program's own folder. The rotation log the Undo button reads is now hidden, and the file you see is the Excel one."
+  "The report now gives a clear reason for every printed number that was not read: the label is not on the page, the label is there but the template could not match it, the cell is blank, the scan is too small, or the page is turned. Every failure used to read as one vague sentence.",
+  "The cell reader now finds the label on pages scanned at a different size (the 82 that all came out 'not checked'): it tries the page at extra sizes before saying it cannot find it. Any page that read before returns exactly the same number.",
+  "A page turned inside its frame (a landscape scan in a portrait file) is read on the turned page before it is called unread, and a number from that read goes to review - it is never counted as a difference."
  ],
  "notes_ar": [
-  "خيار «اكتب ملف CSV بجانب كل ملف إكسل» اتشال من تبويب أذونات التسليم — من الشاشة ومن الكود، ومش هيرجع تاني مع أي تحديث.",
-  "كل تقارير البرنامج بتطلع إكسل: التقرير التاني في أذونات التسليم، وتقرير تقسيم أوامر التوريد (اسم الخيار كان «حفظ تقرير CSV» وبقى «حفظ تقرير (إكسل)»)، ودمج الفواتير، وسجل اختلاف أرقام الفواتير، وتقرير الدوران.",
-  "سجل التوقيت الداخلي بتاع الفحص مابقاش ينزل في مجلد النتائج بتاعك؛ بقى جوه مجلد البرنامج. وسجل الدوران اللي زرار التراجع بيقراه بقى مخفي، واللي بتشوفه هو ملف الإكسل."
+  "التقرير بقى يقول سبب واضح لكل رقم مطبوع ما اتقراش: اللافتة مش موجودة، ولا موجودة بس القالب مش لاقيها، ولا الخانة فاضية، ولا الصفحة صغيرة، ولا الصفحة ملفوفة. قبل كده كل الفشل كان بيتكتب بجملة واحدة مبهمة.",
+  "قارئ الخانة بقى يلاقي اللافتة على الصفحات اللي سكانها بمقاس تاني (دفعة الـ٨٢ اللي كانت كلها «غير متحقق»): بيجرّب الصفحة بمقاسات إضافية قبل ما يقول مش لاقي. أي صفحة كانت بتتقرأ قبل كده بترجع نفس الرقم بالظبط.",
+  "الصفحة الملفوفة جوه إطارها (سكان أفقي في ملف رأسي) بتتقرأ على الصفحة الملوفة قبل ما تتوسم «مش مقروءة»، والرقم اللي يطلع منها بيروح للمراجعة مش بيتحسب اختلاف."
  ]
 }
