@@ -1,7 +1,7 @@
 {
- "version": "4.1.67",
- "build_number": 40167,
- "released_at": "2026-12-21T10:06:31Z",
+ "version": "4.1.68",
+ "build_number": 40168,
+ "released_at": "2026-12-21T10:33:55Z",
  "expires": "2027-12-31T23:59:59Z",
  "big": false,
  "schema": 1,
@@ -9,9 +9,9 @@
  "min_allowed_build": 0,
  "deleted": [],
  "delta": {
-  "url": "https://github.com/heem07/worksuite-updates/releases/download/v4.1.67/WorkSuite_delta_4.1.67.zip",
-  "size": 366398,
-  "sha256": "c2ec39f04b4b0df774f427f6938340ef7e34039f9fb21cd96a5ff677f8707dbf"
+  "url": "https://github.com/heem07/worksuite-updates/releases/download/v4.1.68/WorkSuite_delta_4.1.68.zip",
+  "size": 367223,
+  "sha256": "ac6875b2d1db86e5cc56856d5d9c7835d824944c3c481ac4f19cef1f523a835d"
  },
  "files": [
   {
@@ -266,7 +266,7 @@
   },
   {
    "path": "engines/app_version.py",
-   "sha256": "236126e6f422745c314fc0a68c567ed28b994413f58de750d0590ad0c138995d",
+   "sha256": "650b479d6609fee2ce455e347fc48b6049c13de2ab5446a24eaa7a8472b2836f",
    "size": 251
   },
   {
@@ -496,8 +496,8 @@
   },
   {
    "path": "engines/status_engine.py",
-   "sha256": "bafe69eaf26752ff5ba3ad4c4839c93484842b8f04eeedc1f6f7ad41e4f7d846",
-   "size": 31115
+   "sha256": "1090babde1c07e326fbbc412365a2697546033707f9df9dcd5dfc86d4c194c81",
+   "size": 33299
   },
   {
    "path": "engines/tess_session.py",
@@ -556,8 +556,8 @@
   },
   {
    "path": "ui/main_window.py",
-   "sha256": "c87fbf806c00d14462677412d40d5c578face2296fac40fb9e082306fa5a7c59",
-   "size": 27548
+   "sha256": "b2b3fad2af2cf60d52d18ed3d61dc75a8d790bf888b306bb04e5befbbafa26e4",
+   "size": 27885
   },
   {
    "path": "ui/queue_view.py",
@@ -621,8 +621,8 @@
   },
   {
    "path": "ui/widgets.py",
-   "sha256": "a9e8c25c2cdcb3e1d304ea6353dc51b582f883a6a13a757b5500c0de244695b7",
-   "size": 67650
+   "sha256": "6bff09e212e2bb494acdf7a122fa29a602ab72d6a8c78778b46f181dfb2edc26",
+   "size": 67813
   },
   {
    "path": "update_config.json",
@@ -631,13 +631,13 @@
   }
  ],
  "notes_en": [
-  "The report now gives a clear reason for every printed number that was not read: the label is not on the page, the label is there but the template could not match it, the cell is blank, the scan is too small, or the page is turned. Every failure used to read as one vague sentence.",
-  "The cell reader now finds the label on pages scanned at a different size (the 82 that all came out 'not checked'): it tries the page at extra sizes before saying it cannot find it. Any page that read before returns exactly the same number.",
-  "A page turned inside its frame (a landscape scan in a portrait file) is read on the turned page before it is called unread, and a number from that read goes to review - it is never counted as a difference."
+  "The status the program sends is much clearer: written at the start of a run, at the end, on any error (with the error text), and a heartbeat every 30 seconds while a run is going.",
+  "If the program is closed in the middle of a run, the status says so plainly: the program was closed while a run was going, with how many of the total it had reached. Before this it stayed on 'running' for ever.",
+  "If the program crashes, the status turns to 'stuck' in 4 minutes instead of 10, and the heartbeat is now separate from progress so one slow page no longer looks like a dead program."
  ],
  "notes_ar": [
-  "التقرير بقى يقول سبب واضح لكل رقم مطبوع ما اتقراش: اللافتة مش موجودة، ولا موجودة بس القالب مش لاقيها، ولا الخانة فاضية، ولا الصفحة صغيرة، ولا الصفحة ملفوفة. قبل كده كل الفشل كان بيتكتب بجملة واحدة مبهمة.",
-  "قارئ الخانة بقى يلاقي اللافتة على الصفحات اللي سكانها بمقاس تاني (دفعة الـ٨٢ اللي كانت كلها «غير متحقق»): بيجرّب الصفحة بمقاسات إضافية قبل ما يقول مش لاقي. أي صفحة كانت بتتقرأ قبل كده بترجع نفس الرقم بالظبط.",
-  "الصفحة الملفوفة جوه إطارها (سكان أفقي في ملف رأسي) بتتقرأ على الصفحة الملوفة قبل ما تتوسم «مش مقروءة»، والرقم اللي يطلع منها بيروح للمراجعة مش بيتحسب اختلاف."
+  "الحالة اللي البرنامج بيبعتها بقت أوضح بكتير: بتتكتب عند بداية التشغيل، وعند الخلاصة، وعند أي خطأ (ومعاها نص الخطأ)، وفي نبضة كل ٣٠ ثانية طول ما الشغل شغال.",
+  "لو البرنامج اتقفل في نص شغل، الحالة بتقول كده صريح: «اتقفل البرنامج والشغل شغال» مع عدد اللي خلص من الكام — قبل كده كانت تفضل مكتوبة «شغال» للأبد.",
+  "ولو البرنامج وقع، الحالة بتتحول لـ«واقف» في ٤ دقايق بدل ١٠، والنبضة بقت بتتفرّق عن التقدم عشان صفحة بطيئة ماتبقاش شكلها برنامج واقع."
  ]
 }
