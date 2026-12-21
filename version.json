@@ -1,7 +1,7 @@
 {
- "version": "4.1.73",
- "build_number": 40173,
- "released_at": "2026-12-21T11:10:00Z",
+ "version": "4.1.74",
+ "build_number": 40174,
+ "released_at": "2026-12-21T11:45:00Z",
  "expires": "2027-12-31T23:59:59Z",
  "big": false,
  "schema": 1,
@@ -9,9 +9,9 @@
  "min_allowed_build": 0,
  "deleted": [],
  "delta": {
-  "url": "https://github.com/heem07/worksuite-updates/releases/download/v4.1.73/WorkSuite_delta_4.1.73.zip",
-  "size": 373014,
-  "sha256": "69cef5cda0cc96c2565ac12655c4513155da7f2ec50b4bff291a2b134ed2a66f"
+  "url": "https://github.com/heem07/worksuite-updates/releases/download/v4.1.74/WorkSuite_delta_4.1.74.zip",
+  "size": 374172,
+  "sha256": "a9357c0b622ed6e115d1eea43fb3d1ad3c6bbc47cf63c3ff02af689f1d4561c4"
  },
  "files": [
   {
@@ -266,7 +266,7 @@
   },
   {
    "path": "engines/app_version.py",
-   "sha256": "910f998c1eafbe7b9fc6cb20e53f17d83f10e6598a8537d935a9d0bb63e0eddb",
+   "sha256": "3d83c1f6d8ad7bf70dd0b91c6cf93b936034524184c9091fa8c44a30a1882f49",
    "size": 103
   },
   {
@@ -471,8 +471,8 @@
   },
   {
    "path": "engines/rotate_engine.py",
-   "sha256": "5490d4542b4cf08cb40f3bc6eeacd24a5b7e4d235a93f1583ed70ee48618690b",
-   "size": 44487
+   "sha256": "9869105f9fb4f6ce72181c4d4b2b40e51af82613073a8b7fd69b4aee02d71501",
+   "size": 48408
   },
   {
    "path": "engines/scan_ocr.py",
@@ -631,13 +631,13 @@
   }
  ],
  "notes_en": [
-  "PDF pages get the same cheap look as pictures: a 40 dpi copy is checked first and, when it decides, the answer goes straight into /Rotate with no full render and no reading engine. Measured on four real pages: 0.05 s per page, 4 of 4 decided by the small copy.",
-  "A PDF page the small copy cannot decide goes to the full check, never a guess. If the full check cannot decide either, the page is named as skipped in the report - no /Rotate is ever written without an answer.",
-  "A continuous angle from the orientation engine is still taken to the nearest quarter turn before it reaches /Rotate."
+  "The report now shows all four angles for every file, not just the winner: 'row bands 0:1.721 90:0.410 180:1.721 270:0.410'. The two equal numbers are not a repeated variable - turning a page by 180 reverses its row projection exactly, so those pairs are equal by construction. The tie is broken by a separate signal, and that signal's numbers are printed too.",
+  "A page whose lines are settled but whose top and bottom cannot be told apart (a table with no header and no QR) is no longer left as skipped: the 180 detector answers that one question by recognition, and its word counts are written in the report. Only when it refuses too does the page stay skipped, with every number in the reason.",
+  "Fixed a silent pass: a page the engine answered with 'tried like an invoice, no certain turn' used to be counted as checked and fine. Every way of saying 'I did not decide' is now one list, and such a page is reported as undecided and named."
  ],
  "notes_ar": [
-  "صفحات الـPDF بقت بتاخد نفس النظرة السريعة بتاعة الصور: نسخة 40 dpi بتتفحص الأول، ولو حسمت الإجابة بتتكتب في /Rotate على طول من غير render كامل ومن غير محرّك القراءة. مقاس على أربع صفحات حقيقية: ٠٫٠٥ ثانية للصفحة، و٤ من ٤ حسمهم المصغّر.",
-  "الصفحة اللي المصغّر ما يحسمهاش بتروح للفحص الكامل، وعمرها ما بتتخمّن. ولو الفحص الكامل كمان ما حسمش، الصفحة بتتسجل skipped باسمها في التقرير — مفيش /Rotate بيتكتب من غير حكم.",
-  "أي زاوية متصلة من محرّك الاتجاه بتتقرب لأقرب ربع لفة قبل ما توصل لـ/Rotate."
+  "التقرير بقى بيطبع الأربع زوايا لكل ملف، مش الرابح بس: 'row bands 0:1.721 90:0.410 180:1.721 270:0.410'. الرقمين المتساويين مش متغير متكرر — لف الصفحة ١٨٠ بيعكس إسقاط صفوفها بالظبط، فالتساوي طبيعي. اللي بيحسم التساوي إشارة تانية، وأرقامها بتتطبع هي كمان.",
+  "الصفحة اللي سطورها محسومة بس فوقها وتحتها مش متفرقين (جدول من غير هيدر ولا QR) مبقتش تتساب skipped: محقق الـ١٨٠ بيجاوب على السؤال ده بالتعرف، وعدد كلماته بيتكتب في التقرير. ولو هو كمان رفض، بس ساعتها بتتسجل skipped وكل رقم في السبب.",
+  "اتصلح تعدّي صامت: الصفحة اللي المحرك بيرد عليها بـ'tried like an invoice, no certain turn' كانت بتتحسب كإنها اتفحصت وطلعت سليمة. دلوقتي كل صيغة معناها 'ما قررتش' بقت في قائمة واحدة، والصفحة دي بتتسجل غير محسومة وبتتسمى."
  ]
 }
