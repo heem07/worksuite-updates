@@ -1,7 +1,7 @@
 {
- "version": "4.1.74",
- "build_number": 40174,
- "released_at": "2026-12-21T11:45:00Z",
+ "version": "4.1.75",
+ "build_number": 40175,
+ "released_at": "2026-12-21T11:50:00Z",
  "expires": "2027-12-31T23:59:59Z",
  "big": false,
  "schema": 1,
@@ -9,9 +9,9 @@
  "min_allowed_build": 0,
  "deleted": [],
  "delta": {
-  "url": "https://github.com/heem07/worksuite-updates/releases/download/v4.1.74/WorkSuite_delta_4.1.74.zip",
-  "size": 374172,
-  "sha256": "a9357c0b622ed6e115d1eea43fb3d1ad3c6bbc47cf63c3ff02af689f1d4561c4"
+  "url": "https://github.com/heem07/worksuite-updates/releases/download/v4.1.75/WorkSuite_delta_4.1.75.zip",
+  "size": 374879,
+  "sha256": "6b0c767d8d64e3775b1215aec8dac89fa6b987bae0dd18c3d802ab15d4235990"
  },
  "files": [
   {
@@ -266,7 +266,7 @@
   },
   {
    "path": "engines/app_version.py",
-   "sha256": "3d83c1f6d8ad7bf70dd0b91c6cf93b936034524184c9091fa8c44a30a1882f49",
+   "sha256": "a80f0c2291c7adb56107e3ae0b59336fcb05e383f616057bcc7122c47cc4c14f",
    "size": 103
   },
   {
@@ -471,8 +471,8 @@
   },
   {
    "path": "engines/rotate_engine.py",
-   "sha256": "9869105f9fb4f6ce72181c4d4b2b40e51af82613073a8b7fd69b4aee02d71501",
-   "size": 48408
+   "sha256": "9529395ccd345be912db84321feaa5deeba3f426ea661488e5beeca3c88feab4",
+   "size": 50423
   },
   {
    "path": "engines/scan_ocr.py",
@@ -631,13 +631,13 @@
   }
  ],
  "notes_en": [
-  "The report now shows all four angles for every file, not just the winner: 'row bands 0:1.721 90:0.410 180:1.721 270:0.410'. The two equal numbers are not a repeated variable - turning a page by 180 reverses its row projection exactly, so those pairs are equal by construction. The tie is broken by a separate signal, and that signal's numbers are printed too.",
-  "A page whose lines are settled but whose top and bottom cannot be told apart (a table with no header and no QR) is no longer left as skipped: the 180 detector answers that one question by recognition, and its word counts are written in the report. Only when it refuses too does the page stay skipped, with every number in the reason.",
-  "Fixed a silent pass: a page the engine answered with 'tried like an invoice, no certain turn' used to be counted as checked and fine. Every way of saying 'I did not decide' is now one list, and such a page is reported as undecided and named."
+  "The report says, for every file: which EXIF tag was applied to the pixels first (or that there was none), all four row-band scores, the two header weights when those decide, the applied angle and what decided.",
+  "For a file the small copy cannot decide, the report also carries the four-corner table (dark = grey < 110, a 20% window in each corner, the black-white changes per row) with the corner that scored most, and then what the 180 detector measured.",
+  "The four-corner table is printed, not used to turn a page: on his own upright pages it scores the barcode at the bottom-right above the QR at the top-left, so using it alone would turn an upright page 180 degrees. Measured on 36749941 and 37080196 - both upright, both scored BR."
  ],
  "notes_ar": [
-  "التقرير بقى بيطبع الأربع زوايا لكل ملف، مش الرابح بس: 'row bands 0:1.721 90:0.410 180:1.721 270:0.410'. الرقمين المتساويين مش متغير متكرر — لف الصفحة ١٨٠ بيعكس إسقاط صفوفها بالظبط، فالتساوي طبيعي. اللي بيحسم التساوي إشارة تانية، وأرقامها بتتطبع هي كمان.",
-  "الصفحة اللي سطورها محسومة بس فوقها وتحتها مش متفرقين (جدول من غير هيدر ولا QR) مبقتش تتساب skipped: محقق الـ١٨٠ بيجاوب على السؤال ده بالتعرف، وعدد كلماته بيتكتب في التقرير. ولو هو كمان رفض، بس ساعتها بتتسجل skipped وكل رقم في السبب.",
-  "اتصلح تعدّي صامت: الصفحة اللي المحرك بيرد عليها بـ'tried like an invoice, no certain turn' كانت بتتحسب كإنها اتفحصت وطلعت سليمة. دلوقتي كل صيغة معناها 'ما قررتش' بقت في قائمة واحدة، والصفحة دي بتتسجل غير محسومة وبتتسمى."
+  "التقرير بيقول لكل ملف: أي تاج EXIF اتطبق على البكسلات الأول (أو إنه مفيش)، والأربع درجات بتاعة صفوف النص، ووزن الهيدر لما هو اللي يحسم، والزاوية اللي اتطبقت، ومين اللي حسم.",
+  "ولو المصغّر ما قدرش يحسم، التقرير بيضيف جدول الأركان الأربعة (dark = رمادي < 110، نافذة ٢٠٪ في كل ركن، عدد التحولات الأبيض-الأسود في كل صف) والركن الأعلى، وبعده أرقام محقق الـ١٨٠.",
+  "جدول الأركان بيتطبع، ومش بيستخدم في لف الصفحة: على صفحاته المستقيمة بيدي الباركود اللي تحت يمين أعلى من الـQR اللي فوق شمال، فلو اتحكم بيه لوحده هيلف صفحة مستقيمة ١٨٠ درجة. مقاس على 36749941 و37080196 — الاتنين مستقيمين والاتنين طلعوا BR."
  ]
 }
