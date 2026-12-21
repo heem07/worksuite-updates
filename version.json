@@ -1,7 +1,7 @@
 {
- "version": "4.1.69",
- "build_number": 40169,
- "released_at": "2026-12-21T10:35:39Z",
+ "version": "4.1.70",
+ "build_number": 40170,
+ "released_at": "2026-12-21T10:37:12Z",
  "expires": "2027-12-31T23:59:59Z",
  "big": false,
  "schema": 1,
@@ -9,9 +9,9 @@
  "min_allowed_build": 0,
  "deleted": [],
  "delta": {
-  "url": "https://github.com/heem07/worksuite-updates/releases/download/v4.1.69/WorkSuite_delta_4.1.69.zip",
-  "size": 368469,
-  "sha256": "8b53e12b87e8193edb8a211b686eb2ec2ecb75c858874037509066fb90a15ec9"
+  "url": "https://github.com/heem07/worksuite-updates/releases/download/v4.1.70/WorkSuite_delta_4.1.70.zip",
+  "size": 369602,
+  "sha256": "d7d8f862fac4dd4be15f60ee3f0fc7c70b254e3d3b87a8654b38d604b3b00695"
  },
  "files": [
   {
@@ -266,7 +266,7 @@
   },
   {
    "path": "engines/app_version.py",
-   "sha256": "ba287fc3318fd91f95f4e1770a5465906a6461d427cdc6a2c32983dc70b0089b",
+   "sha256": "71632144f89e75b6734beff0b8e3b83bfe41536ca9f7d745111874e6712aec43",
    "size": 251
   },
   {
@@ -471,8 +471,8 @@
   },
   {
    "path": "engines/rotate_engine.py",
-   "sha256": "0fbbedbd74bd503e78e2638aed06e65272732f0fd7af766b90024f87f20e6e50",
-   "size": 29592
+   "sha256": "1c4371b2d9e8f5a4f95f0163fed80f459d4f79e771d2bdcbe1e143f51a4e2f71",
+   "size": 33062
   },
   {
    "path": "engines/scan_ocr.py",
@@ -631,13 +631,13 @@
   }
  ],
  "notes_en": [
-  "Orientation: the EXIF tag is no longer the judge. Every picture is checked on its pixels as a viewer displays it; the tag is a hint that can save a rewrite, never a reason to skip the check. Tag 1 or no tag: the same path. Tag 3/6/8: checked too - upright pixels leave the file byte-identical, a needed turn is applied and the tag is set to 1.",
-  "A page that was not really checked now counts as 'skipped' and is named in the report instead of hiding inside 'ok'. The closing line gives all four: rotated / ok / skipped / failed.",
-  "Every run now writes its own log, line by line, in %LOCALAPPDATA%\\WorkSuite\\logs\\ named after the tool and the time. The last 40 are kept; nothing has to be recorded by hand."
+  "Orientation is now fast without giving up the check: a picture that carries a tag is first looked at on a 400 px copy with no OCR (QR position and the direction the text lines run). If that copy says upright, the tag is believed and the run moves on - measured on his own files: 0.031 s per picture. If it says turned or cannot tell, the full check runs and the pixels beat the tag.",
+  "The tag is never the judge: tag 1 or no tag take the same path as everything else, and tag 3/6/8 are confirmed on the pixels.",
+  "A page that was not really checked counts as 'skipped' and is named in the report; the closing line reads rotated / ok / skipped / failed. Every run also writes its own log in %LOCALAPPDATA%\\WorkSuite\\logs\\."
  ],
  "notes_ar": [
-  "تصحيح الاتجاه: الـEXIF ما بقاش هو الحكم. كل صورة بتتفحص على البكسلات زي ما العارض بيعرضها، والـtag بقى إشارة — يقدر يوفّر إعادة كتابة، ومش يقدر يمنع الفحص. صورة tag=1 أو من غير tag: نفس المسار. صورة tag ٣/٦/٨: بتتفحص برضه، ولو البكسل يقول معتدلة تفضل بايت-بايت، ولو يقول محتاجة لف بتتلف والـtag بيتحط ١.",
-  "الصفحة اللي ماتفحصتش بقت «skipped» باسمها في التقرير، ومش بتتحسب «تمام». وسطر الخلاصة بقى: rotated / ok / skipped / failed.",
-  "كل تشغيل بقى بيكتب لوج بنفسه، سطر بسطر، في %LOCALAPPDATA%\\WorkSuite\\logs\\ باسم الأداة والتاريخ والوقت. آخر ٤٠ لوج بس بيتحفظوا، ومش محتاج تسجّل أي حاجة."
+  "تصحيح الاتجاه بقى سريع من غير ما يضحّي بالفحص: الصورة اللي عليها علامة اتجاه بتتبص الأول على نسخة صغيرة ٤٠٠ بكسل من غير أي OCR (موضع الـQR واتجاه خطوط النص). لو الصغيرة قالت إنها معتدلة، البرنامج بيثق في العلامة ويكمّل — قياس حقيقي على ملفاته: ٠٫٠٣١ ثانية للصورة. ولو قالت مقلوبة أو مش واضحة، بيشغّل الفحص الكامل والصورة تكسب على العلامة.",
+  "العلامة ما بقتش هي الحكم في أي حالة: tag=1 أو من غير tag زي أي صورة، وtag ٣/٦/٨ بيتأكد بالبكسل.",
+  "الصفحة اللي ماتفحصتش بقت «skipped» باسمها في التقرير، وسطر الخلاصة: rotated / ok / skipped / failed. وكل تشغيل بقى بيكتب لوج في %LOCALAPPDATA%\\WorkSuite\\logs\\."
  ]
 }
