@@ -1,7 +1,7 @@
 {
- "version": "4.1.85",
- "build_number": 40185,
- "released_at": "2026-12-21T13:15:00Z",
+ "version": "4.1.86",
+ "build_number": 40186,
+ "released_at": "2026-12-21T13:25:00Z",
  "expires": "2027-12-31T23:59:59Z",
  "big": false,
  "schema": 1,
@@ -9,9 +9,9 @@
  "min_allowed_build": 0,
  "deleted": [],
  "delta": {
-  "url": "https://github.com/heem07/worksuite-updates/releases/download/v4.1.85/WorkSuite_delta_4.1.85.zip",
-  "size": 383139,
-  "sha256": "40fb9085a8e97f1fc95beea5e3b0d3b1dfcb944e4999fa8028218f74bdd371d9"
+  "url": "https://github.com/heem07/worksuite-updates/releases/download/v4.1.86/WorkSuite_delta_4.1.86.zip",
+  "size": 384266,
+  "sha256": "4b518e8f038f4e317e7b932a129bfa72495d98de8b949d58f08cd414fe6ba198"
  },
  "files": [
   {
@@ -266,7 +266,7 @@
   },
   {
    "path": "engines/app_version.py",
-   "sha256": "61d18d0cfa77f688a6b2d5eb3f1dbd8e6eba3e06283c2699efc595d8d86afd44",
+   "sha256": "abb5c94ef7232d84b562035a31e48dd41ec64c125aae1f927c9537662c9132fc",
    "size": 103
   },
   {
@@ -476,8 +476,8 @@
   },
   {
    "path": "engines/rotate_engine.py",
-   "sha256": "5b03add5258c33266ea4b8c7fd17e5eb846dfd27c23998a2b45bfde2e10c2c2b",
-   "size": 73909
+   "sha256": "1b91b4d878766ac6dba06311f7d1d93944266d39da4cd3c923c1594cc2aa5b6d",
+   "size": 77799
   },
   {
    "path": "engines/scan_ocr.py",
@@ -636,17 +636,17 @@
   }
  ],
  "notes_en": [
-  "A file whose stored pixels are clearly on their side now stops after four row-band readings on the raw 400 px copy: the tag is the honest one, there is nothing to decide, and the file is left byte-identical. On such a file that is 22 ms instead of 210 ms.",
-  "That short cut can only ever leave the file alone. It never turns a pixel and never touches a tag, so the worst case is the same as before: if the bands are ambiguous or close, the full check runs exactly as it did.",
-  "Measured on his own files: the five honest-tag files 22 ms each (was 210 ms); the four lying-tag files 125 ms each (was 102 ms, the 20 ms difference is the short cut being tried and not firing); the 17-page set 0.148 s per picture, down from 0.194.",
-  "The margin that decides it is the same 25% used for the row bands everywhere else, and it was not touched: the closest honest-tag file sits at a factor of 2.6, the closest lying-tag file at 2.7 the other way.",
-  "Nothing else changed: 17-page set - 10 corrected, 7 left byte-identical, 0 undecided, 0 wrongly turned; rotation test 51 cases - 35 upright, 16 left alone, 0 turned the wrong way; second run writes nothing."
+  "The corner QR can no longer overrule the footer box or the text strips. It decides only when neither of them contradicts it: silence is not a vote, but an explicit disagreement means the page is left alone and named. Both of them firing and agreeing still decides on its own, and so does one of them alone when the QR says nothing.",
+  "A decoded QR now has to be a UPA invoice payload - the small JSON object the permit's QR actually carries, an id and a long signature - and it has to sit in one of the form's four corners: top-left or top-right means upright, bottom-left or bottom-right means 180. A code that decodes anywhere else is not decided, and the log asks whether the form has changed rather than turning the page on a rule that no longer fits.",
+  "The check costs 2 microseconds per code. It is not what made this build slower: the order did, because the footer and the strips now have to be measured before the QR is allowed to answer.",
+  "The summary now counts files left on the tag's word as their own number, separate from ok, and every run states in plain words which way the tag check ran - checked first, or left alone for speed with the switch off.",
+  "Measured: 17-page set - 10 corrected, 7 left byte-identical (5 of them on the tag's word), 0 undecided, 0 wrongly turned; rotation test 51 cases - 35 upright, 16 left alone, 0 wrong; second run writes nothing; 0.162 s per picture."
  ],
  "notes_ar": [
-  "الملف اللي بكسلاته المخزنة واضح إنها نايمة على جنبها بقى بيقف بعد أربع قراءات لشرائط الصفوف على نسخة ٤٠٠ بكسل من البكسلات المخزنة: التاج هو الصادق، ومفيش حاجة تتحسم، والملف بيتساب زي ما هو بايت. على ملف زي ده ٢٢ مللي ثانية بدل ٢١٠.",
-  "الاختصار ده عمره ما بيقدر يعمل حاجة غير إنه يسيب الملف زي ما هو. مش بيلف بكسل ومش بيلمس تاج، فأسوأ حالة زي ما كانت: لو الشرائط متقاربة أو مش واضحة، الفحص الكامل بيشتغل زي ما هو.",
-  "مقاس على ملفاته: الخمس ملفات اللي تاجها صادق ٢٢ مللي ثانية للواحد (كانوا ٢١٠)؛ الأربع اللي تاجها كداب ١٢٥ مللي ثانية للواحد (كانوا ١٠٢، والفرق ٢٠ مللي هو الاختصار بيتجرب وما بيشتغلش)؛ الـ١٧ صفحة ٠٫١٤٨ ثانية للصورة بدل ٠٫١٩٤.",
-  "الهامش اللي بيحسم ده هو نفسه ٢٥٪ المستخدم في شرائط الصفوف في كل مكان، وما اتلمسش: أقرب ملف تاجه صادق عند ٢٫٦، وأقرب ملف تاجه كداب عند ٢٫٧ في الاتجاه التاني.",
-  "مفيش حاجة تانية اتغيرت: ١٧ صفحة — ١٠ اتصلحوا، ٧ مستقيمة زي ما هم بايت، ٠ غير محسوم، ٠ غلط؛ اختبار اللف ٥١ حالة — ٣٥ مستقيم، ١٦ اتسابوا، ٠ غلط؛ التشغيل التاني ما بيكتبش حاجة."
+  "الـQR في الركن مبقتش تقدر تلغي الفوتر أو شرائط النص. بتحسم بس لما مفيش حاجة منهم تعارضها: السكوت مش صوت، لكن الخلاف الصريح معناه إن الصفحة تتساب وتتسمى. ولو الاتنين اشتعلا واتفقوا، ده بيحسم لوحده، وكذلك واحدة منهم لوحدها لما الـQR ما يقولش حاجة.",
+  "الكود اللي بيتفك بقى لازم يكون حمولة فاتورة UPA — الـJSON الصغير اللي الـQR في التصريح شايله فعلاً، رقم تعريف وتوقيع طويل — ولازم يكون في واحد من أربع أركان الفورم: فوق شمال أو فوق يمين معناها مستقيم، تحت شمال أو تحت يمين معناها ١٨٠. كود بيتفك في أي مكان تاني: الصفحة ما بتتحسمش، واللوج بيسأل هل الفورم اتغير بدل ما يلف الصفحة على قاعدة مبقتش تنطبق.",
+  "الفحص بيكلف ٢ ميكروثانية للكود. مش هو اللي بطّأ الإصدار ده: الترتيب هو اللي بطّأه، لأن الفوتر والشرائط بقوا لازم يتقاسوا قبل ما الـQR يسمح له يجاوب.",
+  "سطر النهاية بقى يعدّ الملفات اللي اتسابت على كلمة التاج كرقم لوحده، منفصل عن ok، وكل تشغيل بيقول بكلام واضح التاج اتفحص إزاي — البكسلات الأول، ولا اتساب للسرعة والمفتاح مقفول.",
+  "مقاس: ١٧ صفحة — ١٠ اتصلحوا، ٧ مستقيمة زي ما هم بايت (٥ منهم على كلمة التاج)، ٠ غير محسوم، ٠ غلط؛ اختبار اللف ٥١ حالة — ٣٥ مستقيم، ١٦ اتسابوا، ٠ غلط؛ التشغيل التاني ما بيكتبش حاجة؛ ٠٫١٦٢ ثانية للصورة."
  ]
 }
