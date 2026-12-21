@@ -1,7 +1,7 @@
 {
- "version": "4.1.78",
- "build_number": 40178,
- "released_at": "2026-12-21T12:05:00Z",
+ "version": "4.1.79",
+ "build_number": 40179,
+ "released_at": "2026-12-21T12:10:00Z",
  "expires": "2027-12-31T23:59:59Z",
  "big": false,
  "schema": 1,
@@ -9,9 +9,9 @@
  "min_allowed_build": 0,
  "deleted": [],
  "delta": {
-  "url": "https://github.com/heem07/worksuite-updates/releases/download/v4.1.78/WorkSuite_delta_4.1.78.zip",
-  "size": 377404,
-  "sha256": "265d057d5f05820b26f7e01a2eac2c46751fe31abd518bf849e0560f2a61eac0"
+  "url": "https://github.com/heem07/worksuite-updates/releases/download/v4.1.79/WorkSuite_delta_4.1.79.zip",
+  "size": 377908,
+  "sha256": "db4e21241f43ffefcc7ff10e1cecce7eea416eaf827d138c5ba245d64d389b03"
  },
  "files": [
   {
@@ -266,7 +266,7 @@
   },
   {
    "path": "engines/app_version.py",
-   "sha256": "f26b3860e6d8f6b9ebf35cd268ab56aabb7f31c807fb6e18d33b37ddc0d4f30b",
+   "sha256": "411ca29577c76fec6153674fd307d8adb44ff29cffb311fa3df8df7a52fcf879",
    "size": 103
   },
   {
@@ -476,8 +476,8 @@
   },
   {
    "path": "engines/rotate_engine.py",
-   "sha256": "1f1e4ee2525e761c5afe0a16c55af3a5303f69507121d2a82d0601199facdc10",
-   "size": 55407
+   "sha256": "0fff76a5dd6047807dce916f1fd50d11db71d81e52878672f3c286356ec8c186",
+   "size": 57011
   },
   {
    "path": "engines/scan_ocr.py",
@@ -636,13 +636,15 @@
   }
  ],
  "notes_en": [
-  "A file whose stored pixels are already upright but which carries an orientation tag is now fixed at the tag: it is set to 1 in the file itself, one byte, no pixel touched, no re-encode. Before this the program reported such a file as fine while the browser turned it and showed a page on its side.",
-  "The edit is a byte patch inside the JPEG header (engines/exif_fix.py), so the picture data stays bit-for-bit what it was.",
-  "Nothing else changed in the direction decision: the 21-rotation test is still 21 of 21, every applied angle a quarter turn."
+  "The remembered answer is keyed on the CONTENT (size + the first 64 KB, hashed) and on the decision algorithm's own version - never on a folder path. A file that was turned, edited or replaced cannot inherit its old answer, and a renamed folder gives exactly the same decisions. Measured: 11 of 11 answered from the cache after renaming the folder, and a second run on the same folder wrote nothing.",
+  "The line direction must be settled before any quarter turn: the horizontal reading and the vertical reading are compared, and a turn needs one of them 25% ahead. On his files the gap is 60-76%. Anything closer is left alone and named undecided, never turned on a guess.",
+  "The quarter turn inside a settled pair is decided by the QR (upright or upside down only, by which half of the page it sits in) and then by a cheap text measure: three strips of the text region, top against bottom. A gap of 0.15 is needed; on his upright pages the gap is 0.35-0.87.",
+  "A file that needs nothing is not written at all - not a pixel, not a header. The one exception is a file whose stored pixels are upright and whose EXIF tag turns it: the tag alone is set to 1, one byte."
  ],
  "notes_ar": [
-  "الملف اللي بكسلاته المخزنة عدلة أصلًا وعليه علامة اتجاه بقى بيتصلح من العلامة: بتتحول لـ١ جوه الملف نفسه، بايت واحد، من غير ما بكسل يتحرك ومن غير إعادة ترميز. قبل كده البرنامج كان يقول عليه سليم والمتصفح يلفه ويعرضه على جنبه.",
-  "تعديل العلامة باتش بايتات جوه هيدر الـJPEG (engines/exif_fix.py)، فبيانات الصورة زي ما هي بالظبط.",
-  "مفيش تغيير تاني في قرار الاتجاه: اختبار الـ٢١ نسخة المقلوبة لسه ٢١/٢١ وكل زاوية ربع لفة."
+  "القرار المحفوظ مفتاحه محتوى الملف (الحجم + أول ٦٤ كيلوبايت متشفّر) + رقم إصدار الخوارزمية — مش مسار الفولدر. ملف اتلف أو اتعدل أو اتبدل مستحيل يرث قراره القديم، والفولدر لو اتغير اسمه القرارات تطلع هي هي. مقاس: ١١ من ١١ اتقروا من الكاش بعد تغيير اسم الفولدر، والتشغيل التاني على نفس الفولدر ما كتبش ولا ملف.",
+  "اتجاه السطور لازم يتحسم قبل أي ربع لفة: قراية الصفحة أفقياً بتتقارن بقرايتها رأسياً، واللف محتاج واحد منهم متقدم ٢٥٪. على ملفاته الفرق ٦٠–٧٦٪. أي حاجة أقرب بتتساب زي ما هي وبتتسجل غير محسومة، مش بتتلف بتخمين.",
+  "الربع لفة جوه الاتجاه المحسوم بيحدده الـQR (مستقيم أو ١٨٠ بس، بالنص اللي هو فيه) وبعده مقياس نصي رخيص: تلات شرائط من منطقة النص، فوق ضد تحت. محتاج فرق ٠٫١٥؛ وعلى صفحاته المستقيمة الفرق ٠٫٣٥–٠٫٨٧.",
+  "الملف اللي مش محتاج حاجة مش بيتكتب خالص — لا بكسل ولا ترويسة. الاستثناء الوحيد ملف بكسلاته المخزنة عدلة وعلامة الـEXIF بتلفه: العلامة لوحدها بتتحول ١، بايت واحد."
  ]
 }
