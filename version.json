@@ -1,7 +1,7 @@
 {
- "version": "4.1.75",
- "build_number": 40175,
- "released_at": "2026-12-21T11:50:00Z",
+ "version": "4.1.76",
+ "build_number": 40176,
+ "released_at": "2026-12-21T11:55:00Z",
  "expires": "2027-12-31T23:59:59Z",
  "big": false,
  "schema": 1,
@@ -9,9 +9,9 @@
  "min_allowed_build": 0,
  "deleted": [],
  "delta": {
-  "url": "https://github.com/heem07/worksuite-updates/releases/download/v4.1.75/WorkSuite_delta_4.1.75.zip",
-  "size": 374879,
-  "sha256": "6b0c767d8d64e3775b1215aec8dac89fa6b987bae0dd18c3d802ab15d4235990"
+  "url": "https://github.com/heem07/worksuite-updates/releases/download/v4.1.76/WorkSuite_delta_4.1.76.zip",
+  "size": 375554,
+  "sha256": "1628451d491741774a7a92ab97afed22135b08c9b4a6dfdd4feb176b457c7d6a"
  },
  "files": [
   {
@@ -266,7 +266,7 @@
   },
   {
    "path": "engines/app_version.py",
-   "sha256": "a80f0c2291c7adb56107e3ae0b59336fcb05e383f616057bcc7122c47cc4c14f",
+   "sha256": "02f9c6c7ccc59e69c4e67844eaeab5e2e633c2241cb75120eef5a84082e96cf6",
    "size": 103
   },
   {
@@ -471,8 +471,8 @@
   },
   {
    "path": "engines/rotate_engine.py",
-   "sha256": "9529395ccd345be912db84321feaa5deeba3f426ea661488e5beeca3c88feab4",
-   "size": 50423
+   "sha256": "715c87c0e911c898d57498df7c5550ef774ce328356f7b16654710619f3a8e4c",
+   "size": 52823
   },
   {
    "path": "engines/scan_ocr.py",
@@ -631,13 +631,13 @@
   }
  ],
  "notes_en": [
-  "The report says, for every file: which EXIF tag was applied to the pixels first (or that there was none), all four row-band scores, the two header weights when those decide, the applied angle and what decided.",
-  "For a file the small copy cannot decide, the report also carries the four-corner table (dark = grey < 110, a 20% window in each corner, the black-white changes per row) with the corner that scored most, and then what the 180 detector measured.",
-  "The four-corner table is printed, not used to turn a page: on his own upright pages it scores the barcode at the bottom-right above the QR at the top-left, so using it alone would turn an upright page 180 degrees. Measured on 36749941 and 37080196 - both upright, both scored BR."
+  "When the two best turns are a 180 pair, the QR reader the naming stack already uses is asked first: it knows a QR from a barcode, and the corner it reports settles the turn (top-left 0, top-right 90, bottom-right 180, bottom-left 270). Its numbers go into the report.",
+  "The QR reader reads a QR on 1 of the 7 sample pages at 900 px, at 1600 px and at full resolution - the printed QRs on the others do not decode at all, so the header and then the 180 detector stay in the chain. Measured, not assumed.",
+  "Everything else is unchanged: the row bands decide, the 180 detector answers what is left, and a page nothing can decide is named as skipped."
  ],
  "notes_ar": [
-  "التقرير بيقول لكل ملف: أي تاج EXIF اتطبق على البكسلات الأول (أو إنه مفيش)، والأربع درجات بتاعة صفوف النص، ووزن الهيدر لما هو اللي يحسم، والزاوية اللي اتطبقت، ومين اللي حسم.",
-  "ولو المصغّر ما قدرش يحسم، التقرير بيضيف جدول الأركان الأربعة (dark = رمادي < 110، نافذة ٢٠٪ في كل ركن، عدد التحولات الأبيض-الأسود في كل صف) والركن الأعلى، وبعده أرقام محقق الـ١٨٠.",
-  "جدول الأركان بيتطبع، ومش بيستخدم في لف الصفحة: على صفحاته المستقيمة بيدي الباركود اللي تحت يمين أعلى من الـQR اللي فوق شمال، فلو اتحكم بيه لوحده هيلف صفحة مستقيمة ١٨٠ درجة. مقاس على 36749941 و37080196 — الاتنين مستقيمين والاتنين طلعوا BR."
+  "لما أحسن دورتين يبقوا زوج ١٨٠، بيتسأل قارئ الـQR اللي بيستخدمه النيمنج الأول: بيفرّق بين الـQR والباركود، والركن اللي بيرجّعه بيحسم اللفة (فوق شمال ٠، فوق يمين ٩٠، تحت يمين ١٨٠، تحت شمال ٢٧٠). وأرقامه بتتكتب في التقرير.",
+  "قارئ الـQR قرا QR في ملف واحد من السبعة — على ٩٠٠ بكسل وعلى ١٦٠٠ وعلى المقاس الكامل — الـQR المطبوع في الباقي مش بيتقرا خالص، فالهيدر ومحقق الـ١٨٠ بيفضلوا في السلسلة. ده مقاس مش مفترض.",
+  "الباقي زي ما هو: صفوف النص بتحسم، ومحقق الـ١٨٠ بيجاوب على اللي فاضل، والصفحة اللي مفيش حاجة تحسمها بتتسجل skipped باسمها."
  ]
 }
