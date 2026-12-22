@@ -1,6 +1,6 @@
 {
- "version": "4.1.89",
- "build_number": 40189,
+ "version": "4.1.90",
+ "build_number": 40190,
  "released_at": "2026-12-22T05:30:00Z",
  "expires": "2027-12-31T23:59:59Z",
  "big": false,
@@ -9,9 +9,9 @@
  "min_allowed_build": 0,
  "deleted": [],
  "delta": {
-  "url": "https://github.com/heem07/worksuite-updates/releases/download/v4.1.89/WorkSuite_delta_4.1.89.zip",
-  "size": 386063,
-  "sha256": "349ea2922e68ef047873abe68d205881b3570b231981a5fa9954232aca73d986"
+  "url": "https://github.com/heem07/worksuite-updates/releases/download/v4.1.90/WorkSuite_delta_4.1.90.zip",
+  "size": 386440,
+  "sha256": "755af3c4ac287682cf011243c111294f84ad6291ebd825778e748f370e66b395"
  },
  "files": [
   {
@@ -266,7 +266,7 @@
   },
   {
    "path": "engines/app_version.py",
-   "sha256": "b5cbaaa0f3f7f8bab608134444c82be7290e348a49d045c491d0fb66d3d080ab",
+   "sha256": "7057227d61ebc305c4a3166a81b6dde1749a8d7e68fff233e9e422429bcd932e",
    "size": 103
   },
   {
@@ -306,8 +306,8 @@
   },
   {
    "path": "engines/deliverynote_engine.py",
-   "sha256": "a7b8fd37aeaeb5f04e88091d67c1a1d6356277202b3450c07a5c9c53d2c0f38f",
-   "size": 72905
+   "sha256": "21664e1ca1a9747283d1d10864df4da860c78dd0041e61d77cfafa07451d713c",
+   "size": 73808
   },
   {
    "path": "engines/dn_codes.py",
@@ -636,15 +636,15 @@
   }
  ],
  "notes_en": [
-  "The time limit in a batch now starts at 0, which means no limit. His last batch of three files took 159 seconds because one of them was 101 pages: any limit below that cuts a big file in the middle, and he does not want that risk. Both boxes stay on the screen and stay editable - type a number and the limit comes back exactly as before. A saved 60 / 5 from the old default is moved to 0 once, and the log says so; a number he typed himself is never touched.",
-  "The update self-test now checks that the downloaded package carries the version it claims. 4.1.87 installed correctly and still called itself 4.1.86, so the strip never moved and Update kept offering the same build; a package that disagrees with its own manifest is now refused before anything is switched, and the window says so.",
-  "It also carries the 4.1.87 change in full: the run's closing line counts files instead of a mixture of files and PDF pages, and it prints its own total so a miscount cannot pass quietly.",
-  "Nothing about accuracy, page count or OCR changed."
+  "Two speed-ups in the Delivery Notes tab, both of them removing repeated work only. Nothing about accuracy, thresholds, the number of readings or the OCR changed.",
+  "One Tesseract engine is now held open in each worker process for the whole run, instead of starting a fresh one for every plain-text call. The word-box read (the beneficiary column) keeps the command line it uses today, so that path is untouched. If the library is not available on the machine nothing is replaced at all, the run says so in one line, and every call behaves exactly as before.",
+  "A PDF page is now opened once and every question about it - size, rotation, words, render - is asked of that one open, instead of opening and closing the document four times for one page.",
+  "Proved on real files before it was built: 3 pictures and a 2-page PDF, run on the old version and the new one with identical inputs. Every value in the table is identical - 36 of 36 cells on the pictures, 27 of 27 on the PDF, zero differences - and the same cells are flagged for review. In this sandbox the 3 pictures went from 60.6 s to 30.3 s and the PDF from 35.7 s to 18.3 s; his machine is a different speed, so treat those as the shape of the gain, not his number."
  ],
  "notes_ar": [
-  "الحد الزمني في الدفعة بقى يبدأ من ٠ = بدون حد. آخر دفعة عنده كانت ٣ ملفات في ١٥٩ ثانية لأن واحد منهم ١٠١ صفحة: أي حد أقل من كده بيقطع الملف الكبير في النص، وهو مش عايز المخاطرة دي. الخانتين فضلوا على الشاشة وفضلوا متغيرين — اكتب رقم والحد يرجع زي الأول بالظبط. القيمة المحفوظة ٦٠ / ٥ من الافتراضي القديم بتتحول لـ٠ مرة واحدة واللوج بيقول كده؛ وأي رقم كتبه بنفسه ما بيتلمسش.",
-  "الفحص الذاتي للتحديث بقى يتأكد إن الحزمة اللي اتنزّلت شايلة الإصدار اللي بتقول عليه. 4.1.87 اتركب صح وفضل يقول عن نفسه 4.1.86، فالشريط ما اتحركش والتحديث فضل يعرض نفس الإصدار؛ الحزمة اللي تخالف المانيفست بتاعها بترفض قبل أي تبديل، والنافذة بتقول كده.",
-  "وشايل تغيير 4.1.87 كامل: سطر نهاية التشغيل بيعدّ ملفات بدل خليط من ملفات وصفحات PDF، وبيطبع مجموعه بنفسه فخطأ العدّ ما يعدّيش ساكت.",
-  "ومفيش أي تغيير في الدقة ولا عدد الصفحات ولا الـOCR."
+  "تسريعين في تاب أذونات التسليم، الاتنين شيل شغل مكرر بس. مفيش أي تغيير في الدقة ولا العتبات ولا عدد القراءات ولا الـOCR.",
+  "محرك Tesseract بقى مفتوح مرة واحدة في كل عملية شغل طول التشغيلة، بدل ما يبدأ محرك جديد مع كل نداء نص عادي. قراءة صناديق الكلمات (عمود الجهة المستفيدة) فضلت على سطر الأوامر زي ما هي، فالمسار ده ما اتلمسش. ولو المكتبة مش موجودة على الجهاز، مفيش حاجة بتتبدل أصلًا، والتشغيلة بتقول كده في سطر واحد، وكل نداء بيتصرف زي الأول بالظبط.",
+  "صفحة الـPDF بقت تتفتح مرة واحدة، وكل سؤال عنها — المقاس والدوران والكلمات والرندر — بيتسأل من الفتحة الواحدة دي، بدل ما المستند يتفتح ويتقفل أربع مرات للصفحة الواحدة.",
+  "اتأكد على ملفات حقيقية قبل البناء: ٣ صور وPDF صفحتين، اتشغلوا على الإصدار القديم والجديد بنفس المدخلات. كل قيمة في الجدول زي ما هي — ٣٦ من ٣٦ خانة في الصور، و٢٧ من ٢٧ في الـPDF، صفر اختلاف — ونفس الخانات متوسمة للمراجعة. في الساندبوكس الـ٣ صور نزلوا من ٦٠٫٦ ثانية لـ٣٠٫٣، والـPDF من ٣٥٫٧ لـ١٨٫٣؛ جهازه سرعته مختلفة، فخدها كشكل المكسب مش كرقمه."
  ]
 }
