@@ -1,6 +1,6 @@
 {
- "version": "4.1.87",
- "build_number": 40187,
+ "version": "4.1.88",
+ "build_number": 40188,
  "released_at": "2026-12-22T05:30:00Z",
  "expires": "2027-12-31T23:59:59Z",
  "big": false,
@@ -9,9 +9,9 @@
  "min_allowed_build": 0,
  "deleted": [],
  "delta": {
-  "url": "https://github.com/heem07/worksuite-updates/releases/download/v4.1.87/WorkSuite_delta_4.1.87.zip",
+  "url": "https://github.com/heem07/worksuite-updates/releases/download/v4.1.88/WorkSuite_delta_4.1.88.zip",
   "size": 385044,
-  "sha256": "d77d8378f46f942185832e95ead7dd90c52f7c8ef8e946833788a32323ea606d"
+  "sha256": "b28ee55d065d8e86a80f8ea2a73b200bc7ffb03e0ec9d7d228bd5c62aa7b3503"
  },
  "files": [
   {
@@ -266,7 +266,7 @@
   },
   {
    "path": "engines/app_version.py",
-   "sha256": "abb5c94ef7232d84b562035a31e48dd41ec64c125aae1f927c9537662c9132fc",
+   "sha256": "962745e2a0a4d44d3427388dbca72ca34ebf04d1adf1c6ff31f8adefe140c4e2",
    "size": 103
   },
   {
@@ -636,17 +636,11 @@
   }
  ],
  "notes_en": [
-  "The run's closing line now counts files, not a mixture of files and PDF pages. Before this, a five-page PDF was counted five times in the same bucket as a single picture, and a picture the full check could not decide was counted twice - once as needing the full check and once as not decided. On his archive run that line read 111,413 against 108,282 files.",
-  "The line now prints its own total and says whether that total is the number of files the run walked, so a miscount can never pass quietly again: 6,537 + 2,343 + 429 + 5 + 102,099 = 111,413 became a line that must equal the file count or say how far off it is.",
-  "No direction decision changed. Measured on the same 21 pictures before and after: every file byte-identical, every verdict identical, 10 rotated, 4 tag fixed, 5 left on the tag's word, 2 ok. The 51-case rotation test: 35 correct, 0 wrong turns, 16 left alone - the same as 4.1.86.",
-  "The counter is moved, not the judgement: a file is counted in exactly one bucket, and the stage of a PDF is the furthest stage any of its pages needed.",
-  "No speed cost: the counting happens after the run, from counters, not in the per-file path."
+  "This build exists because 4.1.87 installed correctly and then went on calling itself 4.1.86: the package carried engines/app_version.py unchanged, so the version strip never moved and Update kept offering the same build. The version number inside the package is now checked against the version being published before anything is signed, and the build refuses to go out if the two differ.",
+  "It carries the 4.1.87 change in full: the run's closing line counts files instead of a mixture of files and PDF pages, and it prints its own total so a miscount cannot pass quietly. No direction decision changed."
  ],
  "notes_ar": [
-  "سطر نهاية التشغيل بقى بيعدّ ملفات، مش خليط من ملفات وصفحات PDF. قبل كده، ملف PDF فيه ٥ صفحات كان بيتعدّ ٥ مرات في نفس البَكِت اللي الصورة بتتعدّ فيه مرة واحدة، والصورة اللي الفحص الكامل ما حسمهاش كانت بتتعدّ مرتين — مرة «احتاجت الفحص الكامل» ومرة «مش محسومة». في تشغيل الأرشيف بتاعه السطر ده طلع ١١١٬٤١٣ مقابل ١٠٨٬٢٨٢ ملف.",
-  "السطر بقى بيطبع مجموعه بنفسه وبيقول هل المجموع ده هو عدد الملفات اللي التشغيل مشي عليها، فمش ممكن خطأ عدّ يعدّي ساكت تاني: ٦٬٥٣٧ + ٢٬٣٤٣ + ٤٢٩ + ٥ + ١٠٢٬٠٩٩ = ١١١٬٤١٣ بقى سطر لازم يساوي عدد الملفات أو يقول الفرق بكام.",
-  "مفيش أي قرار اتجاه اتغير. مقاس على نفس ٢١ صورة قبل وبعد: كل ملف بايت-بايت زي ما هو، وكل حكم زي ما هو — ١٠ اتلفوا، ٤ تاج اتصلح، ٥ اتسابوا على كلمة التاج، ٢ سليمين. واختبار اللف ٥١ حالة: ٣٥ صح، ٠ لفّة غلط، ١٦ اتسابوا — نفس 4.1.86.",
-  "العداد اتنقل، مش الحكم: كل ملف بيتعدّ في بَكِت واحد بالظبط، ومرحلة ملف الـPDF هي أبعد مرحلة وصلتلها أي صفحة فيه.",
-  "مفيش أي ثمن على السرعة: العدّ بيحصل بعد التشغيلة من العدادات، مش في مسار الملفات."
+  "الإصدار ده موجود لأن 4.1.87 اتركب صح وبعدها فضل بيقول عن نفسه 4.1.86: الحزمة كانت شايلة engines/app_version.py زي ما هو، فالشريط ما اتحركش، والتحديث فضل بيعرض نفس الإصدار. رقم النسخة جوه الحزمة بقى بيتطابق مع الرقم اللي بيتنشر قبل أي توقيع، والبناء بيرفض يطلع لو الاتنين مختلفين.",
+  "وشايل تغيير 4.1.87 كامل: سطر نهاية التشغيل بيعدّ ملفات بدل خليط من ملفات وصفحات PDF، وبيطبع مجموعه بنفسه فخطأ العدّ ما يعدّيش ساكت. ومفيش أي قرار اتجاه اتغير."
  ]
 }
