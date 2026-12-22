@@ -1,6 +1,6 @@
 {
- "version": "4.1.88",
- "build_number": 40188,
+ "version": "4.1.89",
+ "build_number": 40189,
  "released_at": "2026-12-22T05:30:00Z",
  "expires": "2027-12-31T23:59:59Z",
  "big": false,
@@ -9,9 +9,9 @@
  "min_allowed_build": 0,
  "deleted": [],
  "delta": {
-  "url": "https://github.com/heem07/worksuite-updates/releases/download/v4.1.88/WorkSuite_delta_4.1.88.zip",
-  "size": 385044,
-  "sha256": "b28ee55d065d8e86a80f8ea2a73b200bc7ffb03e0ec9d7d228bd5c62aa7b3503"
+  "url": "https://github.com/heem07/worksuite-updates/releases/download/v4.1.89/WorkSuite_delta_4.1.89.zip",
+  "size": 386063,
+  "sha256": "349ea2922e68ef047873abe68d205881b3570b231981a5fa9954232aca73d986"
  },
  "files": [
   {
@@ -96,8 +96,8 @@
   },
   {
    "path": "core/flat_update.py",
-   "sha256": "a68ee08ac61d120484d8d11fd574a4e9442aa748af8387b8e144a5c8ef1ba7b0",
-   "size": 19489
+   "sha256": "6eb7bedd1fe41e6f4c07e60c74941757cab1a4396960ec07248438762c78c9c9",
+   "size": 20514
   },
   {
    "path": "core/friendly.py",
@@ -266,7 +266,7 @@
   },
   {
    "path": "engines/app_version.py",
-   "sha256": "962745e2a0a4d44d3427388dbca72ca34ebf04d1adf1c6ff31f8adefe140c4e2",
+   "sha256": "b5cbaaa0f3f7f8bab608134444c82be7290e348a49d045c491d0fb66d3d080ab",
    "size": 103
   },
   {
@@ -606,8 +606,8 @@
   },
   {
    "path": "ui/tools.py",
-   "sha256": "6a6a26688187afea336a837700fde382fc126fcd91cfbfd5decf524a3052c04d",
-   "size": 84319
+   "sha256": "a56763d7996b78d306796d1987f23b1f878504c69dd611de3a77f7c329dc3e43",
+   "size": 84677
   },
   {
    "path": "ui/unread_export_dialog.py",
@@ -626,8 +626,8 @@
   },
   {
    "path": "ui/widgets.py",
-   "sha256": "ae204e66706c65637f7b49a45a14013bb213654220680572a006f18aa46337f1",
-   "size": 70697
+   "sha256": "249d997817b8296267f282b07d846f2899b3edee3e0cd43f821a76f1447a7476",
+   "size": 72226
   },
   {
    "path": "update_config.json",
@@ -636,11 +636,15 @@
   }
  ],
  "notes_en": [
-  "This build exists because 4.1.87 installed correctly and then went on calling itself 4.1.86: the package carried engines/app_version.py unchanged, so the version strip never moved and Update kept offering the same build. The version number inside the package is now checked against the version being published before anything is signed, and the build refuses to go out if the two differ.",
-  "It carries the 4.1.87 change in full: the run's closing line counts files instead of a mixture of files and PDF pages, and it prints its own total so a miscount cannot pass quietly. No direction decision changed."
+  "The time limit in a batch now starts at 0, which means no limit. His last batch of three files took 159 seconds because one of them was 101 pages: any limit below that cuts a big file in the middle, and he does not want that risk. Both boxes stay on the screen and stay editable - type a number and the limit comes back exactly as before. A saved 60 / 5 from the old default is moved to 0 once, and the log says so; a number he typed himself is never touched.",
+  "The update self-test now checks that the downloaded package carries the version it claims. 4.1.87 installed correctly and still called itself 4.1.86, so the strip never moved and Update kept offering the same build; a package that disagrees with its own manifest is now refused before anything is switched, and the window says so.",
+  "It also carries the 4.1.87 change in full: the run's closing line counts files instead of a mixture of files and PDF pages, and it prints its own total so a miscount cannot pass quietly.",
+  "Nothing about accuracy, page count or OCR changed."
  ],
  "notes_ar": [
-  "الإصدار ده موجود لأن 4.1.87 اتركب صح وبعدها فضل بيقول عن نفسه 4.1.86: الحزمة كانت شايلة engines/app_version.py زي ما هو، فالشريط ما اتحركش، والتحديث فضل بيعرض نفس الإصدار. رقم النسخة جوه الحزمة بقى بيتطابق مع الرقم اللي بيتنشر قبل أي توقيع، والبناء بيرفض يطلع لو الاتنين مختلفين.",
-  "وشايل تغيير 4.1.87 كامل: سطر نهاية التشغيل بيعدّ ملفات بدل خليط من ملفات وصفحات PDF، وبيطبع مجموعه بنفسه فخطأ العدّ ما يعدّيش ساكت. ومفيش أي قرار اتجاه اتغير."
+  "الحد الزمني في الدفعة بقى يبدأ من ٠ = بدون حد. آخر دفعة عنده كانت ٣ ملفات في ١٥٩ ثانية لأن واحد منهم ١٠١ صفحة: أي حد أقل من كده بيقطع الملف الكبير في النص، وهو مش عايز المخاطرة دي. الخانتين فضلوا على الشاشة وفضلوا متغيرين — اكتب رقم والحد يرجع زي الأول بالظبط. القيمة المحفوظة ٦٠ / ٥ من الافتراضي القديم بتتحول لـ٠ مرة واحدة واللوج بيقول كده؛ وأي رقم كتبه بنفسه ما بيتلمسش.",
+  "الفحص الذاتي للتحديث بقى يتأكد إن الحزمة اللي اتنزّلت شايلة الإصدار اللي بتقول عليه. 4.1.87 اتركب صح وفضل يقول عن نفسه 4.1.86، فالشريط ما اتحركش والتحديث فضل يعرض نفس الإصدار؛ الحزمة اللي تخالف المانيفست بتاعها بترفض قبل أي تبديل، والنافذة بتقول كده.",
+  "وشايل تغيير 4.1.87 كامل: سطر نهاية التشغيل بيعدّ ملفات بدل خليط من ملفات وصفحات PDF، وبيطبع مجموعه بنفسه فخطأ العدّ ما يعدّيش ساكت.",
+  "ومفيش أي تغيير في الدقة ولا عدد الصفحات ولا الـOCR."
  ]
 }
