@@ -1,7 +1,7 @@
 {
  "version": "4.1.95",
  "build_number": 40195,
- "released_at": "2026-12-24T08:17:37Z",
+ "released_at": "2026-12-24T08:30:48Z",
  "expires": "2027-12-31T23:59:59Z",
  "big": false,
  "schema": 1,
@@ -9,9 +9,9 @@
  "min_allowed_build": 0,
  "deleted": [],
  "delta": {
-  "url": "https://github.com/heem07/worksuite-updates/releases/download/v4.1.95/WorkSuite_patch_4.1.95.zip",
-  "size": 48698,
-  "sha256": "9e3a8abf48319c04be244da75b9e3336b1b3dede9bc8a3b033236d7449773f7b"
+  "url": "https://github.com/heem07/worksuite-updates/releases/download/v4.1.95/WorkSuite_delta_4.1.95.zip",
+  "size": 46935,
+  "sha256": "c744d2c9dee485507ddbf8673a2581d3efead74f909a375bf34a8aef8261b0c6"
  },
  "files": [
   {
@@ -231,7 +231,7 @@
   },
   {
    "path": "core/updater.py",
-   "sha256": "5475dae43bc2f4ee513f2b8dd7de9e7ed985358b273249945a17fe672800bdd2",
+   "sha256": "2cbe42cf7db44afc0dea657b4b688ca51bdcaa002baf9678b230f12734d620e5",
    "size": 26786
   },
   {
