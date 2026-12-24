@@ -1,7 +1,7 @@
 {
- "version": "4.1.90",
- "build_number": 40190,
- "released_at": "2026-12-22T05:30:00Z",
+ "version": "4.1.95",
+ "build_number": 40195,
+ "released_at": "2026-12-24T08:17:37Z",
  "expires": "2027-12-31T23:59:59Z",
  "big": false,
  "schema": 1,
@@ -9,9 +9,9 @@
  "min_allowed_build": 0,
  "deleted": [],
  "delta": {
-  "url": "https://github.com/heem07/worksuite-updates/releases/download/v4.1.90/WorkSuite_delta_4.1.90.zip",
-  "size": 386440,
-  "sha256": "755af3c4ac287682cf011243c111294f84ad6291ebd825778e748f370e66b395"
+  "url": "https://github.com/heem07/worksuite-updates/releases/download/v4.1.95/WorkSuite_patch_4.1.95.zip",
+  "size": 48698,
+  "sha256": "9e3a8abf48319c04be244da75b9e3336b1b3dede9bc8a3b033236d7449773f7b"
  },
  "files": [
   {
@@ -171,8 +171,8 @@
   },
   {
    "path": "core/pagetiming.py",
-   "sha256": "84d9ab036772b7d516c4200a0989cc847c26a9aefc47e112870847b305e69923",
-   "size": 15492
+   "sha256": "db270e3bd073d06dd12a9905ab738ccc46e107f7ab697f3889fe8461cc6e9137",
+   "size": 18393
   },
   {
    "path": "core/pdfservice.py",
@@ -266,7 +266,7 @@
   },
   {
    "path": "engines/app_version.py",
-   "sha256": "7057227d61ebc305c4a3166a81b6dde1749a8d7e68fff233e9e422429bcd932e",
+   "sha256": "ec4622137aa76d774b8708c794861226363f98c6b7f60f4bef4afe81d9b44326",
    "size": 103
   },
   {
@@ -286,8 +286,8 @@
   },
   {
    "path": "engines/batch_engine.py",
-   "sha256": "cf08cfa3ea9839f08c7697ae4d411544fdfb32fd1800e7bfb97e2ee9730a2ee4",
-   "size": 16450
+   "sha256": "5a0176d63bdbdf5e3194648af444cb3cfbf00334403277ff12f6070eba1647d8",
+   "size": 16945
   },
   {
    "path": "engines/beneficiaries.txt",
@@ -406,8 +406,8 @@
   },
   {
    "path": "engines/pdfx_engine.py",
-   "sha256": "6b7f3c3109ec641d01908aa4ff180e8e97de646f91076e8a9dcb77d24a8129c8",
-   "size": 27277
+   "sha256": "d3d104035f7f8519e24f4b0360e5cbdaa2b48e2a6902777a2fae4db94bd22c38",
+   "size": 36848
   },
   {
    "path": "engines/pdfx_extract.py",
@@ -506,8 +506,8 @@
   },
   {
    "path": "engines/tess_session.py",
-   "sha256": "a9d1d19b697d15f0473e6edd3aec4b958216590153cd9520c1f652af9dc497b6",
-   "size": 13373
+   "sha256": "112a204dff9ccbf0e0886171c5de3c302cf9690ae6d3eb483005d7815c9bf905",
+   "size": 13977
   },
   {
    "path": "engines/unread_export.py",
@@ -606,8 +606,8 @@
   },
   {
    "path": "ui/tools.py",
-   "sha256": "a56763d7996b78d306796d1987f23b1f878504c69dd611de3a77f7c329dc3e43",
-   "size": 84677
+   "sha256": "1cd1aa31fcb6118e4777276ba5a8609997e638a54216ab1409ff5fa0098665f5",
+   "size": 84967
   },
   {
    "path": "ui/unread_export_dialog.py",
@@ -626,8 +626,8 @@
   },
   {
    "path": "ui/widgets.py",
-   "sha256": "249d997817b8296267f282b07d846f2899b3edee3e0cd43f821a76f1447a7476",
-   "size": 72226
+   "sha256": "29226b2739225ca81aef2ccada329d113e69cb12398894815fab0f4ebf5829b0",
+   "size": 76379
   },
   {
    "path": "update_config.json",
@@ -636,15 +636,13 @@
   }
  ],
  "notes_en": [
-  "Two speed-ups in the Delivery Notes tab, both of them removing repeated work only. Nothing about accuracy, thresholds, the number of readings or the OCR changed.",
-  "One Tesseract engine is now held open in each worker process for the whole run, instead of starting a fresh one for every plain-text call. The word-box read (the beneficiary column) keeps the command line it uses today, so that path is untouched. If the library is not available on the machine nothing is replaced at all, the run says so in one line, and every call behaves exactly as before.",
-  "A PDF page is now opened once and every question about it - size, rotation, words, render - is asked of that one open, instead of opening and closing the document four times for one page.",
-  "Proved on real files before it was built: 3 pictures and a 2-page PDF, run on the old version and the new one with identical inputs. Every value in the table is identical - 36 of 36 cells on the pictures, 27 of 27 on the PDF, zero differences - and the same cells are flagged for review. In this sandbox the 3 pictures went from 60.6 s to 30.3 s and the PDF from 35.7 s to 18.3 s; his machine is a different speed, so treat those as the shape of the gain, not his number."
+  "The Name & Sort tab now opens on the defaults you asked for: one invoice + attachments with no search, and direction fixing for invoices only.",
+  "The session line in the log now states what was actually checked; a failure is a [!] line and reaches the log file.",
+  "No figure and no result changed: 27,297 cells, zero differences against 4.1.90."
  ],
  "notes_ar": [
-  "تسريعين في تاب أذونات التسليم، الاتنين شيل شغل مكرر بس. مفيش أي تغيير في الدقة ولا العتبات ولا عدد القراءات ولا الـOCR.",
-  "محرك Tesseract بقى مفتوح مرة واحدة في كل عملية شغل طول التشغيلة، بدل ما يبدأ محرك جديد مع كل نداء نص عادي. قراءة صناديق الكلمات (عمود الجهة المستفيدة) فضلت على سطر الأوامر زي ما هي، فالمسار ده ما اتلمسش. ولو المكتبة مش موجودة على الجهاز، مفيش حاجة بتتبدل أصلًا، والتشغيلة بتقول كده في سطر واحد، وكل نداء بيتصرف زي الأول بالظبط.",
-  "صفحة الـPDF بقت تتفتح مرة واحدة، وكل سؤال عنها — المقاس والدوران والكلمات والرندر — بيتسأل من الفتحة الواحدة دي، بدل ما المستند يتفتح ويتقفل أربع مرات للصفحة الواحدة.",
-  "اتأكد على ملفات حقيقية قبل البناء: ٣ صور وPDF صفحتين، اتشغلوا على الإصدار القديم والجديد بنفس المدخلات. كل قيمة في الجدول زي ما هي — ٣٦ من ٣٦ خانة في الصور، و٢٧ من ٢٧ في الـPDF، صفر اختلاف — ونفس الخانات متوسمة للمراجعة. في الساندبوكس الـ٣ صور نزلوا من ٦٠٫٦ ثانية لـ٣٠٫٣، والـPDF من ٣٥٫٧ لـ١٨٫٣؛ جهازه سرعته مختلفة، فخدها كشكل المكسب مش كرقمه."
+  "الإعدادات الافتراضية في تاب Name & Sort بقت زي ما طلبت: صفحة الفاتورة الواحدة بالمرفقات بدون بحث، وتصحيح الاتجاه للفواتير فقط.",
+  "سطر «session» في اللوج بقى يقول الحقيقة اللي اتحققت، وأي فشل بيطلع بسطر [!] وبيوصل للوج.",
+  "مفيش أي تغيير في أي حساب أو نتيجة: 27,297 خلية، صفر فروق مقابل 4.1.90."
  ]
 }
