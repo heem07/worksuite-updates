@@ -1,7 +1,7 @@
 {
- "version": "4.1.95",
- "build_number": 40195,
- "released_at": "2026-12-24T08:30:48Z",
+ "version": "4.1.96",
+ "build_number": 40196,
+ "released_at": "2026-12-24T10:30:00Z",
  "expires": "2027-12-31T23:59:59Z",
  "big": false,
  "schema": 1,
@@ -9,9 +9,9 @@
  "min_allowed_build": 0,
  "deleted": [],
  "delta": {
-  "url": "https://github.com/heem07/worksuite-updates/releases/download/v4.1.95/WorkSuite_delta_4.1.95.zip",
-  "size": 46935,
-  "sha256": "c744d2c9dee485507ddbf8673a2581d3efead74f909a375bf34a8aef8261b0c6"
+  "url": "https://github.com/heem07/worksuite-updates/releases/download/v4.1.96/WorkSuite_delta_4.1.96.zip",
+  "size": 62413,
+  "sha256": "cf3b2438bd09edc27d9e9b57532eb0a37501cc807f18be6da69f55e411fce11b"
  },
  "files": [
   {
@@ -36,8 +36,8 @@
   },
   {
    "path": "app.py",
-   "sha256": "5c6b05fa54a79c95df802de1998d5bb5829a0b6cf990cdb7f81f04784f97bcf6",
-   "size": 3012
+   "sha256": "75790571188dc17ec2c1f560f4a8601574088c5865d44217118ca6e2bb17b9ba",
+   "size": 5371
   },
   {
    "path": "core/__init__.py",
@@ -96,8 +96,8 @@
   },
   {
    "path": "core/flat_update.py",
-   "sha256": "6eb7bedd1fe41e6f4c07e60c74941757cab1a4396960ec07248438762c78c9c9",
-   "size": 20514
+   "sha256": "56d8eac88aa25873af59695f3953aa10de737472c83fb84a029e98d4c0ff6ca5",
+   "size": 21432
   },
   {
    "path": "core/friendly.py",
@@ -116,8 +116,8 @@
   },
   {
    "path": "core/isolated.py",
-   "sha256": "55ed0772c89c697fce9c44a962d156fe37b104b23a6fa5c1b9df3a40258e5db7",
-   "size": 9896
+   "sha256": "518a67e0cfe3dda9b7698a64c381e5d43446295f19223a896d0848cb03d1c23c",
+   "size": 10257
   },
   {
    "path": "core/jobqueue.py",
@@ -216,8 +216,8 @@
   },
   {
    "path": "core/settings.py",
-   "sha256": "3672ea461867c4421aba6bcc037b474141e8bf1d7218daef66e977c2034d3a20",
-   "size": 3721
+   "sha256": "3588d0fe6ed7600cc787cae1c52885e48e4d37016a291a93df38823dd61020a2",
+   "size": 4426
   },
   {
    "path": "core/templates.py",
@@ -266,7 +266,7 @@
   },
   {
    "path": "engines/app_version.py",
-   "sha256": "ec4622137aa76d774b8708c794861226363f98c6b7f60f4bef4afe81d9b44326",
+   "sha256": "00f39a4b076193fa378e6735b0e445f15093789a24e8a2ef242c99b1ac745d8c",
    "size": 103
   },
   {
@@ -526,8 +526,8 @@
   },
   {
    "path": "launcher/boot.py",
-   "sha256": "4d9841f903981bdfd87ceb232d0fd3625d5faf42639f0be84c8260f27056748c",
-   "size": 9443
+   "sha256": "db50434b3967c3f9e2779c04857f9b13f2fa7f3018f8339b6007a4ae13e06bf3",
+   "size": 10146
   },
   {
    "path": "requirements.txt",
@@ -561,8 +561,8 @@
   },
   {
    "path": "ui/main_window.py",
-   "sha256": "b2b3fad2af2cf60d52d18ed3d61dc75a8d790bf888b306bb04e5befbbafa26e4",
-   "size": 27885
+   "sha256": "0fba14dd1ded4c490c2983d346e5b6ce801f4a4038e60447b61a787abb6067e3",
+   "size": 28810
   },
   {
    "path": "ui/queue_view.py",
@@ -616,8 +616,8 @@
   },
   {
    "path": "ui/update_dialog.py",
-   "sha256": "eb42806aa200b247d0b437a35843eeb07d89966b7ff629c77b54c572fd00cc95",
-   "size": 39013
+   "sha256": "4101f07e63c9e6fff3139409cfd54be461a17b3583eb3f564c2ceb8a437751af",
+   "size": 39644
   },
   {
    "path": "ui/wheelfilter.py",
@@ -626,8 +626,8 @@
   },
   {
    "path": "ui/widgets.py",
-   "sha256": "29226b2739225ca81aef2ccada329d113e69cb12398894815fab0f4ebf5829b0",
-   "size": 76379
+   "sha256": "260510ce3bb534a3e4d3e23dc14309698598f699a10af5e58ed1a15fbff17035",
+   "size": 78337
   },
   {
    "path": "update_config.json",
@@ -635,14 +635,10 @@
    "size": 87
   }
  ],
- "notes_en": [
-  "The Name & Sort tab now opens on the defaults you asked for: one invoice + attachments with no search, and direction fixing for invoices only.",
-  "The session line in the log now states what was actually checked; a failure is a [!] line and reaches the log file.",
-  "No figure and no result changed: 27,297 cells, zero differences against 4.1.90."
- ],
  "notes_ar": [
-  "الإعدادات الافتراضية في تاب Name & Sort بقت زي ما طلبت: صفحة الفاتورة الواحدة بالمرفقات بدون بحث، وتصحيح الاتجاه للفواتير فقط.",
-  "سطر «session» في اللوج بقى يقول الحقيقة اللي اتحققت، وأي فشل بيطلع بسطر [!] وبيوصل للوج.",
-  "مفيش أي تغيير في أي حساب أو نتيجة: 27,297 خلية، صفر فروق مقابل 4.1.90."
+  "4.1.96"
+ ],
+ "notes_en": [
+  "4.1.96"
  ]
 }
