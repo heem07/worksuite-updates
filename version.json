@@ -1,7 +1,7 @@
 {
- "version": "4.1.96",
- "build_number": 40196,
- "released_at": "2026-12-24T10:30:00Z",
+ "version": "4.1.97",
+ "build_number": 40197,
+ "released_at": "2026-12-25T20:30:00Z",
  "expires": "2027-12-31T23:59:59Z",
  "big": false,
  "schema": 1,
@@ -9,9 +9,9 @@
  "min_allowed_build": 0,
  "deleted": [],
  "delta": {
-  "url": "https://github.com/heem07/worksuite-updates/releases/download/v4.1.96/WorkSuite_delta_4.1.96.zip",
-  "size": 62413,
-  "sha256": "cf3b2438bd09edc27d9e9b57532eb0a37501cc807f18be6da69f55e411fce11b"
+  "url": "https://github.com/heem07/worksuite-updates/releases/download/v4.1.97/WorkSuite_delta_4.1.97.zip",
+  "size": 18234,
+  "sha256": "cb06b0f044ce88574dab8c000ad84a7d22cb5095ee6e487f873a35c57170da77"
  },
  "files": [
   {
@@ -266,8 +266,13 @@
   },
   {
    "path": "engines/app_version.py",
-   "sha256": "00f39a4b076193fa378e6735b0e445f15093789a24e8a2ef242c99b1ac745d8c",
+   "sha256": "47a6ec8c411019f6a38332f225cbadf801f599ae03df92b3909ea1f0a98565be",
    "size": 103
+  },
+  {
+   "path": "engines/ar_expand.py",
+   "sha256": "17e653fb1ae6b7d455b62b78451dba778cb2039bb39275b6bb5995ad030e8272",
+   "size": 11820
   },
   {
    "path": "engines/arith_checks.py",
@@ -485,9 +490,14 @@
    "size": 2631
   },
   {
+   "path": "engines/search_expand.py",
+   "sha256": "609b1480ff820c4890f25341656f58fc89534a05ebd2464331b8649637c197d1",
+   "size": 7957
+  },
+  {
    "path": "engines/searchindex_engine.py",
-   "sha256": "1f8364fd8655c6b6d3b78150a75685fb20bc7cc806c768f75eb615de537c57a1",
-   "size": 25463
+   "sha256": "9bdddc87e59794d2dc8a9c228610921d64384655ae18528a915b386794047db6",
+   "size": 29554
   },
   {
    "path": "engines/searchmake_engine.py",
@@ -503,6 +513,11 @@
    "path": "engines/status_engine.py",
    "sha256": "1090babde1c07e326fbbc412365a2697546033707f9df9dcd5dfc86d4c194c81",
    "size": 33299
+  },
+  {
+   "path": "engines/synonyms_ar.json",
+   "sha256": "05a70988b4e10ba0925c81d56e9674d4f1f0e342787156081fca50e06e163424",
+   "size": 3280
   },
   {
    "path": "engines/tess_session.py",
@@ -636,9 +651,15 @@
   }
  ],
  "notes_ar": [
-  "4.1.96"
+  "البحث بقى يلاقي حاجات أكتر.",
+  "لو مفيش نتيجة مطابقة بالظبط، البرنامج هيوريك أقرب النتايج بدل ما الشاشة تفضل فاضية.",
+  "وفي سطر بيقولك بحث كمان عن إيه.",
+  "مفيش أي حاجة تانية اتغيرت."
  ],
  "notes_en": [
-  "4.1.96"
+  "Search now finds more.",
+  "When nothing matches the exact words, the nearest results are shown instead of an empty screen.",
+  "A line tells you what else was searched for.",
+  "Nothing else changed."
  ]
 }
