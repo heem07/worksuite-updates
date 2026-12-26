@@ -1,7 +1,7 @@
 {
- "version": "4.2.0",
- "build_number": 40200,
- "released_at": "2026-12-26T09:30:00Z",
+ "version": "4.2.1",
+ "build_number": 40201,
+ "released_at": "2026-12-26T09:50:00Z",
  "expires": "2027-12-31T23:59:59Z",
  "big": false,
  "schema": 1,
@@ -9,9 +9,9 @@
  "min_allowed_build": 0,
  "deleted": [],
  "delta": {
-  "url": "https://github.com/heem07/worksuite-updates/releases/download/v4.2.0/WorkSuite_delta_4.2.0.zip",
-  "size": 20348,
-  "sha256": "94dbecb4fb3d3a468b48bb3a011868816fd4f33d9e7b8dda3dfc80c207e1c77f"
+  "url": "https://github.com/heem07/worksuite-updates/releases/download/v4.2.1/WorkSuite_delta_4.2.1.zip",
+  "size": 56126,
+  "sha256": "e5a99de95d911e8cd1490ac35078c94ba8003181002a6a73f3cc0083912c713a"
  },
  "files": [
   {
@@ -36,8 +36,8 @@
   },
   {
    "path": "app.py",
-   "sha256": "b11fb5374c73f452f11747bbb8b857abccc85e5fe4150359d0cabe85228e54c7",
-   "size": 6264
+   "sha256": "6f322a0157c17f86f4c1d9e0ab4f5eaee6f5f8a16cc22db161f177c5c2823b4f",
+   "size": 6986
   },
   {
    "path": "core/__init__.py",
@@ -271,7 +271,7 @@
   },
   {
    "path": "engines/app_version.py",
-   "sha256": "987b22414613b877889767c025e3bac8c5c5ea3043045203830606f7d679dec9",
+   "sha256": "98d7e902188915460fe2a9affa23ff24cb692ee5a3104e56ab58cdbba3e7a56c",
    "size": 102
   },
   {
@@ -581,8 +581,8 @@
   },
   {
    "path": "ui/main_window.py",
-   "sha256": "bc33f36b32ad1d96cecb63cc1116e59a29b4646306251761b1b9fba0d737323a",
-   "size": 30490
+   "sha256": "d82802610b7e83947252ac45cfcd525e231b77380c3b0595aabb58abcbeeba5b",
+   "size": 31363
   },
   {
    "path": "ui/queue_view.py",
@@ -646,8 +646,8 @@
   },
   {
    "path": "ui/widgets.py",
-   "sha256": "260510ce3bb534a3e4d3e23dc14309698598f699a10af5e58ed1a15fbff17035",
-   "size": 78337
+   "sha256": "0a838aef3b611e34846109c9a333312a99432c8e7a590d1d82f10b8628ae6a90",
+   "size": 79986
   },
   {
    "path": "update_config.json",
@@ -656,13 +656,13 @@
   }
  ],
  "notes_ar": [
-  "البحث بقى بيفهم صيغ الكلمة والمرادفات (ده اللي كان ناقص من 4.1.97).",
-  "إصلاح التحديث: لو النسخة الجديدة اتأخرت في الرد، التحديث بيفشل برسالة واضحة بدل ما يفضل واقف، وزرار «إلغاء» بقى بيوقف الاختبار فعلًا.",
-  "مفيش أي تغيير في الشغل ولا في النتائج."
+  "إصلاح: البرنامج كان ممكن ما يفتحش خالص لو فيه مجلد محفوظ على شبكة أو درايف مش موصول. الشباك بقى بيفتح الأول والمجلدات بتترجع بعده.",
+  "إصلاح: سطر التشخيص اللي بيقول ليه النسخة الجديدة ما فتحتش كان بيضيع من اللوج من 4.1.98 — بقى بيتكتب.",
+  "البحث بيفهم صيغ الكلمة والمرادفات. مفيش أي تغيير في الشغل ولا في النتائج."
  ],
  "notes_en": [
-  "Search now understands word forms and synonyms (the part that did not arrive in 4.1.97).",
-  "Update fix: a slow new version now fails with a clear message instead of hanging, and Cancel really stops the test.",
-  "Nothing else changed."
+  "Fix: the program could fail to open at all when a remembered folder sits on a network share or a missing drive. The window now opens first and the folders fill in after it.",
+  "Fix: the diagnostic line that says why a new version did not open was lost from the log since 4.1.98 - it is written now.",
+  "Search understands word forms and synonyms. Nothing else changed."
  ]
 }
