@@ -1,7 +1,7 @@
 {
- "version": "4.1.100",
- "build_number": 40100,
- "released_at": "2026-12-26T08:45:00Z",
+ "version": "4.2.0",
+ "build_number": 40200,
+ "released_at": "2026-12-26T09:30:00Z",
  "expires": "2027-12-31T23:59:59Z",
  "big": false,
  "schema": 1,
@@ -9,9 +9,9 @@
  "min_allowed_build": 0,
  "deleted": [],
  "delta": {
-  "url": "https://github.com/heem07/worksuite-updates/releases/download/v4.1.100/WorkSuite_delta_4.1.100.zip",
-  "size": 20349,
-  "sha256": "a06e9df6160671fef9c6e987389e6b50d48ef420d201b67a6a3565e75951d3a0"
+  "url": "https://github.com/heem07/worksuite-updates/releases/download/v4.2.0/WorkSuite_delta_4.2.0.zip",
+  "size": 20348,
+  "sha256": "94dbecb4fb3d3a468b48bb3a011868816fd4f33d9e7b8dda3dfc80c207e1c77f"
  },
  "files": [
   {
@@ -271,8 +271,8 @@
   },
   {
    "path": "engines/app_version.py",
-   "sha256": "1ae2fba71ccf0abeed955090a4cfc521d620d7b8d6264f08ce0709dc2eba09ca",
-   "size": 104
+   "sha256": "987b22414613b877889767c025e3bac8c5c5ea3043045203830606f7d679dec9",
+   "size": 102
   },
   {
    "path": "engines/ar_expand.py",
