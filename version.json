@@ -1,7 +1,7 @@
 {
- "version": "4.1.98",
- "build_number": 40198,
- "released_at": "2026-12-26T08:00:00Z",
+ "version": "4.1.100",
+ "build_number": 40100,
+ "released_at": "2026-12-26T08:45:00Z",
  "expires": "2027-12-31T23:59:59Z",
  "big": false,
  "schema": 1,
@@ -9,9 +9,9 @@
  "min_allowed_build": 0,
  "deleted": [],
  "delta": {
-  "url": "https://github.com/heem07/worksuite-updates/releases/download/v4.1.98/WorkSuite_delta_4.1.98.zip",
-  "size": 13630,
-  "sha256": "4307311b180662f2e7755cd271e178952b93f146cdc53e145cbf40236cb13065"
+  "url": "https://github.com/heem07/worksuite-updates/releases/download/v4.1.100/WorkSuite_delta_4.1.100.zip",
+  "size": 20349,
+  "sha256": "a06e9df6160671fef9c6e987389e6b50d48ef420d201b67a6a3565e75951d3a0"
  },
  "files": [
   {
@@ -36,8 +36,8 @@
   },
   {
    "path": "app.py",
-   "sha256": "b71291930c4fe9c21b85a2dd601b87efe6c524bd5b6303d79736b753cfda7f3c",
-   "size": 6158
+   "sha256": "b11fb5374c73f452f11747bbb8b857abccc85e5fe4150359d0cabe85228e54c7",
+   "size": 6264
   },
   {
    "path": "core/__init__.py",
@@ -101,8 +101,8 @@
   },
   {
    "path": "core/flat_update.py",
-   "sha256": "56d8eac88aa25873af59695f3953aa10de737472c83fb84a029e98d4c0ff6ca5",
-   "size": 21432
+   "sha256": "fb2432e9db7871ef4d6223d61e3e8c8b3332e7dd23965ad27077486fd96e072b",
+   "size": 23536
   },
   {
    "path": "core/friendly.py",
@@ -211,8 +211,8 @@
   },
   {
    "path": "core/selftest.py",
-   "sha256": "3b87dd07cd0d6201b60eb8b372d70a99be7f137de659b1c5bf42a3e22a961cf1",
-   "size": 4036
+   "sha256": "8779b65747672a9aa0959ac53cab489fb61bdb80751ddd4c3d62fdef78336885",
+   "size": 4469
   },
   {
    "path": "core/semchecks.py",
@@ -271,8 +271,13 @@
   },
   {
    "path": "engines/app_version.py",
-   "sha256": "8ec70169270c68a69ee625659c49d6e69b51c4600d314fa96f77a23450c968ef",
-   "size": 103
+   "sha256": "1ae2fba71ccf0abeed955090a4cfc521d620d7b8d6264f08ce0709dc2eba09ca",
+   "size": 104
+  },
+  {
+   "path": "engines/ar_expand.py",
+   "sha256": "1bd4eb98c0f23aa0092ca80c42a873e819c3ca9463c512f7bddf0ffea84f2fc8",
+   "size": 11859
   },
   {
    "path": "engines/arith_checks.py",
@@ -490,9 +495,14 @@
    "size": 2631
   },
   {
+   "path": "engines/search_expand.py",
+   "sha256": "609b1480ff820c4890f25341656f58fc89534a05ebd2464331b8649637c197d1",
+   "size": 7957
+  },
+  {
    "path": "engines/searchindex_engine.py",
-   "sha256": "1f8364fd8655c6b6d3b78150a75685fb20bc7cc806c768f75eb615de537c57a1",
-   "size": 25463
+   "sha256": "9bdddc87e59794d2dc8a9c228610921d64384655ae18528a915b386794047db6",
+   "size": 29554
   },
   {
    "path": "engines/searchmake_engine.py",
@@ -508,6 +518,11 @@
    "path": "engines/status_engine.py",
    "sha256": "1090babde1c07e326fbbc412365a2697546033707f9df9dcd5dfc86d4c194c81",
    "size": 33299
+  },
+  {
+   "path": "engines/synonyms_ar.json",
+   "sha256": "05a70988b4e10ba0925c81d56e9674d4f1f0e342787156081fca50e06e163424",
+   "size": 3280
   },
   {
    "path": "engines/tess_session.py",
@@ -566,8 +581,8 @@
   },
   {
    "path": "ui/main_window.py",
-   "sha256": "3d17a64f083087a29c62e3ef927c0f3081c63e52728433dc209da5a5d6dc1f71",
-   "size": 30128
+   "sha256": "bc33f36b32ad1d96cecb63cc1116e59a29b4646306251761b1b9fba0d737323a",
+   "size": 30490
   },
   {
    "path": "ui/queue_view.py",
@@ -621,8 +636,8 @@
   },
   {
    "path": "ui/update_dialog.py",
-   "sha256": "4101f07e63c9e6fff3139409cfd54be461a17b3583eb3f564c2ceb8a437751af",
-   "size": 39644
+   "sha256": "2ec1426ff2c39a711ac9181a4687dd4194eb459110b34fab265e56c5bd79c254",
+   "size": 39882
   },
   {
    "path": "ui/wheelfilter.py",
@@ -641,13 +656,13 @@
   }
  ],
  "notes_ar": [
-  "رجّعنا البحث لشكله اللي كان شغال.",
-  "لو حصلت مشكلة والبرنامج مافتحش، بقى بيسجّل كل خطوة في ملف لوج عشان نعرف سببها.",
-  "مفيش أي تغيير تاني."
+  "البحث بقى بيفهم صيغ الكلمة والمرادفات (ده اللي كان ناقص من 4.1.97).",
+  "إصلاح التحديث: لو النسخة الجديدة اتأخرت في الرد، التحديث بيفشل برسالة واضحة بدل ما يفضل واقف، وزرار «إلغاء» بقى بيوقف الاختبار فعلًا.",
+  "مفيش أي تغيير في الشغل ولا في النتائج."
  ],
  "notes_en": [
-  "The search is back to the version that worked.",
-  "If a start fails, the program now writes every step to a log file so the cause can be found.",
+  "Search now understands word forms and synonyms (the part that did not arrive in 4.1.97).",
+  "Update fix: a slow new version now fails with a clear message instead of hanging, and Cancel really stops the test.",
   "Nothing else changed."
  ]
 }
