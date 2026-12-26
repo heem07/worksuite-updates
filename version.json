@@ -1,7 +1,7 @@
 {
- "version": "4.1.96",
- "build_number": 40196,
- "released_at": "2026-12-24T10:30:00Z",
+ "version": "4.1.98",
+ "build_number": 40198,
+ "released_at": "2026-12-26T08:00:00Z",
  "expires": "2027-12-31T23:59:59Z",
  "big": false,
  "schema": 1,
@@ -9,9 +9,9 @@
  "min_allowed_build": 0,
  "deleted": [],
  "delta": {
-  "url": "https://github.com/heem07/worksuite-updates/releases/download/v4.1.96/WorkSuite_delta_4.1.96.zip",
-  "size": 62413,
-  "sha256": "cf3b2438bd09edc27d9e9b57532eb0a37501cc807f18be6da69f55e411fce11b"
+  "url": "https://github.com/heem07/worksuite-updates/releases/download/v4.1.98/WorkSuite_delta_4.1.98.zip",
+  "size": 13630,
+  "sha256": "4307311b180662f2e7755cd271e178952b93f146cdc53e145cbf40236cb13065"
  },
  "files": [
   {
@@ -36,8 +36,8 @@
   },
   {
    "path": "app.py",
-   "sha256": "75790571188dc17ec2c1f560f4a8601574088c5865d44217118ca6e2bb17b9ba",
-   "size": 5371
+   "sha256": "b71291930c4fe9c21b85a2dd601b87efe6c524bd5b6303d79736b753cfda7f3c",
+   "size": 6158
   },
   {
    "path": "core/__init__.py",
@@ -53,6 +53,11 @@
    "path": "core/audit.py",
    "sha256": "5642b1a24ff212c69c01038bdc711b06490165dd5112b7c2b53576510e5b2fcb",
    "size": 7648
+  },
+  {
+   "path": "core/bootlog.py",
+   "sha256": "41d140f1e16d579ca17ba1d7dd2157aa9fe96b062313d540c3cf5b29b1963d15",
+   "size": 2547
   },
   {
    "path": "core/clipboard_table.py",
@@ -266,7 +271,7 @@
   },
   {
    "path": "engines/app_version.py",
-   "sha256": "00f39a4b076193fa378e6735b0e445f15093789a24e8a2ef242c99b1ac745d8c",
+   "sha256": "8ec70169270c68a69ee625659c49d6e69b51c4600d314fa96f77a23450c968ef",
    "size": 103
   },
   {
@@ -561,8 +566,8 @@
   },
   {
    "path": "ui/main_window.py",
-   "sha256": "0fba14dd1ded4c490c2983d346e5b6ce801f4a4038e60447b61a787abb6067e3",
-   "size": 28810
+   "sha256": "3d17a64f083087a29c62e3ef927c0f3081c63e52728433dc209da5a5d6dc1f71",
+   "size": 30128
   },
   {
    "path": "ui/queue_view.py",
@@ -636,9 +641,13 @@
   }
  ],
  "notes_ar": [
-  "4.1.96"
+  "رجّعنا البحث لشكله اللي كان شغال.",
+  "لو حصلت مشكلة والبرنامج مافتحش، بقى بيسجّل كل خطوة في ملف لوج عشان نعرف سببها.",
+  "مفيش أي تغيير تاني."
  ],
  "notes_en": [
-  "4.1.96"
+  "The search is back to the version that worked.",
+  "If a start fails, the program now writes every step to a log file so the cause can be found.",
+  "Nothing else changed."
  ]
 }
