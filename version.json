@@ -1,7 +1,7 @@
 {
- "version": "4.2.2",
- "build_number": 40202,
- "released_at": "2026-12-27T08:40:00Z",
+ "version": "4.2.3",
+ "build_number": 40203,
+ "released_at": "2026-12-28T10:15:00Z",
  "expires": "2027-12-31T23:59:59Z",
  "big": false,
  "schema": 1,
@@ -9,9 +9,9 @@
  "min_allowed_build": 0,
  "deleted": [],
  "delta": {
-  "url": "https://github.com/heem07/worksuite-updates/releases/download/v4.2.2/WorkSuite_delta_4.2.2.zip",
-  "size": 73132,
-  "sha256": "0a8ee468091592993187157808562a74a5da93bde4d9c6b14aef68a6190e2c18"
+  "url": "https://github.com/heem07/worksuite-updates/releases/download/v4.2.3/WorkSuite_delta_4.2.3.zip",
+  "size": 80380,
+  "sha256": "1ba6c79f26b97b8513989bfd79367744d731054d3c2a6f3c1335f80a9727b279"
  },
  "files": [
   {
@@ -276,7 +276,7 @@
   },
   {
    "path": "engines/app_version.py",
-   "sha256": "fb930bee81b43d538d6c958df307760ed98e8ac34b86341d658f7f2cbd2b5807",
+   "sha256": "a829f8a09b41dd8bb8b89f0edf03e4bc683f24f8dc34916e5b029fdb6a2d3653",
    "size": 102
   },
   {
@@ -536,8 +536,8 @@
   },
   {
    "path": "launcher/boot.py",
-   "sha256": "db50434b3967c3f9e2779c04857f9b13f2fa7f3018f8339b6007a4ae13e06bf3",
-   "size": 10146
+   "sha256": "6135a098b9c9e71d9dbd2db6b257d5c551fda9e24b4fd326fec04ffd9f40f69c",
+   "size": 10702
   },
   {
    "path": "requirements.txt",
@@ -581,8 +581,8 @@
   },
   {
    "path": "ui/main_window.py",
-   "sha256": "b3667a3a30a5b1c557f951f8ab2bbf9344c9cedeb4d42b5820ee946125396ff7",
-   "size": 36494
+   "sha256": "5cf905fd147f12f7e2c994bdbfb902269e94e573dbf8c342bfc4b8fbdd2d8b0c",
+   "size": 38631
   },
   {
    "path": "ui/queue_view.py",
@@ -621,8 +621,8 @@
   },
   {
    "path": "ui/theme.py",
-   "sha256": "e34b73eb63ec48f1ab2e7a66eb4001a90c6bade7bcfccc9545e048f96ff56fb7",
-   "size": 8558
+   "sha256": "01262bb0127737a6a73f9bc443e2ca5cd8676922a7ca82ae7c5e6c2b01db3296",
+   "size": 8630
   },
   {
    "path": "ui/tools.py",
@@ -646,8 +646,8 @@
   },
   {
    "path": "ui/widgets.py",
-   "sha256": "b61c30703f6a9efdc86502f02cdd0572901c32fc5541fb0a3f7a9460244b3906",
-   "size": 84618
+   "sha256": "0115a2ec4e32ed934528d590a9c55374b6d1572d7d721daffc3cf16805955df7",
+   "size": 85485
   },
   {
    "path": "update_config.json",
@@ -656,17 +656,17 @@
   }
  ],
  "notes_ar": [
-  "النسخة دي هي 4.1.99 اللي انت شغال عليها بالظبط، + إصلاح إن البرنامج يفتح ويرسم قبل أي حاجة تانية. مفيش أي تغيير في الشغل ولا في النتائج ولا في البحث.",
-  "الشباك بقى يظهر ويرسم في أقل من نص ثانية، والمجلدات المحفوظة بترجع بعده في الخلفية. مجلد على شبكة أو على درايف مش موصول مابقاش يقدر يعلّق البرنامج.",
-  "البرنامج مابقاش يعتبر التشغيلة ناجحة لمجرد إن الشباك ظهر: لازم الشباك يفضل شغال ٥ ثواني كاملة. الشاشة البيضا مابقتش تتقبل كتحديث ناجح.",
-  "النسخة القديمة مابقتش تتمسح بعد تشغيل واحد: بتفضل موجودة لحد ما تشغيل لاحق يثبت إن النسخة الجديدة اشتغلت واتقفلت عادي.",
-  "لوج التشخيص بقى بيكتب آخر خطوة وصلها البرنامج، ولو خيط الواجهة وقف بيكتبها بالاسم في boot.log."
+  "الشريط اللي فوق بقى بيتظبط لوحده على أي عرض شباك: الاسم بيتقص بـ«...» بدل ما يتشرح، والأزرار بتضيق شوية على الشاشات الصغيرة. مفيش تداخل ولا زرار بيطلع بره الشباك.",
+  "فتح الفولدر بقى في عملية منفصلة: عطل في شل ويندوز (0x800706be) كان بيقفل البرنامج، ومابقاش قادر يعمله.",
+  "لوج الفولدرات المحفوظة بقى بيفرّق بين فولدر مش موجود وفولدر بيرد ببطء. السطر القديم كان بيقول «no answer in 2.0 s» على فولدر مش موجود أصلًا.",
+  "لو مجلد البرنامج ضاع وحصل قطع كهربا، والنسخة الجديدة كانت جاهزة ومتحققة، البرنامج بيرجّعها بدل ما يمسحها.",
+  "مفيش أي تغيير في قارئ الأرقام ولا في الشغل ولا في النتائج."
  ],
  "notes_en": [
-  "This build is exactly 4.1.99 as you have it, plus a fix that makes the window open and paint before anything else. No change to the work or the results or the search.",
-  "The window now appears and paints in under half a second; remembered folders fill in afterwards in the background. A folder on a network share or a disconnected drive can no longer hang the program.",
-  "A start no longer counts as good just because the window appeared: the window must keep running for a full 5 seconds. A white screen is never accepted as a successful update.",
-  "The previous version is no longer deleted after one run: it stays until a later run proves the new one worked and was closed normally.",
-  "The diagnostic log now names the last step reached, and names it in boot.log if the window thread stops."
+  "The header now fits itself to any window width: the name is shortened with an ellipsis instead of being sliced, and the buttons tighten a little on small screens. No overlap, and no button falls off the window.",
+  "Opening a folder runs in a separate process: a Windows shell fault (0x800706be) used to close the program and no longer can.",
+  "The remembered-folder log now tells a folder that is not there apart from one that answers slowly. The old line said 'no answer in 2.0 s' for a folder that did not exist at all.",
+  "If the program folder is lost after a power cut while a verified new copy is waiting, that copy is put in place instead of being deleted.",
+  "No change to the number reader, to the work, or to the results."
  ]
 }
