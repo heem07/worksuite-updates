@@ -1,7 +1,7 @@
 {
- "version": "4.2.1",
- "build_number": 40201,
- "released_at": "2026-12-26T09:50:00Z",
+ "version": "4.2.2",
+ "build_number": 40202,
+ "released_at": "2026-12-27T08:40:00Z",
  "expires": "2027-12-31T23:59:59Z",
  "big": false,
  "schema": 1,
@@ -9,9 +9,9 @@
  "min_allowed_build": 0,
  "deleted": [],
  "delta": {
-  "url": "https://github.com/heem07/worksuite-updates/releases/download/v4.2.1/WorkSuite_delta_4.2.1.zip",
-  "size": 56126,
-  "sha256": "e5a99de95d911e8cd1490ac35078c94ba8003181002a6a73f3cc0083912c713a"
+  "url": "https://github.com/heem07/worksuite-updates/releases/download/v4.2.2/WorkSuite_delta_4.2.2.zip",
+  "size": 73132,
+  "sha256": "0a8ee468091592993187157808562a74a5da93bde4d9c6b14aef68a6190e2c18"
  },
  "files": [
   {
@@ -36,8 +36,8 @@
   },
   {
    "path": "app.py",
-   "sha256": "6f322a0157c17f86f4c1d9e0ab4f5eaee6f5f8a16cc22db161f177c5c2823b4f",
-   "size": 6986
+   "sha256": "f30c6dfbdc1fbac570201f9c08578f3a8d9136390125743c0850748e9aa5df45",
+   "size": 7085
   },
   {
    "path": "core/__init__.py",
@@ -56,8 +56,8 @@
   },
   {
    "path": "core/bootlog.py",
-   "sha256": "41d140f1e16d579ca17ba1d7dd2157aa9fe96b062313d540c3cf5b29b1963d15",
-   "size": 2547
+   "sha256": "1d4db2dcb40d8e5081b1003ec94918268c3ce5620ffaf098c06c66cde656bce6",
+   "size": 4145
   },
   {
    "path": "core/clipboard_table.py",
@@ -101,8 +101,8 @@
   },
   {
    "path": "core/flat_update.py",
-   "sha256": "fb2432e9db7871ef4d6223d61e3e8c8b3332e7dd23965ad27077486fd96e072b",
-   "size": 23536
+   "sha256": "db29a122a940a95c6298feb0549cc1b437b171120102fa8770c2e71d1655a79e",
+   "size": 26869
   },
   {
    "path": "core/friendly.py",
@@ -186,8 +186,8 @@
   },
   {
    "path": "core/portable.py",
-   "sha256": "f0d2953595360e4622c74f871367f5f06880f3a38b802af6d3b971822f83e065",
-   "size": 10020
+   "sha256": "7e6bfb6a1e5576a18fe042cbf271c58bc7d7b4456374fbd9a796e5543ef5026e",
+   "size": 10374
   },
   {
    "path": "core/profile.py",
@@ -211,8 +211,8 @@
   },
   {
    "path": "core/selftest.py",
-   "sha256": "8779b65747672a9aa0959ac53cab489fb61bdb80751ddd4c3d62fdef78336885",
-   "size": 4469
+   "sha256": "3b87dd07cd0d6201b60eb8b372d70a99be7f137de659b1c5bf42a3e22a961cf1",
+   "size": 4036
   },
   {
    "path": "core/semchecks.py",
@@ -221,8 +221,13 @@
   },
   {
    "path": "core/settings.py",
-   "sha256": "3588d0fe6ed7600cc787cae1c52885e48e4d37016a291a93df38823dd61020a2",
-   "size": 4426
+   "sha256": "d7967a9172eba2ae3ff1f3beb0d2b2d640f6b6a00cc71cf2d08d43fb9d45102b",
+   "size": 7992
+  },
+  {
+   "path": "core/startgate.py",
+   "sha256": "3a31b4652585dfa0fa1d460e8065228835bea676f189e9d0a14d39d9f02ec3ac",
+   "size": 3395
   },
   {
    "path": "core/templates.py",
@@ -271,13 +276,8 @@
   },
   {
    "path": "engines/app_version.py",
-   "sha256": "98d7e902188915460fe2a9affa23ff24cb692ee5a3104e56ab58cdbba3e7a56c",
+   "sha256": "fb930bee81b43d538d6c958df307760ed98e8ac34b86341d658f7f2cbd2b5807",
    "size": 102
-  },
-  {
-   "path": "engines/ar_expand.py",
-   "sha256": "1bd4eb98c0f23aa0092ca80c42a873e819c3ca9463c512f7bddf0ffea84f2fc8",
-   "size": 11859
   },
   {
    "path": "engines/arith_checks.py",
@@ -495,14 +495,9 @@
    "size": 2631
   },
   {
-   "path": "engines/search_expand.py",
-   "sha256": "609b1480ff820c4890f25341656f58fc89534a05ebd2464331b8649637c197d1",
-   "size": 7957
-  },
-  {
    "path": "engines/searchindex_engine.py",
-   "sha256": "9bdddc87e59794d2dc8a9c228610921d64384655ae18528a915b386794047db6",
-   "size": 29554
+   "sha256": "1f8364fd8655c6b6d3b78150a75685fb20bc7cc806c768f75eb615de537c57a1",
+   "size": 25463
   },
   {
    "path": "engines/searchmake_engine.py",
@@ -518,11 +513,6 @@
    "path": "engines/status_engine.py",
    "sha256": "1090babde1c07e326fbbc412365a2697546033707f9df9dcd5dfc86d4c194c81",
    "size": 33299
-  },
-  {
-   "path": "engines/synonyms_ar.json",
-   "sha256": "05a70988b4e10ba0925c81d56e9674d4f1f0e342787156081fca50e06e163424",
-   "size": 3280
   },
   {
    "path": "engines/tess_session.py",
@@ -555,6 +545,16 @@
    "size": 343
   },
   {
+   "path": "tests/test_422_settings.py",
+   "sha256": "e425051af39d0ef70377ea80161bebccbd24c0c4dc2b5d378e12c0b877be0061",
+   "size": 1920
+  },
+  {
+   "path": "tests/test_422_startup.py",
+   "sha256": "e0e28b8b49f08f12117130d9a1fb6a66d398bbeed1c81fe38713395435128fe0",
+   "size": 8148
+  },
+  {
    "path": "ui/__init__.py",
    "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
    "size": 0
@@ -581,8 +581,8 @@
   },
   {
    "path": "ui/main_window.py",
-   "sha256": "d82802610b7e83947252ac45cfcd525e231b77380c3b0595aabb58abcbeeba5b",
-   "size": 31363
+   "sha256": "b3667a3a30a5b1c557f951f8ab2bbf9344c9cedeb4d42b5820ee946125396ff7",
+   "size": 36494
   },
   {
    "path": "ui/queue_view.py",
@@ -646,8 +646,8 @@
   },
   {
    "path": "ui/widgets.py",
-   "sha256": "0a838aef3b611e34846109c9a333312a99432c8e7a590d1d82f10b8628ae6a90",
-   "size": 79986
+   "sha256": "b61c30703f6a9efdc86502f02cdd0572901c32fc5541fb0a3f7a9460244b3906",
+   "size": 84618
   },
   {
    "path": "update_config.json",
@@ -656,13 +656,17 @@
   }
  ],
  "notes_ar": [
-  "إصلاح: البرنامج كان ممكن ما يفتحش خالص لو فيه مجلد محفوظ على شبكة أو درايف مش موصول. الشباك بقى بيفتح الأول والمجلدات بتترجع بعده.",
-  "إصلاح: سطر التشخيص اللي بيقول ليه النسخة الجديدة ما فتحتش كان بيضيع من اللوج من 4.1.98 — بقى بيتكتب.",
-  "البحث بيفهم صيغ الكلمة والمرادفات. مفيش أي تغيير في الشغل ولا في النتائج."
+  "النسخة دي هي 4.1.99 اللي انت شغال عليها بالظبط، + إصلاح إن البرنامج يفتح ويرسم قبل أي حاجة تانية. مفيش أي تغيير في الشغل ولا في النتائج ولا في البحث.",
+  "الشباك بقى يظهر ويرسم في أقل من نص ثانية، والمجلدات المحفوظة بترجع بعده في الخلفية. مجلد على شبكة أو على درايف مش موصول مابقاش يقدر يعلّق البرنامج.",
+  "البرنامج مابقاش يعتبر التشغيلة ناجحة لمجرد إن الشباك ظهر: لازم الشباك يفضل شغال ٥ ثواني كاملة. الشاشة البيضا مابقتش تتقبل كتحديث ناجح.",
+  "النسخة القديمة مابقتش تتمسح بعد تشغيل واحد: بتفضل موجودة لحد ما تشغيل لاحق يثبت إن النسخة الجديدة اشتغلت واتقفلت عادي.",
+  "لوج التشخيص بقى بيكتب آخر خطوة وصلها البرنامج، ولو خيط الواجهة وقف بيكتبها بالاسم في boot.log."
  ],
  "notes_en": [
-  "Fix: the program could fail to open at all when a remembered folder sits on a network share or a missing drive. The window now opens first and the folders fill in after it.",
-  "Fix: the diagnostic line that says why a new version did not open was lost from the log since 4.1.98 - it is written now.",
-  "Search understands word forms and synonyms. Nothing else changed."
+  "This build is exactly 4.1.99 as you have it, plus a fix that makes the window open and paint before anything else. No change to the work or the results or the search.",
+  "The window now appears and paints in under half a second; remembered folders fill in afterwards in the background. A folder on a network share or a disconnected drive can no longer hang the program.",
+  "A start no longer counts as good just because the window appeared: the window must keep running for a full 5 seconds. A white screen is never accepted as a successful update.",
+  "The previous version is no longer deleted after one run: it stays until a later run proves the new one worked and was closed normally.",
+  "The diagnostic log now names the last step reached, and names it in boot.log if the window thread stops."
  ]
 }
