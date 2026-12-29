@@ -1,17 +1,22 @@
 {
- "version": "4.2.7",
- "build_number": 40207,
- "released_at": "2026-12-28T10:15:00Z",
+ "version": "4.2.8",
+ "build_number": 40208,
+ "released_at": "2026-12-29T08:30:00Z",
  "expires": "2027-12-31T23:59:59Z",
  "big": false,
  "schema": 1,
  "schema_migration": false,
- "min_allowed_build": 0,
+ "min_allowed_build": 40206,
  "deleted": [],
  "delta": {
-  "url": "https://github.com/heem07/worksuite-updates/releases/download/v4.2.7/WorkSuite_delta_4.2.7.zip",
-  "size": 36429092,
-  "sha256": "3d719cdb87e205f8b37a0c0db996a64dbe0c77d7c80daca4a822cb92b4713eec"
+  "url": "https://github.com/heem07/worksuite-updates/releases/download/v4.2.8/WorkSuite_delta_4.2.8.zip",
+  "size": 64782,
+  "sha256": "95fb260cd021351145197f4b780f792f17a517ee07105d00a6528b8dae732f9a"
+ },
+ "full": {
+  "url": "https://github.com/heem07/worksuite-updates/releases/download/v4.2.8/WorkSuite_full_4.2.8.zip",
+  "size": 37009821,
+  "sha256": "6e767b1e84410dbca5d9f9d5b52a9c7d7d7dee709957eb423c34b745f60067e9"
  },
  "files": [
   {
@@ -276,7 +281,7 @@
   },
   {
    "path": "engines/app_version.py",
-   "sha256": "01ec013a5449a92c0abc593b3463c385eadcb75af9c8bc518204039035ce59b5",
+   "sha256": "52ecc00a4ab3d42d28de179cdb38a248d16077982eb20d748d1639a7611a0161",
    "size": 102
   },
   {
@@ -371,18 +376,18 @@
   },
   {
    "path": "engines/namer_engine.py",
-   "sha256": "01d41179aed2d90aa3a6f2f7783f22d3b3f1ecd662ffb4268f7e514588bb1e57",
-   "size": 76639
+   "sha256": "40da5f617d5218aa8cb31b05163d7c7e4c9263280b16b6d811d122942cb80c77",
+   "size": 76815
   },
   {
    "path": "engines/naming_core.py",
-   "sha256": "22606c7983d439f7fde62c6cc35ef3165aea9e404fe7c0bcd114ad44bac32cc9",
-   "size": 49658
+   "sha256": "6510faacdce2f6bad3634b0ec50364047ed6387dd71d816187c1f689c625ae0c",
+   "size": 50435
   },
   {
    "path": "engines/naming_engine.py",
-   "sha256": "dce00842cc9f7acac5270a7efa752876fa671ed9830b1884bec7acf550520475",
-   "size": 70242
+   "sha256": "ba48fe83229924fc2fcdc898b22306bb4aacbdaa928d5391824e6f5dd2681fd2",
+   "size": 79569
   },
   {
    "path": "engines/naming_label.py",
@@ -666,19 +671,19 @@
   }
  ],
  "notes_ar": [
-  "قارئ رقم الفاتورة بقى بيستخدم محرك تاني (RapidOCR) بيشتغل محلي على الجهاز، بدون إنترنت. على ٤٩ ملف من ملفاتك: ٤٦ اتأكدوا صح، صفر رقم غلط.",
-  "المحرك الجديد مش قادر يغيّر أي حكم: الرقم اللي في اسم الملف بس هو اللي بيتأكد. أي قراءة تانية بتترفض، والملف بيقول «مش مقروء» أو «راجع الورقة».",
-  "فرق رقم أو رقمين بين الرقم المطبوع والاسم بيظهر «راجع الورقة» ومعه الرقمين، زي ما هو متطبق من زمان.",
-  "المحرك بيتحمّل أول مرة بس لما تحتاجه، في عملية منفصلة. لو حصلت مشكلة على الجهاز، البرنامج بيرجع للقارئ القديم ويكمّل عادي ومابيقفش.",
-  "لو الملف PDF فيه طبقة نص، بتتقرأ مباشرة بدون تصوير ولا قراءة صورة.",
-  "الحزمة بقت أكبر بحوالي ٨٥ ميجا (المحرك والموديلات). أول تحديث هياخد وقت أطول شوية من المعتاد."
+  "الملف اللي كان بيروح «Not Found Items» بقى له محاولة أخيرة: لو الصفحة خلصت قرايتها من غير رقم فاتورة، البرنامج بيجرب تدويرها في الأربع اتجاهات ويقرا خانة الرقم بخانة الإذن من نفس الصورة.",
+  "المحاولة دي ما بتشتغلش غير على الصفحة اللي فشلت، مرة واحدة بالكتير، وبس على الصور. أي صفحة بتتقرا عادي مش بتتغير خالص.",
+  "النتيجة بتتحفظ في مجلد «مراجعة» بالرقم بس، مش في النتائج، وما بتتحسبش «متحقق»، والـQR ما بيتغيّرش بسببها.",
+  "الرقم لازم يكون ٨ أرقام ومختلف عن رقم الإذن، ولازم اتجاه واحد يكسب بفارق واضح؛ غير كده الملف بيفضل «مش موجود» والسبب مكتوب.",
+  "سطر المراجعة بيقول الدوران اللي نجح، ودرجة المطابقة، والفارق عن التاني.",
+  "تصليح: نفس الفاتورة بصيغة .jpg و.jpeg كانت بتتحفظ مرتين بأسماء مختلفة؛ بقت بتاخد _2 على الاسم نفسه."
  ],
  "notes_en": [
-  "The printed invoice number is now read by a second engine (RapidOCR) that runs locally on the machine, with no internet. On 49 of your files: 46 confirmed correct, zero wrong numbers.",
-  "The new engine cannot change any verdict: only the number that is already in the file name can be confirmed. Any other reading is refused, and the file is reported as unread or as 'check the paper'.",
-  "A one or two digit difference between the printed number and the name shows as 'check the paper' with both numbers, exactly as before.",
-  "The engine loads on first use only, in a separate process. If anything goes wrong on the machine, the program falls back to the old reader and carries on; it never stops.",
-  "A PDF with a text layer is read directly, with no imaging and no OCR.",
-  "The package is about 85 MB larger (the engine and its models). The first update will take a little longer than usual."
+  "A file that used to land in Not Found Items now gets one last look: when a page ends its normal read with no invoice number, the program tries turning it in all four directions and reads the number cell and the permit cell from the same turned image.",
+  "That attempt runs only on a page that failed, at most once, and only on images. A page that reads normally is not touched at all.",
+  "The result is saved in the review folder with the number alone, never in the results, is never counted as confirmed, and never changes the QR result.",
+  "The number must be 8 digits and different from the permit number, and one direction must win by a clear margin; otherwise the file stays in Not Found with the reason written down.",
+  "The review line says which turn won, the label score and the margin over the second turn.",
+  "Fix: the same invoice saved as .jpg and .jpeg used to be kept twice under different names; it now takes _2 on the same name."
  ]
 }
