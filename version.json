@@ -1,6 +1,6 @@
 {
- "version": "4.2.6",
- "build_number": 40206,
+ "version": "4.2.7",
+ "build_number": 40207,
  "released_at": "2026-12-28T10:15:00Z",
  "expires": "2027-12-31T23:59:59Z",
  "big": false,
@@ -9,9 +9,9 @@
  "min_allowed_build": 0,
  "deleted": [],
  "delta": {
-  "url": "https://github.com/heem07/worksuite-updates/releases/download/v4.2.6/WorkSuite_delta_4.2.6.zip",
-  "size": 36413691,
-  "sha256": "9aea272b1e4aee2b291168c83d7c0250e32a2d0cbdb09a6fc3dd2c2dc1c45bbe"
+  "url": "https://github.com/heem07/worksuite-updates/releases/download/v4.2.7/WorkSuite_delta_4.2.7.zip",
+  "size": 36429092,
+  "sha256": "3d719cdb87e205f8b37a0c0db996a64dbe0c77d7c80daca4a822cb92b4713eec"
  },
  "files": [
   {
@@ -276,7 +276,7 @@
   },
   {
    "path": "engines/app_version.py",
-   "sha256": "2303dd82fb28068ef0fc63138edd999bcdc6bf5a7c3761563581b9a638d45c74",
+   "sha256": "01ec013a5449a92c0abc593b3463c385eadcb75af9c8bc518204039035ce59b5",
    "size": 102
   },
   {
@@ -376,8 +376,8 @@
   },
   {
    "path": "engines/naming_core.py",
-   "sha256": "83a0c5cfc6b8c25b13ea7f9c90755d5bebc852d4bf418325293ada151572fa27",
-   "size": 48641
+   "sha256": "22606c7983d439f7fde62c6cc35ef3165aea9e404fe7c0bcd114ad44bac32cc9",
+   "size": 49658
   },
   {
    "path": "engines/naming_engine.py",
