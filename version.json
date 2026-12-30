@@ -1,6 +1,6 @@
 {
- "version": "4.2.12",
- "build_number": 40212,
+ "version": "4.2.13",
+ "build_number": 40213,
  "released_at": "2026-12-30T10:55:00Z",
  "expires": "2027-12-31T23:59:59Z",
  "big": false,
@@ -9,14 +9,14 @@
  "min_allowed_build": 40206,
  "deleted": [],
  "delta": {
-  "url": "https://github.com/heem07/worksuite-updates/releases/download/v4.2.12/WorkSuite_delta_4.2.12.zip",
-  "size": 126015,
-  "sha256": "09a012af5bf50227fdd557f1c6f9c252556608814057061c3ead34c98697222f"
+  "url": "https://github.com/heem07/worksuite-updates/releases/download/v4.2.13/WorkSuite_delta_4.2.13.zip",
+  "size": 135126,
+  "sha256": "206f2d6552160214cd3370836037474edfaa492dd1982670d66a99ef183596be"
  },
  "full": {
-  "url": "https://github.com/heem07/worksuite-updates/releases/download/v4.2.12/WorkSuite_full_4.2.12.zip",
-  "size": 37013689,
-  "sha256": "f7dcbc68fd66ad4f19e7389027cd0ace5756e0f6a3d7e611b9b73fa5d1763a12"
+  "url": "https://github.com/heem07/worksuite-updates/releases/download/v4.2.13/WorkSuite_full_4.2.13.zip",
+  "size": 37016049,
+  "sha256": "1926735cf66fde038f8cd8680d2f6924a44e5c1bdef7cc9eb71e65a09076b3e6"
  },
  "files": [
   {
@@ -376,18 +376,18 @@
   },
   {
    "path": "engines/namer_engine.py",
-   "sha256": "40da5f617d5218aa8cb31b05163d7c7e4c9263280b16b6d811d122942cb80c77",
-   "size": 76815
+   "sha256": "8b53a8f1e120a2a6e71f0d0b78dd8a9eb8d37eb254e037087afe728800b32bf2",
+   "size": 79033
   },
   {
    "path": "engines/naming_core.py",
-   "sha256": "bc7d1cd2af34a5b833653c3133f7445f252e28b03629e82e89acbf70c83e08cc",
-   "size": 51497
+   "sha256": "65d2907db900968304a77979674c6675d0aea2f69e2c71545188eb535fdf5aeb",
+   "size": 52847
   },
   {
    "path": "engines/naming_engine.py",
-   "sha256": "51be9ac548df1b2eca6d8b8b17f68fdf692762f1676adb340ebbf8c422c60618",
-   "size": 87107
+   "sha256": "a28bea0e1c04fa17c83d7a41a18ae84289bbed3811677e616c495e81379e1c55",
+   "size": 87445
   },
   {
    "path": "engines/naming_label.py",
@@ -401,8 +401,8 @@
   },
   {
    "path": "engines/ocr_rapid.py",
-   "sha256": "d5550acaff2de36797e297c1bbeafb642085e2434215e7c996179b59eadc92b6",
-   "size": 5239
+   "sha256": "4e13770736c4786f2221414ad7c9b9d8d8409599cbd25a492b773ffde856eab1",
+   "size": 8103
   },
   {
    "path": "engines/orient_engine.py",
@@ -526,8 +526,8 @@
   },
   {
    "path": "engines/tess_session.py",
-   "sha256": "112a204dff9ccbf0e0886171c5de3c302cf9690ae6d3eb483005d7815c9bf905",
-   "size": 13977
+   "sha256": "c28cdd9ff4d8563f8c8ddf6263b6245dd11ff8e9078f0c6a99fbf2cae5420cf8",
+   "size": 14375
   },
   {
    "path": "engines/unread_export.py",
