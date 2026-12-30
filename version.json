@@ -1,6 +1,6 @@
 {
- "version": "4.2.9",
- "build_number": 40209,
+ "version": "4.2.11",
+ "build_number": 40211,
  "released_at": "2026-12-29T08:30:00Z",
  "expires": "2027-12-31T23:59:59Z",
  "big": false,
@@ -9,14 +9,14 @@
  "min_allowed_build": 40206,
  "deleted": [],
  "delta": {
-  "url": "https://github.com/heem07/worksuite-updates/releases/download/v4.2.9/WorkSuite_delta_4.2.9.zip",
-  "size": 65373,
-  "sha256": "9488233f1e7c11b84fbf4811cbe4d0842f7f9f4c2c045071602284663e6fe350"
+  "url": "https://github.com/heem07/worksuite-updates/releases/download/v4.2.11/WorkSuite_delta_4.2.11.zip",
+  "size": 124309,
+  "sha256": "0a71d2bf9a949c89a506b136fec3a1796c903578899fefcb4faff84e7b6a3dda"
  },
  "full": {
-  "url": "https://github.com/heem07/worksuite-updates/releases/download/v4.2.9/WorkSuite_full_4.2.9.zip",
-  "size": 37010412,
-  "sha256": "6e8c5aa70136c5d50dea7882b25ae004f9f6315cfea48af55c29537486f865ad"
+  "url": "https://github.com/heem07/worksuite-updates/releases/download/v4.2.11/WorkSuite_full_4.2.11.zip",
+  "size": 37011983,
+  "sha256": "38ab14c2eca81d07964074925c7a2b734f08c2dd825c3ee3356c2bf1be967f08"
  },
  "files": [
   {
@@ -106,8 +106,8 @@
   },
   {
    "path": "core/flat_update.py",
-   "sha256": "db29a122a940a95c6298feb0549cc1b437b171120102fa8770c2e71d1655a79e",
-   "size": 26869
+   "sha256": "8ebfa6ef1fa923672e4ef92004ceff85c369afca43b6a42a7808b9236d39196c",
+   "size": 30660
   },
   {
    "path": "core/friendly.py",
@@ -281,8 +281,8 @@
   },
   {
    "path": "engines/app_version.py",
-   "sha256": "9d7069a22376390207af0881a3e7257f41d081d90959b88e3ffefb2b0d6827f2",
-   "size": 102
+   "sha256": "0ca36c57d353551f679cc0e6ca2a44d111aa6d595c91da6a6b8fb8523e99c2bc",
+   "size": 103
   },
   {
    "path": "engines/arith_checks.py",
@@ -486,7 +486,7 @@
   },
   {
    "path": "engines/printed_check.py",
-   "sha256": "ca679c16288bfdb59c4839cc2e08c9c88a8da4ac30f85f389292a26684ec91d3",
+   "sha256": "9281342ad277cf05c7268ff495d4893644d93fc57d91625b04109cf6f702ee09",
    "size": 34215
   },
   {
@@ -496,7 +496,7 @@
   },
   {
    "path": "engines/rotate_engine.py",
-   "sha256": "8effebceb2cc5ca1a9162e2adcbf2fd29af85e8b9f99622392c4d27e6e077e6b",
+   "sha256": "504b29480b5d7af714237485f854086967c41c07817936c00cf1c7048a5695ed",
    "size": 80031
   },
   {
@@ -646,8 +646,8 @@
   },
   {
    "path": "ui/update_dialog.py",
-   "sha256": "2ec1426ff2c39a711ac9181a4687dd4194eb459110b34fab265e56c5bd79c254",
-   "size": 39882
+   "sha256": "5ce45384edbe41cf60ab6605161cc7ccc2da937f822cfb68f0627d413b4847e5",
+   "size": 41500
   },
   {
    "path": "ui/wheelfilter.py",
