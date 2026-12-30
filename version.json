@@ -1,7 +1,7 @@
 {
- "version": "4.2.11",
- "build_number": 40211,
- "released_at": "2026-12-29T08:30:00Z",
+ "version": "4.2.12",
+ "build_number": 40212,
+ "released_at": "2026-12-30T10:55:00Z",
  "expires": "2027-12-31T23:59:59Z",
  "big": false,
  "schema": 1,
@@ -9,14 +9,14 @@
  "min_allowed_build": 40206,
  "deleted": [],
  "delta": {
-  "url": "https://github.com/heem07/worksuite-updates/releases/download/v4.2.11/WorkSuite_delta_4.2.11.zip",
-  "size": 124309,
-  "sha256": "0a71d2bf9a949c89a506b136fec3a1796c903578899fefcb4faff84e7b6a3dda"
+  "url": "https://github.com/heem07/worksuite-updates/releases/download/v4.2.12/WorkSuite_delta_4.2.12.zip",
+  "size": 126015,
+  "sha256": "09a012af5bf50227fdd557f1c6f9c252556608814057061c3ead34c98697222f"
  },
  "full": {
-  "url": "https://github.com/heem07/worksuite-updates/releases/download/v4.2.11/WorkSuite_full_4.2.11.zip",
-  "size": 37011983,
-  "sha256": "38ab14c2eca81d07964074925c7a2b734f08c2dd825c3ee3356c2bf1be967f08"
+  "url": "https://github.com/heem07/worksuite-updates/releases/download/v4.2.12/WorkSuite_full_4.2.12.zip",
+  "size": 37013689,
+  "sha256": "f7dcbc68fd66ad4f19e7389027cd0ace5756e0f6a3d7e611b9b73fa5d1763a12"
  },
  "files": [
   {
@@ -281,7 +281,7 @@
   },
   {
    "path": "engines/app_version.py",
-   "sha256": "0ca36c57d353551f679cc0e6ca2a44d111aa6d595c91da6a6b8fb8523e99c2bc",
+   "sha256": "e3f4f5b091192c6292b23207e84b791737e0075fbfe03732d6cf9c7c72498b16",
    "size": 103
   },
   {
@@ -381,13 +381,13 @@
   },
   {
    "path": "engines/naming_core.py",
-   "sha256": "6510faacdce2f6bad3634b0ec50364047ed6387dd71d816187c1f689c625ae0c",
-   "size": 50435
+   "sha256": "bc7d1cd2af34a5b833653c3133f7445f252e28b03629e82e89acbf70c83e08cc",
+   "size": 51497
   },
   {
    "path": "engines/naming_engine.py",
-   "sha256": "5e3c9578abbfb362e98ca2139dfdbc8debd326429dac21f790393efc20799aef",
-   "size": 81350
+   "sha256": "51be9ac548df1b2eca6d8b8b17f68fdf692762f1676adb340ebbf8c422c60618",
+   "size": 87107
   },
   {
    "path": "engines/naming_label.py",
@@ -671,19 +671,17 @@
   }
  ],
  "notes_ar": [
-  "الملف اللي كان بيروح «Not Found Items» بقى له محاولة أخيرة: لو الصفحة خلصت قرايتها من غير رقم فاتورة، البرنامج بيجرب تدويرها في الأربع اتجاهات ويقرا خانة الرقم بخانة الإذن من نفس الصورة.",
-  "المحاولة دي ما بتشتغلش غير على الصفحة اللي فشلت، مرة واحدة بالكتير، وبس على الصور. أي صفحة بتتقرا عادي مش بتتغير خالص.",
-  "النتيجة بتتحفظ في مجلد «مراجعة» بالرقم بس، مش في النتائج، وما بتتحسبش «متحقق»، والـQR ما بيتغيّرش بسببها.",
-  "الرقم لازم يكون ٨ أرقام ومختلف عن رقم الإذن، ولازم اتجاه واحد يكسب بفارق واضح؛ غير كده الملف بيفضل «مش موجود» والسبب مكتوب.",
-  "سطر المراجعة بيقول الدوران اللي نجح، ودرجة المطابقة، والفارق عن التاني.",
-  "تصليح: نفس الفاتورة بصيغة .jpg و.jpeg كانت بتتحفظ مرتين بأسماء مختلفة؛ بقت بتاخد _2 على الاسم نفسه."
+  "خانة رقم الفاتورة المطبوعة بتتقرأ دلوقتي بمحرك تاني (RapidOCR) من أول محاولة، مش من المحاولة الأخيرة. الملف اللي كان بياخد ٤ محاولات بياخد واحدة.",
+  "لو اللفة رجّعت نفس رقم الفاتورة اللي اتقرأ، السلم بيقف على طول بدل ما يكمّل لفّات زيادة.",
+  "تصليح أرقام: الملفات اللي كان اسمها برقم غلط (رقم زيادة أو ناقص أو رقم مختلف) بقت بتتقرأ صح، واتأكدنا منها بالصورة.",
+  "لو الرقم اللي اتقرأ مش زي الرقم اللي في اسم الملف، النسخة بتروح «مراجعة» بالرقم المقروء بدل ما تتسمّى نهائي — عشان الاسم ما يطلعش غلط من غير ما حد يشوفه.",
+  "لو المحرّكين قرأوا رقمين مختلفين واسم الملف حسم الرقم، الصف بيفضل مسمّى زي ما هو — مفيش ملف صح بيتحوّل مراجعة بسبب ده."
  ],
  "notes_en": [
-  "A file that used to land in Not Found Items now gets one last look: when a page ends its normal read with no invoice number, the program tries turning it in all four directions and reads the number cell and the permit cell from the same turned image.",
-  "That attempt runs only on a page that failed, at most once, and only on images. A page that reads normally is not touched at all.",
-  "The result is saved in the review folder with the number alone, never in the results, is never counted as confirmed, and never changes the QR result.",
-  "The number must be 8 digits and different from the permit number, and one direction must win by a clear margin; otherwise the file stays in Not Found with the reason written down.",
-  "The review line says which turn won, the label score and the margin over the second turn.",
-  "Fix: the same invoice saved as .jpg and .jpeg used to be kept twice under different names; it now takes _2 on the same name."
+  "The printed invoice cell is now read by a second engine (RapidOCR) on the first attempt instead of the last one. A file that used to take four attempts takes one.",
+  "When a turned read returns the same invoice number that was already read, the ladder stops instead of running further turns.",
+  "Number fixes: files that used to be named with a wrong number (an extra digit, a missing digit or a different digit) are now read correctly, verified against the image.",
+  "If the number read does not match the number the file name carries, the copy goes to review with the number read instead of being named outright, so a wrong name is never produced unseen.",
+  "When the two engines read different numbers and the file name settles the value, the row keeps its name: no correct file is sent to review for that reason."
  ]
 }
