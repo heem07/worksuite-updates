@@ -1,6 +1,6 @@
 {
- "version": "4.2.21",
- "build_number": 40221,
+ "version": "4.2.24",
+ "build_number": 40224,
  "released_at": "2026-12-30T10:55:00Z",
  "expires": "2027-12-31T23:59:59Z",
  "big": false,
@@ -9,14 +9,14 @@
  "min_allowed_build": 40206,
  "deleted": [],
  "delta": {
-  "url": "https://github.com/heem07/worksuite-updates/releases/download/v4.2.21/WorkSuite_delta_4.2.21.zip",
-  "size": 142361,
-  "sha256": "5f2ede0a490ddf2123fcfb0161ad4e87477d573673633312efc0393ad4729774"
+  "url": "https://github.com/heem07/worksuite-updates/releases/download/v4.2.24/WorkSuite_delta_4.2.24.zip",
+  "size": 143409,
+  "sha256": "59314f0af4219b61825587e474d7098f25cb8f7aab9b54ef384de37e7ff1d698"
  },
  "full": {
-  "url": "https://github.com/heem07/worksuite-updates/releases/download/v4.2.21/WorkSuite_full_4.2.21.zip",
-  "size": 37016659,
-  "sha256": "89907640a306735f7aba243631c342de5ea7713489a3ae2dc4a44387141f8473"
+  "url": "https://github.com/heem07/worksuite-updates/releases/download/v4.2.24/WorkSuite_full_4.2.24.zip",
+  "size": 37017707,
+  "sha256": "72d700fa7c1ac4aff5cbb3fab6772b79ef3bf724d4b0734863ea2762900a40d8"
  },
  "files": [
   {
@@ -281,7 +281,7 @@
   },
   {
    "path": "engines/app_version.py",
-   "sha256": "8ea5226de90fb8758a3e14f536873bfd05846382c239f8d19f1f7499c5cca694",
+   "sha256": "d863560660a4bcf4042963aea2438a8af2f07a4b169df14228a24eb5a7ad9f47",
    "size": 103
   },
   {
@@ -376,18 +376,18 @@
   },
   {
    "path": "engines/namer_engine.py",
-   "sha256": "5a60419d70a39ffb79389ef7ad51b26d22bf51721aa0d6b4ce5778b726d9df57",
-   "size": 78854
+   "sha256": "f526d584acae15e977066ce4d2da56bf71dcf4730a90015f8d83384718036973",
+   "size": 79317
   },
   {
    "path": "engines/naming_core.py",
-   "sha256": "eb712eb400add43ded389d5245faf7ae44e3b1a7c0218804331e7607fffd9302",
-   "size": 53326
+   "sha256": "69e99ea3555e098119ac773518a0ede25b2ccf24afbd13d044d8c7a4a21dfd5a",
+   "size": 54672
   },
   {
    "path": "engines/naming_engine.py",
-   "sha256": "b91322e8430d86f6259e34c44bca9dae01469141abff273675e474cab5556b58",
-   "size": 88401
+   "sha256": "7b54f5d37ecfd9317f49f2d921118bd35c5f5f5fe4eae832132d9309d83c1d4e",
+   "size": 88683
   },
   {
    "path": "engines/naming_label.py",
@@ -486,8 +486,8 @@
   },
   {
    "path": "engines/printed_check.py",
-   "sha256": "9281342ad277cf05c7268ff495d4893644d93fc57d91625b04109cf6f702ee09",
-   "size": 34215
+   "sha256": "0a0d1e0bbeb7bc8229cdb6d67fd307ddb732a47b017fb6a0607e352823338a6f",
+   "size": 35529
   },
   {
    "path": "engines/remote_cmd_engine.py",
@@ -671,17 +671,21 @@
   }
  ],
  "notes_ar": [
-  "خانة رقم الفاتورة المطبوعة بتتقرأ دلوقتي بمحرك تاني (RapidOCR) من أول محاولة، مش من المحاولة الأخيرة. الملف اللي كان بياخد ٤ محاولات بياخد واحدة.",
+  "رقم الفاتورة اللي في الخانة المطبوعة بقى هو اللي يكسب على رقم الصف المقروء من الصفحة — الملف اللي كان بيتسمّى 37806078 بقى 37896078.",
+  "تصحيح الاتجاه بقى مستقل عن التسمية: لو الإعداد مفعّل، الصفحة بتتحفظ معدولة حتى لو التسمية فشلت وراحت «مراجعة».",
+  "اختيار نطاق تصحيح الاتجاه («فواتير بس» / «فواتير + بونص») بقى يحكم في الوضع الكامل كمان، مش بيتجبر على «الكل».",
+  "خانة رقم الفاتورة المطبوعة بتتقرأ بمحرك تاني (RapidOCR) من أول محاولة، مش من المحاولة الأخيرة. الملف اللي كان بياخد ٤ محاولات بياخد واحدة.",
   "لو اللفة رجّعت نفس رقم الفاتورة اللي اتقرأ، السلم بيقف على طول بدل ما يكمّل لفّات زيادة.",
   "تصليح أرقام: الملفات اللي كان اسمها برقم غلط (رقم زيادة أو ناقص أو رقم مختلف) بقت بتتقرأ صح، واتأكدنا منها بالصورة.",
-  "لو الرقم اللي اتقرأ مش زي الرقم اللي في اسم الملف، النسخة بتروح «مراجعة» بالرقم المقروء بدل ما تتسمّى نهائي — عشان الاسم ما يطلعش غلط من غير ما حد يشوفه.",
-  "لو المحرّكين قرأوا رقمين مختلفين واسم الملف حسم الرقم، الصف بيفضل مسمّى زي ما هو — مفيش ملف صح بيتحوّل مراجعة بسبب ده."
+  "لو الرقم اللي اتقرأ مش زي الرقم اللي في اسم الملف، النسخة بتروح «مراجعة» بالرقم المقروء بدل ما تتسمّى نهائي — عشان الاسم ما يطلعش غلط من غير ما حد يشوفه."
  ],
  "notes_en": [
-  "The printed invoice cell is now read by a second engine (RapidOCR) on the first attempt instead of the last one. A file that used to take four attempts takes one.",
+  "The invoice number printed in the cell now wins over the number read from the page row — the file named 37806078 is now 37896078.",
+  "Orientation is now independent of naming: with the setting on, the page is saved upright even when naming failed and the copy went to review.",
+  "The orientation scope choice (invoices only / invoices + bonus) now governs in Full mode too instead of being forced to everything.",
+  "The printed invoice cell is read by a second engine (RapidOCR) on the first attempt instead of the last one. A file that used to take four attempts takes one.",
   "When a turned read returns the same invoice number that was already read, the ladder stops instead of running further turns.",
   "Number fixes: files that used to be named with a wrong number (an extra digit, a missing digit or a different digit) are now read correctly, verified against the image.",
-  "If the number read does not match the number the file name carries, the copy goes to review with the number read instead of being named outright, so a wrong name is never produced unseen.",
-  "When the two engines read different numbers and the file name settles the value, the row keeps its name: no correct file is sent to review for that reason."
+  "If the number read does not match the number the file name carries, the copy goes to review with the number read instead of being named outright, so a wrong name is never produced unseen."
  ]
 }
