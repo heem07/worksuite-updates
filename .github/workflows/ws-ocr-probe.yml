@@ -755,7 +755,7 @@ jobs:
         if: env.PHASE_D_URL != ''
         shell: pwsh
         env:
-          GH_TOKEN: ${ github.token }
+          GH_TOKEN: ${{ github.token }}
         run: |
           $env:CONSOLE = "$env:RUNNER_TEMP\out\console.log"
           $cand = "$env:RUNNER_TEMP\cand"
