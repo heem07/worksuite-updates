@@ -717,7 +717,11 @@ jobs:
           $env:CONSOLE = "$env:RUNNER_TEMP\out\console.log"
           $cand = "$env:RUNNER_TEMP\cand"
           "===== PHASE D: candidate package =====" | Tee-Object -FilePath $env:CONSOLE -Append
-          curl.exe -sL -m 300 -H "Authorization: Bearer $env:GH_TOKEN" -H "Accept: application/octet-stream" "$env:PHASE_D_URL" -o "$env:RUNNER_TEMP\cand.zip"
+          $hdr = curl.exe -s -D - -o NUL -H "Authorization: Bearer $env:GH_TOKEN" -H "Accept: application/octet-stream" "$env:PHASE_D_URL"
+          $loc = ($hdr | Select-String -Pattern '^location:\s*(\S+)' -CaseSensitive:$false).Matches.Groups[1].Value
+          if (-not $loc) { $hdr | Tee-Object -FilePath $env:CONSOLE -Append; throw "no redirect location from the asset URL" }
+          "asset redirect: " + $loc.Substring(0, [Math]::Min(90, $loc.Length)) | Tee-Object -FilePath $env:CONSOLE -Append
+          curl.exe -sL -m 300 -o "$env:RUNNER_TEMP\cand.zip" $loc
           $len = (Get-Item "$env:RUNNER_TEMP\cand.zip").Length
           $sha = (Get-FileHash "$env:RUNNER_TEMP\cand.zip" -Algorithm SHA256).Hash.ToLower()
           "bytes  = $len" | Tee-Object -FilePath $env:CONSOLE -Append
