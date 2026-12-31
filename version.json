@@ -1,22 +1,23 @@
 {
- "version": "4.2.26",
- "build_number": 40226,
- "released_at": "2026-12-31T11:00:00Z",
+ "version": "4.2.27",
+ "build_number": 40227,
+ "released_at": "2026-12-31T12:10:00Z",
  "expires": "2027-12-31T23:59:59Z",
  "big": false,
  "schema": 1,
  "schema_migration": false,
  "min_allowed_build": 40206,
  "deleted": [],
+ "vendor_abi": "cp312",
  "delta": {
-  "url": "https://github.com/heem07/worksuite-updates/releases/download/v4.2.26/WorkSuite_delta_4.2.26.zip",
-  "size": 144814,
-  "sha256": "c00389b93f29ab0eb15030d4863eff2fb1ee702ff152e5b0ccac880a12cf51fa"
+  "url": "https://github.com/heem07/worksuite-updates/releases/download/v4.2.27/WorkSuite_delta_4.2.27.zip",
+  "size": 39052068,
+  "sha256": "68d152c16ce6fcadf30e4edcce76522334b284fde638536c51d8225fd5feb3d4"
  },
  "full": {
-  "url": "https://github.com/heem07/worksuite-updates/releases/download/v4.2.26/WorkSuite_full_4.2.26.zip",
-  "size": 37019112,
-  "sha256": "9eed733292e4b33849d4bb3c308fb8197a5238e91d3d3d03f2ee5f6c3cf7b436"
+  "url": "https://github.com/heem07/worksuite-updates/releases/download/v4.2.27/WorkSuite_full_4.2.27.zip",
+  "size": 39607111,
+  "sha256": "42d9d06f4e8940646662069998a3a413e49b70c5671cfe382fff00a38d6270ae"
  },
  "files": [
   {
@@ -281,7 +282,7 @@
   },
   {
    "path": "engines/app_version.py",
-   "sha256": "572ca1c87ee3f180bd5a4d52c7436f4463d9b4f86ed2c40a9f2c496edcadd5e0",
+   "sha256": "56e632b7af42433c1e23fb2d30d2d65f654b279bcdcf8d500b53cfd81fe33ee1",
    "size": 103
   },
   {
@@ -401,8 +402,8 @@
   },
   {
    "path": "engines/ocr_rapid.py",
-   "sha256": "169d40df4157bc212c10e6f2aa53d37db3a77aa7c75e4d5d7f6ace504bc83506",
-   "size": 11266
+   "sha256": "5e7c14739c1d7e36ce97255d7bfbdadd7c0db9de8a63573627b51a267462c5b1",
+   "size": 13533
   },
   {
    "path": "engines/orient_engine.py",
@@ -666,20 +667,20 @@
   },
   {
    "path": "vendor.zip",
-   "sha256": "79413f81c85623fded57280e84b1b759a4c9e4b5f079a10bb17edd89897a000d",
-   "size": 36570981
+   "sha256": "058f368bbc12be0cc7bde31dd1ca056f7de8dafc30a23fa9b94890b14ae63d34",
+   "size": 39162515
   }
  ],
  "notes_ar": [
-  "القارئ التاني بقى بيشتغل حتى لو ملف vendor.zip مش موجود: البرنامج بيدوّر على المحرك في data\\vendor الأول، ولو موجود كامل بيستخدمه على طول، ولو ناقص بيمسح علامة الفك القديمة ويعيد الفك مرة واحدة ويكتب المسار والسبب في boot.log.",
-  "الصفحة اللي الـQR بتاعها فيه رقم الفاتورة ورقم الإذن بقيت بتتسمّى منهم على طول في الوضع الكامل كمان، ومقارنة الخانة المطبوعة بتحصل بعد كده مرة واحدة لكل صفحة؛ الاسم ما بيتغيرش من المقارنة. الملف اللي كان بياخد 79.5 ث بقى 17.2 ث.",
-  "قراية الليبل الاحتياطية بقت على 2400 بكسل زي ما المحرك بيستهدف أصلاً: 19 ملف كانوا بياخدوا 382 ث بقوا 174 ث بنفس النتيجة بالحرف.",
-  "لو رقم الفاتورة اللي في الـQR مختلف عن اللي في الخانة المطبوعة، الاسم بيفضل من الـQR والفرق بيتسجل في شيت الاختلافات — نفس القاعدة اللي كانت شغالة قبل كده."
+  "القارئ التاني: النسخة المرفقة جوه البرنامج بقت مبنية لنفس بايثون البرنامج (cp312) وبتضم ملفات GEOS اللي كانت ناقصة، فالقراءة التانية بقت تشتغل من غير ما تعتمد على اللي متثبت على الجهاز.",
+  "لو نسخة بايثون البرنامج مش مطابقة للنسخة اللي الزيب مبني عليها، الرسالة بقت تقولها بالاسم بدل رسالة DLL غامضة: «the shipped reader is built for cp312 and this program runs …».",
+  "سببين منفصلين في اللوج: «vendor:» للمحرك المرفق و«installed:» للنسخة اللي على الجهاز، بدل ما واحد يمسح التاني.",
+  "بعد كل فك البرنامج بيصفّي كاش الاستيراد، ولو data\\vendor فيه المحرك كامل بيستخدمه من غير ما يحتاج vendor.zip."
  ],
  "notes_en": [
-  "The second reader now works even when vendor.zip is missing: the program looks for the engine in data\\vendor first, uses it when it is complete, and otherwise throws the stale unpack marker away, unpacks once more, and writes the path and the reason to boot.log.",
-  "A page whose QR carries the invoice number and the permit number is now named from the QR in Full mode too, and the printed-cell comparison runs once per page afterwards; it never changes the name. A file that took 79.5 s now takes 17.2 s.",
-  "The fallback label read now runs at the 2400 px the engine targets anyway: the 19 files that reach it went from 380 s to 174 s with a byte-identical result.",
-  "When the QR invoice number differs from the printed cell, the name still comes from the QR and the difference is listed in the differences sheet - the same rule as before."
+  "The reader bundled inside the program is now built for the same Python the program runs (cp312) and carries the GEOS files that were missing, so the second read no longer depends on what happens to be installed on the machine.",
+  "When the program's Python and the bundle do not match, the message now names it instead of showing a bare DLL error: 'the shipped reader is built for cp312 and this program runs ...'.",
+  "Two separate reasons in the log: 'vendor:' for the bundled engine and 'installed:' for the one on the machine, instead of one overwriting the other.",
+  "The import caches are cleared after every unpack, and a complete data\\vendor is used without needing vendor.zip at all."
  ]
 }
