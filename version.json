@@ -1,6 +1,6 @@
 {
- "version": "4.2.18",
- "build_number": 40218,
+ "version": "4.2.21",
+ "build_number": 40221,
  "released_at": "2026-12-30T10:55:00Z",
  "expires": "2027-12-31T23:59:59Z",
  "big": false,
@@ -9,14 +9,14 @@
  "min_allowed_build": 40206,
  "deleted": [],
  "delta": {
-  "url": "https://github.com/heem07/worksuite-updates/releases/download/v4.2.18/WorkSuite_delta_4.2.18.zip",
-  "size": 135764,
-  "sha256": "003e94e62f2c731211b8d974d748d12b78ef09e42a7bfe25b9e83e5c9c7c2943"
+  "url": "https://github.com/heem07/worksuite-updates/releases/download/v4.2.21/WorkSuite_delta_4.2.21.zip",
+  "size": 142361,
+  "sha256": "5f2ede0a490ddf2123fcfb0161ad4e87477d573673633312efc0393ad4729774"
  },
  "full": {
-  "url": "https://github.com/heem07/worksuite-updates/releases/download/v4.2.18/WorkSuite_full_4.2.18.zip",
-  "size": 37016687,
-  "sha256": "263a442ce45062b765a477a1f1973fec5d9c9c6bb565e61f04e2d1ad0addc403"
+  "url": "https://github.com/heem07/worksuite-updates/releases/download/v4.2.21/WorkSuite_full_4.2.21.zip",
+  "size": 37016659,
+  "sha256": "89907640a306735f7aba243631c342de5ea7713489a3ae2dc4a44387141f8473"
  },
  "files": [
   {
@@ -281,7 +281,7 @@
   },
   {
    "path": "engines/app_version.py",
-   "sha256": "40812a21f1ca3537d829863071e0630166709596a4e7b529a313e4fe8f50239c",
+   "sha256": "8ea5226de90fb8758a3e14f536873bfd05846382c239f8d19f1f7499c5cca694",
    "size": 103
   },
   {
@@ -296,8 +296,8 @@
   },
   {
    "path": "engines/barcode_core.py",
-   "sha256": "e9beeb98398fa7f4acee5ecb03bce6034c15121ae1486c16d01f88b512db7520",
-   "size": 17927
+   "sha256": "d655902c2b320502fb6f7c9c506099421cf54b97008833e347672524f4343cb0",
+   "size": 17881
   },
   {
    "path": "engines/batch_engine.py",
@@ -376,18 +376,18 @@
   },
   {
    "path": "engines/namer_engine.py",
-   "sha256": "8b53a8f1e120a2a6e71f0d0b78dd8a9eb8d37eb254e037087afe728800b32bf2",
-   "size": 79033
+   "sha256": "5a60419d70a39ffb79389ef7ad51b26d22bf51721aa0d6b4ce5778b726d9df57",
+   "size": 78854
   },
   {
    "path": "engines/naming_core.py",
-   "sha256": "bdea5ad80e615021937fab1eb33e3f356b89ff70b64e3eea57b176a62136bf80",
-   "size": 54691
+   "sha256": "eb712eb400add43ded389d5245faf7ae44e3b1a7c0218804331e7607fffd9302",
+   "size": 53326
   },
   {
    "path": "engines/naming_engine.py",
-   "sha256": "a28bea0e1c04fa17c83d7a41a18ae84289bbed3811677e616c495e81379e1c55",
-   "size": 87445
+   "sha256": "b91322e8430d86f6259e34c44bca9dae01469141abff273675e474cab5556b58",
+   "size": 88401
   },
   {
    "path": "engines/naming_label.py",
