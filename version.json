@@ -1,7 +1,7 @@
 {
- "version": "4.2.24",
- "build_number": 40224,
- "released_at": "2026-12-30T10:55:00Z",
+ "version": "4.2.26",
+ "build_number": 40226,
+ "released_at": "2026-12-31T11:00:00Z",
  "expires": "2027-12-31T23:59:59Z",
  "big": false,
  "schema": 1,
@@ -9,14 +9,14 @@
  "min_allowed_build": 40206,
  "deleted": [],
  "delta": {
-  "url": "https://github.com/heem07/worksuite-updates/releases/download/v4.2.24/WorkSuite_delta_4.2.24.zip",
-  "size": 143409,
-  "sha256": "59314f0af4219b61825587e474d7098f25cb8f7aab9b54ef384de37e7ff1d698"
+  "url": "https://github.com/heem07/worksuite-updates/releases/download/v4.2.26/WorkSuite_delta_4.2.26.zip",
+  "size": 144814,
+  "sha256": "c00389b93f29ab0eb15030d4863eff2fb1ee702ff152e5b0ccac880a12cf51fa"
  },
  "full": {
-  "url": "https://github.com/heem07/worksuite-updates/releases/download/v4.2.24/WorkSuite_full_4.2.24.zip",
-  "size": 37017707,
-  "sha256": "72d700fa7c1ac4aff5cbb3fab6772b79ef3bf724d4b0734863ea2762900a40d8"
+  "url": "https://github.com/heem07/worksuite-updates/releases/download/v4.2.26/WorkSuite_full_4.2.26.zip",
+  "size": 37019112,
+  "sha256": "9eed733292e4b33849d4bb3c308fb8197a5238e91d3d3d03f2ee5f6c3cf7b436"
  },
  "files": [
   {
@@ -281,7 +281,7 @@
   },
   {
    "path": "engines/app_version.py",
-   "sha256": "d863560660a4bcf4042963aea2438a8af2f07a4b169df14228a24eb5a7ad9f47",
+   "sha256": "572ca1c87ee3f180bd5a4d52c7436f4463d9b4f86ed2c40a9f2c496edcadd5e0",
    "size": 103
   },
   {
@@ -386,8 +386,8 @@
   },
   {
    "path": "engines/naming_engine.py",
-   "sha256": "7b54f5d37ecfd9317f49f2d921118bd35c5f5f5fe4eae832132d9309d83c1d4e",
-   "size": 88683
+   "sha256": "71b8ada3a19e6575196fe8bcaafb2f3b9b7870c77674f16c2097f418461c224c",
+   "size": 89690
   },
   {
    "path": "engines/naming_label.py",
@@ -401,8 +401,8 @@
   },
   {
    "path": "engines/ocr_rapid.py",
-   "sha256": "4e13770736c4786f2221414ad7c9b9d8d8409599cbd25a492b773ffde856eab1",
-   "size": 8103
+   "sha256": "169d40df4157bc212c10e6f2aa53d37db3a77aa7c75e4d5d7f6ace504bc83506",
+   "size": 11266
   },
   {
    "path": "engines/orient_engine.py",
@@ -671,21 +671,15 @@
   }
  ],
  "notes_ar": [
-  "رقم الفاتورة اللي في الخانة المطبوعة بقى هو اللي يكسب على رقم الصف المقروء من الصفحة — الملف اللي كان بيتسمّى 37806078 بقى 37896078.",
-  "تصحيح الاتجاه بقى مستقل عن التسمية: لو الإعداد مفعّل، الصفحة بتتحفظ معدولة حتى لو التسمية فشلت وراحت «مراجعة».",
-  "اختيار نطاق تصحيح الاتجاه («فواتير بس» / «فواتير + بونص») بقى يحكم في الوضع الكامل كمان، مش بيتجبر على «الكل».",
-  "خانة رقم الفاتورة المطبوعة بتتقرأ بمحرك تاني (RapidOCR) من أول محاولة، مش من المحاولة الأخيرة. الملف اللي كان بياخد ٤ محاولات بياخد واحدة.",
-  "لو اللفة رجّعت نفس رقم الفاتورة اللي اتقرأ، السلم بيقف على طول بدل ما يكمّل لفّات زيادة.",
-  "تصليح أرقام: الملفات اللي كان اسمها برقم غلط (رقم زيادة أو ناقص أو رقم مختلف) بقت بتتقرأ صح، واتأكدنا منها بالصورة.",
-  "لو الرقم اللي اتقرأ مش زي الرقم اللي في اسم الملف، النسخة بتروح «مراجعة» بالرقم المقروء بدل ما تتسمّى نهائي — عشان الاسم ما يطلعش غلط من غير ما حد يشوفه."
+  "القارئ التاني بقى بيشتغل حتى لو ملف vendor.zip مش موجود: البرنامج بيدوّر على المحرك في data\\vendor الأول، ولو موجود كامل بيستخدمه على طول، ولو ناقص بيمسح علامة الفك القديمة ويعيد الفك مرة واحدة ويكتب المسار والسبب في boot.log.",
+  "الصفحة اللي الـQR بتاعها فيه رقم الفاتورة ورقم الإذن بقيت بتتسمّى منهم على طول في الوضع الكامل كمان، ومقارنة الخانة المطبوعة بتحصل بعد كده مرة واحدة لكل صفحة؛ الاسم ما بيتغيرش من المقارنة. الملف اللي كان بياخد 79.5 ث بقى 17.2 ث.",
+  "قراية الليبل الاحتياطية بقت على 2400 بكسل زي ما المحرك بيستهدف أصلاً: 19 ملف كانوا بياخدوا 382 ث بقوا 174 ث بنفس النتيجة بالحرف.",
+  "لو رقم الفاتورة اللي في الـQR مختلف عن اللي في الخانة المطبوعة، الاسم بيفضل من الـQR والفرق بيتسجل في شيت الاختلافات — نفس القاعدة اللي كانت شغالة قبل كده."
  ],
  "notes_en": [
-  "The invoice number printed in the cell now wins over the number read from the page row — the file named 37806078 is now 37896078.",
-  "Orientation is now independent of naming: with the setting on, the page is saved upright even when naming failed and the copy went to review.",
-  "The orientation scope choice (invoices only / invoices + bonus) now governs in Full mode too instead of being forced to everything.",
-  "The printed invoice cell is read by a second engine (RapidOCR) on the first attempt instead of the last one. A file that used to take four attempts takes one.",
-  "When a turned read returns the same invoice number that was already read, the ladder stops instead of running further turns.",
-  "Number fixes: files that used to be named with a wrong number (an extra digit, a missing digit or a different digit) are now read correctly, verified against the image.",
-  "If the number read does not match the number the file name carries, the copy goes to review with the number read instead of being named outright, so a wrong name is never produced unseen."
+  "The second reader now works even when vendor.zip is missing: the program looks for the engine in data\\vendor first, uses it when it is complete, and otherwise throws the stale unpack marker away, unpacks once more, and writes the path and the reason to boot.log.",
+  "A page whose QR carries the invoice number and the permit number is now named from the QR in Full mode too, and the printed-cell comparison runs once per page afterwards; it never changes the name. A file that took 79.5 s now takes 17.2 s.",
+  "The fallback label read now runs at the 2400 px the engine targets anyway: the 19 files that reach it went from 380 s to 174 s with a byte-identical result.",
+  "When the QR invoice number differs from the printed cell, the name still comes from the QR and the difference is listed in the differences sheet - the same rule as before."
  ]
 }
