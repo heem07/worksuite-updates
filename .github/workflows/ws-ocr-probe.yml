@@ -9,7 +9,7 @@ on:
   workflow_dispatch:
 
 permissions:
-  contents: read
+  contents: write
 
 jobs:
   probe:
@@ -26,6 +26,12 @@ jobs:
       WS_URL: https://github.com/heem07/worksuite-updates/releases/download/v4.2.26/WorkSuite_full_4.2.26.zip
       WS_SIZE: '37019112'
       WS_SHA: 9eed733292e4b33849d4bb3c308fb8197a5238e91d3d3d03f2ee5f6c3cf7b436
+      LEGACY_PHASES: 'false'
+      PHASE_D_URL: 'https://api.github.com/repos/heem07/worksuite-updates/releases/assets/977120667'
+      PHASE_D_SHA: '42d9d06f4e8940646662069998a3a413e49b70c5671cfe382fff00a38d6270ae'
+      PHASE_D_SIZE: '39607111'
+      PHASE_D_SAMPLE_URL: ''
+      PHASE_D_EXPECT: ''
     steps:
       - name: Python ${{ matrix.py }} x64
         uses: actions/setup-python@v5
@@ -398,9 +404,160 @@ jobs:
           if __name__ == "__main__":
               sys.exit(main(sys.argv[1:]))
           '@ | Set-Content -Encoding utf8 -Path "$t\ocr_probe.py"
+          @'
+          """ws_proof_reader.py - prove the shipped second reader on a real Windows machine.
+          
+              python ws_proof_reader.py --tree <install folder> --sample <one of his files> --expect <name without extension>
+          
+          What it does, in one process, from a clean interpreter:
+            1. re-launches itself with PYTHONNOUSERSITE=1 and -E so nothing installed for this user can help it
+            2. empties data\\vendor inside a THROWAWAY copy of the tree (the real install is never touched)
+            3. imports the program's own ocr_rapid and calls available(), printing the boot.log line it writes
+            4. runs the real namer on the sample file, Full mode, and prints the name it produced
+            5. compares that name with --expect and exits 0 only when they match
+          
+          Add --bundle <vendor.zip> to prove a different bundle (for example one built for another CPython) - the point
+          being that the log must NAME the mismatch instead of showing a bare DLL error.
+          
+          Exit codes: 0 pass, 1 the reader is off, 2 the name differs, 3 the reader is on but produced nothing.
+          """
+          import os
+          import shutil
+          import subprocess
+          import sys
+          import tempfile
+          
+          MARK = "--ws-inner"
+          
+          
+          def say(msg=""):
+              sys.stdout.write(str(msg) + "\n")
+              sys.stdout.flush()
+          
+          
+          def relight(argv):
+              """Run again in a clean interpreter: no user site-packages, no PYTHONPATH, no PYTHONHOME."""
+              env = dict(os.environ)
+              env["PYTHONNOUSERSITE"] = "1"
+              for k in ("PYTHONPATH", "PYTHONHOME", "PYTHONSTARTUP"):
+                  env.pop(k, None)
+              r = subprocess.run([sys.executable, "-E", "-s", os.path.abspath(__file__), MARK] + argv, env=env)
+              return r.returncode
+          
+          
+          def inner(argv):
+              tree = os.path.abspath(argv[argv.index("--tree") + 1])
+              sample = os.path.abspath(argv[argv.index("--sample") + 1])
+              expect = argv[argv.index("--expect") + 1] if "--expect" in argv else ""
+              bundle = argv[argv.index("--bundle") + 1] if "--bundle" in argv else ""
+          
+              say("python:      %s" % sys.version.replace("\n", " "))
+              say("executable:  %s" % sys.executable)
+              say("tree:        %s" % tree)
+          
+              work = tempfile.mkdtemp(prefix="wsproof_")
+              app = os.path.join(work, "app")
+              shutil.copytree(tree, app, ignore=shutil.ignore_patterns("data", "__pycache__", "*.log"))
+              open(os.path.join(work, "portable.flag"), "w").close()
+              os.makedirs(os.path.join(work, "data", "vendor"), exist_ok=True)   # EMPTY, on purpose
+              if bundle:
+                  shutil.copy2(bundle, os.path.join(app, "vendor.zip"))
+                  say("bundle:      %s" % bundle)
+              say("data\\vendor: empty, vendor.zip present: %s" % os.path.isfile(os.path.join(app, "vendor.zip")))
+          
+              sys.path.insert(0, app)
+              os.chdir(work)
+              from core import bootlog
+              bootlog.open_log()
+              from engines import ocr_rapid
+          
+              eng, why = ocr_rapid.available()
+              say("")
+              say("reader:      %s" % ("ON" if eng is not None else "OFF"))
+              if why:
+                  say("reason:      %s" % why)
+              say("vendor path: %s" % (ocr_rapid._vendor_dir() or "(none)"))
+          
+              out = os.path.join(work, "out")
+              os.makedirs(out, exist_ok=True)
+              try:
+                  from engines import namer_engine
+              except Exception as e:
+                  say("")
+                  say("the namer itself cannot be imported here: %r" % (e,))
+                  say("(this is the program's own python, so cv2/numpy/PIL must be installed for it)")
+                  return 3
+              lines = []
+              namer_engine.run({"inputs": [sample], "out_dir": out, "mode": "full", "rotate": True, "review_kit": False},
+                               sink=lambda m: lines.append(str(m)))
+              produced = [p for p in os.listdir(out) if p.lower().endswith((".jpg", ".jpeg", ".png", ".pdf"))]
+              produced += [p for p in os.listdir(os.path.join(out, "مراجعة"))] if os.path.isdir(os.path.join(out, "مراجعة")) else []
+              name = os.path.splitext(produced[0])[0] if produced else ""
+              say("")
+              say("produced:    %s" % (name or "(nothing)"))
+              if expect:
+                  say("expected:    %s" % expect)
+              say("")
+              if eng is None:
+                  say("RESULT: reader OFF")
+                  return 1
+              if not name:
+                  say("RESULT: reader ON but no name produced")
+                  return 3
+              if expect and not name.startswith(expect):
+                  say("RESULT: name differs")
+                  return 2
+              say("RESULT: PASS")
+              return 0
+          
+          
+          if __name__ == "__main__":
+              if MARK in sys.argv:
+                  argv = [a for a in sys.argv[1:] if a != MARK]
+                  sys.exit(inner(argv))
+              sys.exit(relight(sys.argv[1:]))
+          '@ | Set-Content -Encoding utf8 -Path "$t\ws_proof_reader.py"
+          @'
+          """Make a synthetic invoice-like page for the proof run: white A4 at 200 dpi, a QR carrying a fake number,
+          and the same number printed. Nothing here comes from a real document."""
+          import os
+          import sys
+          
+          out = sys.argv[1]
+          os.makedirs(out, exist_ok=True)
+          NUM = "99990001"
+          from PIL import Image, ImageDraw, ImageFont
+          import qrcode
+          
+          img = Image.new("RGB", (1654, 2339), "white")
+          qr = qrcode.make(NUM).convert("RGB").resize((260, 260))
+          img.paste(qr, (1300, 90))
+          d = ImageDraw.Draw(img)
+          
+          
+          def font(size):
+              for p in (r"C:\Windows\Fonts\arial.ttf", "/usr/share/fonts/truetype/dejavu/DejaVuSans.ttf"):
+                  if os.path.isfile(p):
+                      try:
+                          return ImageFont.truetype(p, size)
+                      except OSError:
+                          pass
+              return ImageFont.load_default()
+          
+          
+          d.text((150, 120), "SYNTHETIC TEST INVOICE - no real document", fill="black", font=font(28))
+          d.text((150, 300), "Invoice No: " + NUM, fill="black", font=font(46))
+          d.text((150, 420), NUM, fill="black", font=font(56))
+          for i in range(10):
+              d.text((150, 700 + i * 90), "line %d  qty 1  amount 100" % (i + 1), fill="black", font=font(26))
+          p = os.path.join(out, NUM + ".png")
+          img.save(p)
+          print("sample:", p, os.path.getsize(p), "bytes")
+          '@ | Set-Content -Encoding utf8 -Path "$t\make_sample.py"
           Get-ChildItem $t | Format-Table Name,Length | Out-String | Write-Host
 
       - name: Download the public release package and verify it
+        if: env.LEGACY_PHASES == 'true'
         shell: pwsh
         run: |
           $env:CONSOLE = "$env:RUNNER_TEMP\out\console.log"
@@ -416,6 +573,7 @@ jobs:
           "hash verified" | Tee-Object -FilePath $env:CONSOLE -Append
 
       - name: Build the portable layout the release expects
+        if: env.LEGACY_PHASES == 'true'
         shell: pwsh
         run: |
           $env:CONSOLE = "$env:RUNNER_TEMP\out\console.log"
@@ -438,6 +596,7 @@ jobs:
           "root = $root" | Tee-Object -FilePath $env:CONSOLE -Append
 
       - name: Phase A - import probes on a clean interpreter (nothing installed)
+        if: env.LEGACY_PHASES == 'true'
         shell: pwsh
         run: |
           $env:CONSOLE = "$env:RUNNER_TEMP\out\console.log"
@@ -450,6 +609,7 @@ jobs:
           }
 
       - name: Phase A - the program's own second-reader path, data\vendor emptied first
+        if: env.LEGACY_PHASES == 'true'
         shell: pwsh
         run: |
           $env:CONSOLE = "$env:RUNNER_TEMP\out\console.log"
@@ -467,6 +627,7 @@ jobs:
           if (Test-Path $bl) { Copy-Item $bl "$env:RUNNER_TEMP\out\boot-A.log" -Force }
 
       - name: DLL needs versus present
+        if: env.LEGACY_PHASES == 'true'
         shell: pwsh
         run: |
           $env:CONSOLE = "$env:RUNNER_TEMP\out\console.log"
@@ -480,6 +641,7 @@ jobs:
           & python "$env:RUNNER_TEMP\probe\dll_table.py" "$root\data\vendor" 2>&1 | Tee-Object -FilePath $env:CONSOLE -Append
 
       - name: Phase B - add the packages vendor.zip does not carry
+        if: env.LEGACY_PHASES == 'true'
         shell: pwsh
         run: |
           $env:CONSOLE = "$env:RUNNER_TEMP\out\console.log"
@@ -488,6 +650,7 @@ jobs:
           & python -m pip list 2>&1 | Tee-Object -FilePath $env:CONSOLE -Append
 
       - name: Phase B - import probes again
+        if: env.LEGACY_PHASES == 'true'
         shell: pwsh
         run: |
           $env:CONSOLE = "$env:RUNNER_TEMP\out\console.log"
@@ -500,6 +663,7 @@ jobs:
           }
 
       - name: Phase B - the program's own second-reader path and the per-page timing
+        if: env.LEGACY_PHASES == 'true'
         shell: pwsh
         run: |
           $env:CONSOLE = "$env:RUNNER_TEMP\out\console.log"
@@ -516,6 +680,7 @@ jobs:
           if (Test-Path $bl) { Copy-Item $bl "$env:RUNNER_TEMP\out\boot-B.log" -Force }
 
       - name: Phase C - repair the packaging in place, then time one synthetic clear page
+        if: env.LEGACY_PHASES == 'true'
         shell: pwsh
         run: |
           $env:CONSOLE = "$env:RUNNER_TEMP\out\console.log"
@@ -543,7 +708,94 @@ jobs:
           $bl = "$env:LOCALAPPDATA\WorkSuite\logs\boot.log"
           if (Test-Path $bl) { Copy-Item $bl "$env:RUNNER_TEMP\out\boot-C.log" -Force }
 
+      - name: Phase D - fetch the candidate package through the authenticated asset URL
+        if: env.PHASE_D_URL != ''
+        shell: pwsh
+        env:
+          GH_TOKEN: ${ github.token }
+        run: |
+          $env:CONSOLE = "$env:RUNNER_TEMP\out\console.log"
+          $cand = "$env:RUNNER_TEMP\cand"
+          "===== PHASE D: candidate package =====" | Tee-Object -FilePath $env:CONSOLE -Append
+          curl.exe -sL -m 300 -H "Authorization: Bearer $env:GH_TOKEN" -H "Accept: application/octet-stream" "$env:PHASE_D_URL" -o "$env:RUNNER_TEMP\cand.zip"
+          $len = (Get-Item "$env:RUNNER_TEMP\cand.zip").Length
+          $sha = (Get-FileHash "$env:RUNNER_TEMP\cand.zip" -Algorithm SHA256).Hash.ToLower()
+          "bytes  = $len" | Tee-Object -FilePath $env:CONSOLE -Append
+          "sha256 = $sha" | Tee-Object -FilePath $env:CONSOLE -Append
+          if ($len -ne [int64]$env:PHASE_D_SIZE) { throw "candidate size mismatch: $len" }
+          if ($sha -ne $env:PHASE_D_SHA) { throw "candidate sha256 mismatch: $sha" }
+          "candidate hash verified" | Tee-Object -FilePath $env:CONSOLE -Append
+          New-Item -ItemType Directory -Force -Path "$cand\app" | Out-Null
+          Expand-Archive -Path "$env:RUNNER_TEMP\cand.zip" -DestinationPath "$cand\app" -Force
+          New-Item -ItemType Directory -Force -Path "$cand\data" | Out-Null
+          Set-Content -Path "$cand\portable.flag" -Value "" -NoNewline
+          "entries: " + (Get-ChildItem "$cand\app" -Recurse -File).Count | Tee-Object -FilePath $env:CONSOLE -Append
+          Get-Content "$cand\app\engines\app_version.py" | Tee-Object -FilePath $env:CONSOLE -Append
+          Add-Type -AssemblyName System.IO.Compression.FileSystem
+          $z = [IO.Compression.ZipFile]::OpenRead("$cand\app\vendor.zip")
+          $e = $z.Entries | Where-Object { $_.FullName -eq 'vendor_abi.txt' }
+          if ($e) { $r = New-Object IO.StreamReader($e.Open()); ("vendor_abi.txt = " + $r.ReadToEnd().Trim()) | Tee-Object -FilePath $env:CONSOLE -Append; $r.Close() } else { "vendor_abi.txt: NOT PRESENT" | Tee-Object -FilePath $env:CONSOLE -Append }
+          ("vendor.zip entries: " + $z.Entries.Count) | Tee-Object -FilePath $env:CONSOLE -Append
+          $z.Dispose()
+
+      - name: Phase D - the program's own requirements, both interpreters (best effort)
+        if: env.PHASE_D_URL != ''
+        continue-on-error: true
+        shell: pwsh
+        run: |
+          $env:CONSOLE = "$env:RUNNER_TEMP\out\console.log"
+          $cand = "$env:RUNNER_TEMP\cand"
+          Get-Content "$cand\app\requirements.txt" | Where-Object { $_ -notmatch '^(onnxruntime|rapidocr-onnxruntime|pyinstaller)' } | Set-Content "$env:RUNNER_TEMP\req.txt" -Encoding utf8
+          & python -m pip install --disable-pip-version-check --no-input -r "$env:RUNNER_TEMP\req.txt" 2>&1 | Tee-Object -FilePath $env:CONSOLE -Append
+          & python -m pip install --disable-pip-version-check --no-input qrcode 2>&1 | Tee-Object -FilePath $env:CONSOLE -Append
+          & python -m pip list 2>&1 | Tee-Object -FilePath $env:CONSOLE -Append
+
+      - name: Phase D - does the program open
+        if: env.PHASE_D_URL != ''
+        continue-on-error: true
+        shell: pwsh
+        run: |
+          $env:CONSOLE = "$env:RUNNER_TEMP\out\console.log"
+          $cand = "$env:RUNNER_TEMP\cand"
+          $env:WORKSUITE_ROOT = "$cand\"
+          $env:WORKSUITE_PORTABLE = '1'
+          $env:LOCALAPPDATA = "$env:RUNNER_TEMP\lad"
+          $env:QT_QPA_PLATFORM = 'offscreen'
+          "===== PHASE D: does it open =====" | Tee-Object -FilePath $env:CONSOLE -Append
+          Push-Location $cand
+          & python "$cand\app\app.py" --ws-quickcheck 2>&1 | Tee-Object -FilePath $env:CONSOLE -Append
+          "quickcheck exit: $LASTEXITCODE" | Tee-Object -FilePath $env:CONSOLE -Append
+          & python "$cand\app\app.py" --ws-uicheck 2>&1 | Tee-Object -FilePath $env:CONSOLE -Append
+          "uicheck exit: $LASTEXITCODE" | Tee-Object -FilePath $env:CONSOLE -Append
+          Pop-Location
+          $bl = "$env:LOCALAPPDATA\WorkSuite\logs\boot.log"
+          if (Test-Path $bl) { Copy-Item $bl "$env:RUNNER_TEMP\out\boot-D-open.log" -Force }
+
+      - name: Phase D - the builder's proof, reader on and reader off
+        if: env.PHASE_D_URL != ''
+        shell: pwsh
+        run: |
+          $env:CONSOLE = "$env:RUNNER_TEMP\out\console.log"
+          $cand = "$env:RUNNER_TEMP\cand"
+          $env:LOCALAPPDATA = "$env:RUNNER_TEMP\lad"
+          $env:WORKSUITE_ROOT = "$cand\"
+          $env:WORKSUITE_PORTABLE = '1'
+          "===== PHASE D: synthetic sample =====" | Tee-Object -FilePath $env:CONSOLE -Append
+          & python "$env:RUNNER_TEMP\probe\make_sample.py" "$env:RUNNER_TEMP\sample" 2>&1 | Tee-Object -FilePath $env:CONSOLE -Append
+          $sample = "$env:RUNNER_TEMP\sample\99990001.png"
+          "===== PHASE D: proof WITH the shipped vendor.zip (reader should be on for a matching interpreter) =====" | Tee-Object -FilePath $env:CONSOLE -Append
+          & python "$env:RUNNER_TEMP\probe\ws_proof_reader.py" --tree "$cand\app" --sample $sample --expect "99990001" 2>&1 | Tee-Object -FilePath $env:CONSOLE -Append
+          "proof-with-reader exit: $LASTEXITCODE" | Tee-Object -FilePath $env:CONSOLE -Append
+          Copy-Item "$env:LOCALAPPDATA\WorkSuite\logs\boot.log" "$env:RUNNER_TEMP\out\boot-D-on.log" -Force
+          "===== PHASE D: proof WITHOUT vendor.zip (the Tesseract/QR path alone) =====" | Tee-Object -FilePath $env:CONSOLE -Append
+          Rename-Item "$cand\app\vendor.zip" "vendor.zip.off" -Force
+          & python "$env:RUNNER_TEMP\probe\ws_proof_reader.py" --tree "$cand\app" --sample $sample --expect "99990001" 2>&1 | Tee-Object -FilePath $env:CONSOLE -Append
+          "proof-without-reader exit: $LASTEXITCODE" | Tee-Object -FilePath $env:CONSOLE -Append
+          Rename-Item "$cand\app\vendor.zip.off" "vendor.zip" -Force
+          Copy-Item "$env:LOCALAPPDATA\WorkSuite\logs\boot.log" "$env:RUNNER_TEMP\out\boot-D-final.log" -Force
+
       - name: Install the rest of the program's own requirements (3.10 only, best effort)
+        if: env.LEGACY_PHASES == 'true'
         if: matrix.py == '3.10'
         continue-on-error: true
         shell: pwsh
@@ -557,6 +809,7 @@ jobs:
           & python -m pip list 2>&1 | Tee-Object -FilePath $env:CONSOLE -Append
 
       - name: Program preflight - ws-quickcheck (3.10 only, best effort)
+        if: env.LEGACY_PHASES == 'true'
         if: matrix.py == '3.10'
         continue-on-error: true
         shell: pwsh
@@ -576,6 +829,7 @@ jobs:
           if (Test-Path $bl) { Copy-Item $bl "$env:RUNNER_TEMP\out\boot-quickcheck.log" -Force }
 
       - name: Program preflight - ws-selftest (3.10 only, best effort)
+        if: env.LEGACY_PHASES == 'true'
         if: matrix.py == '3.10'
         continue-on-error: true
         shell: pwsh
