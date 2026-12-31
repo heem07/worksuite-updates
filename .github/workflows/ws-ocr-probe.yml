@@ -554,6 +554,49 @@ jobs:
           img.save(p)
           print("sample:", p, os.path.getsize(p), "bytes")
           '@ | Set-Content -Encoding utf8 -Path "$t\make_sample.py"
+          @'
+          """Download a GitHub release asset (including a draft's) without forwarding the token to the storage host.
+          Usage: python fetch_asset.py <out-file>   (reads PHASE_D_URL and GH_TOKEN from the environment)"""
+          import os
+          import shutil
+          import sys
+          import urllib.error
+          import urllib.request
+          
+          
+          class NoRedirect(urllib.request.HTTPRedirectHandler):
+              def redirect_request(self, *a, **k):
+                  return None
+          
+          
+          def main(out):
+              url = os.environ["PHASE_D_URL"]
+              tok = os.environ["GH_TOKEN"]
+              req = urllib.request.Request(url, headers={"Authorization": "Bearer " + tok,
+                                                        "Accept": "application/octet-stream",
+                                                        "User-Agent": "worksuite-probe"})
+              loc, code = None, None
+              try:
+                  with urllib.request.build_opener(NoRedirect).open(req, timeout=60) as r:
+                      code = r.status
+                      loc = r.headers.get("Location")
+              except urllib.error.HTTPError as e:
+                  code = e.code
+                  loc = e.headers.get("Location")
+              print("asset request: HTTP %s" % code)
+              if not loc:
+                  print("no Location header: the token may not be allowed to see this asset")
+                  return 2
+              print("redirect host: %s" % loc.split("/")[2])
+              with urllib.request.urlopen(loc, timeout=300) as r, open(out, "wb") as f:
+                  shutil.copyfileobj(r, f)
+              print("downloaded: %s bytes -> %s" % (os.path.getsize(out), out))
+              return 0
+          
+          
+          if __name__ == "__main__":
+              sys.exit(main(sys.argv[1]))
+          '@ | Set-Content -Encoding utf8 -Path "$t\fetch_asset.py"
           Get-ChildItem $t | Format-Table Name,Length | Out-String | Write-Host
 
       - name: Download the public release package and verify it
@@ -717,11 +760,8 @@ jobs:
           $env:CONSOLE = "$env:RUNNER_TEMP\out\console.log"
           $cand = "$env:RUNNER_TEMP\cand"
           "===== PHASE D: candidate package =====" | Tee-Object -FilePath $env:CONSOLE -Append
-          $hdr = curl.exe -s -D - -o NUL -H "Authorization: Bearer $env:GH_TOKEN" -H "Accept: application/octet-stream" "$env:PHASE_D_URL"
-          $loc = ($hdr | Select-String -Pattern '^location:\s*(\S+)' -CaseSensitive:$false).Matches.Groups[1].Value
-          if (-not $loc) { $hdr | Tee-Object -FilePath $env:CONSOLE -Append; throw "no redirect location from the asset URL" }
-          "asset redirect: " + $loc.Substring(0, [Math]::Min(90, $loc.Length)) | Tee-Object -FilePath $env:CONSOLE -Append
-          curl.exe -sL -m 300 -o "$env:RUNNER_TEMP\cand.zip" $loc
+          & python "$env:RUNNER_TEMP\probe\fetch_asset.py" "$env:RUNNER_TEMP\cand.zip" 2>&1 | Tee-Object -FilePath $env:CONSOLE -Append
+          if ($LASTEXITCODE -ne 0) { throw "the candidate asset could not be downloaded (exit $LASTEXITCODE)" }
           $len = (Get-Item "$env:RUNNER_TEMP\cand.zip").Length
           $sha = (Get-FileHash "$env:RUNNER_TEMP\cand.zip" -Algorithm SHA256).Hash.ToLower()
           "bytes  = $len" | Tee-Object -FilePath $env:CONSOLE -Append
