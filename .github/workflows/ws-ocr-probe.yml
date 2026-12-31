@@ -1,0 +1,587 @@
+name: ws-ocr-windows-probe
+# Real-Windows probe of WorkSuite's second reader (RapidOCR). Read-only against the public release
+# package: no release, tag, signature or version file is touched, and no user data is ever involved.
+# Every image used for timing is generated inside the job.
+on:
+  push:
+    paths:
+      - '.github/workflows/ws-ocr-probe.yml'
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  probe:
+    runs-on: windows-latest
+    timeout-minutes: 45
+    strategy:
+      fail-fast: false
+      matrix:
+        py: ['3.10', '3.12']
+    env:
+      PYTHONNOUSERSITE: '1'
+      PYTHONPATH: ''
+      PYTHONUTF8: '1'
+      WS_URL: https://github.com/heem07/worksuite-updates/releases/download/v4.2.26/WorkSuite_full_4.2.26.zip
+      WS_SIZE: '37019112'
+      WS_SHA: 9eed733292e4b33849d4bb3c308fb8197a5238e91d3d3d03f2ee5f6c3cf7b436
+    steps:
+      - name: Python ${{ matrix.py }} x64
+        uses: actions/setup-python@v5
+        with:
+          python-version: ${{ matrix.py }}
+          architecture: x64
+
+      - name: Interpreter identity
+        shell: pwsh
+        run: |
+          New-Item -ItemType Directory -Force -Path "$env:RUNNER_TEMP\out" | Out-Null
+          $env:CONSOLE = "$env:RUNNER_TEMP\out\console.log"
+          "===== interpreter =====" | Tee-Object -FilePath $env:CONSOLE -Append
+          & python -VV 2>&1 | Tee-Object -FilePath $env:CONSOLE -Append
+          "executable: " + (Get-Command python).Source | Tee-Object -FilePath $env:CONSOLE -Append
+          & python -c "import sys,site; print('sys.version', sys.version); print('prefix', sys.prefix); print('base_prefix', sys.base_prefix); print('site-packages', site.getsitepackages()); print('user site enabled', site.ENABLE_USER_SITE)" 2>&1 | Tee-Object -FilePath $env:CONSOLE -Append
+          "PYTHONNOUSERSITE=$env:PYTHONNOUSERSITE PYTHONPATH='$env:PYTHONPATH'" | Tee-Object -FilePath $env:CONSOLE -Append
+
+      - name: Write the probe scripts
+        shell: pwsh
+        run: |
+          $t = "$env:RUNNER_TEMP\probe"
+          New-Item -ItemType Directory -Force -Path $t | Out-Null
+          @'
+          """One import in a fresh process, with the full exception chain. Never fails the step: prints RESULT lines.
+          Usage: python probe_import.py <module> [--vendor <dir>] [--label <text>]
+          """
+          import importlib
+          import os
+          import sys
+          import traceback
+          
+          
+          def chain_lines(e):
+              out, seen, cur = [], set(), e
+              while cur is not None and id(cur) not in seen:
+                  seen.add(id(cur))
+                  out.append("%s: %s" % (type(cur).__name__, cur))
+                  nxt = getattr(cur, "__cause__", None)
+                  if nxt is None and not getattr(cur, "__suppress_context__", False):
+                      nxt = getattr(cur, "__context__", None)
+                  cur = nxt
+              return out
+          
+          
+          def site_packages_entries():
+              names = set()
+              for p in sys.path:
+                  if p and ("site-packages" in p or "dist-packages" in p):
+                      try:
+                          names.update(os.listdir(p))
+                      except OSError:
+                          pass
+              return names
+          
+          
+          def main(argv):
+              mod = argv[0]
+              vendor = None
+              label = ""
+              i = 1
+              while i < len(argv):
+                  if argv[i] == "--vendor":
+                      vendor = argv[i + 1]
+                      i += 2
+                  elif argv[i] == "--label":
+                      label = argv[i + 1]
+                      i += 2
+                  else:
+                      i += 1
+              print("----- import probe: %s %s" % (mod, ("(" + label + ")") if label else ""))
+              print("python: %s" % sys.version.replace("\n", " "))
+              print("executable: %s" % sys.executable)
+              print("prefix: %s" % sys.prefix)
+              print("PYTHONNOUSERSITE=%r PYTHONPATH=%r" % (os.environ.get("PYTHONNOUSERSITE"), os.environ.get("PYTHONPATH")))
+              print("site-packages has onnxruntime=%s rapidocr=%s numpy=%s cv2=%s PIL=%s" % tuple(
+                  any(n.lower() == k for n in site_packages_entries())
+                  for k in ("onnxruntime", "rapidocr_onnxruntime", "numpy", "cv2", "pil")))
+              if vendor:
+                  if not os.path.isdir(vendor):
+                      print("RESULT: FAIL  vendor dir missing: %s" % vendor)
+                      return 0
+                  sys.path.insert(0, vendor)
+                  print("vendor on sys.path[0]: %s" % vendor)
+              print("sys.path: %s" % sys.path)
+              try:
+                  m = importlib.import_module(mod)
+                  print("RESULT: OK   %s -> %s" % (mod, getattr(m, "__file__", "?")))
+              except BaseException as e:  # a native DLL failure can surface as OSError, not ImportError
+                  print("RESULT: FAIL %s" % mod)
+                  print("EXCEPTION: %s: %s" % (type(e).__name__, e))
+                  print("--- full traceback ---")
+                  print(traceback.format_exc())
+                  print("--- exception chain, outermost first ---")
+                  for n, line in enumerate(reversed(chain_lines(e))):
+                      print("  [%d] %s" % (n, line))
+              return 0
+          
+          
+          if __name__ == "__main__":
+              sys.exit(main(sys.argv[1:]))
+          '@ | Set-Content -Encoding utf8 -Path "$t\probe_import.py"
+          @'
+          """Every .pyd/.dll under a vendor folder: what it needs, what is present, and which pythonXY.dll it requires.
+          Pure standard library PE import-table reader (works on the runner, no dumpbin needed).
+          Usage: python dll_table.py <vendor-dir>
+          """
+          import os
+          import struct
+          import sys
+          
+          WINDOWS = os.name == "nt"
+          
+          
+          def _rva_to_off(rva, sections):
+              for va, vsz, raw, rawsz in sections:
+                  if va <= rva < va + max(vsz, rawsz):
+                      return raw + (rva - va)
+              return None
+          
+          
+          def pe_info(path):
+              with open(path, "rb") as f:
+                  d = f.read()
+              if d[:2] != b"MZ":
+                  return None
+              e = struct.unpack_from("<I", d, 0x3C)[0]
+              if d[e:e + 4] != b"PE\0\0":
+                  return None
+              coff = e + 4
+              machine, nsec, _ts, _sym, _nsym, optsz, _ch = struct.unpack_from("<HHIIIHH", d, coff)
+              opt = coff + 20
+              magic = struct.unpack_from("<H", d, opt)[0]
+              pe32plus = magic == 0x20B
+              dd = opt + (112 if pe32plus else 96)
+              nrva = struct.unpack_from("<I", d, dd - 4)[0]
+              dirs = [struct.unpack_from("<II", d, dd + 8 * i) for i in range(min(nrva, 16))]
+              sec = opt + optsz
+              sections = []
+              for i in range(nsec):
+                  base = sec + 40 * i
+                  vsz, va, rawsz, raw = struct.unpack_from("<IIII", d, base + 8)
+                  sections.append((va, vsz, raw, rawsz))
+              arch = {0x8664: "x64", 0x14C: "x86", 0xAA64: "arm64"}.get(machine, hex(machine))
+          
+              def read_names(rva):
+                  names = []
+                  off = _rva_to_off(rva, sections)
+                  if off is None:
+                      return names
+                  i = 0
+                  while True:
+                      ent = struct.unpack_from("<IIIII", d, off + 20 * i)
+                      if not any(ent):
+                          break
+                      noff = _rva_to_off(ent[3], sections)
+                      if noff is None:
+                          break
+                      end = d.index(b"\0", noff)
+                      names.append(d[noff:end].decode("ascii", "replace"))
+                      i += 1
+                  return names
+          
+              imports = read_names(dirs[1][0]) if len(dirs) > 1 and dirs[1][0] else []
+              delay = read_names(dirs[13][0]) if len(dirs) > 13 and dirs[13][0] else []
+              return {"arch": arch, "imports": imports, "delay": delay}
+          
+          
+          def search_dirs(pe_dir, vendor):
+              dirs = [pe_dir, vendor, os.path.dirname(sys.executable), sys.prefix, sys.base_prefix]
+              if WINDOWS:
+                  windir = os.environ.get("WINDIR", r"C:\Windows")
+                  dirs += [os.path.join(windir, "System32"), windir, os.path.join(windir, "SysWOW64")]
+              for p in (os.environ.get("PATH") or "").split(os.pathsep):
+                  if p:
+                      dirs.append(p)
+              seen, out = set(), []
+              for d in dirs:
+                  k = os.path.normcase(os.path.abspath(d)) if d else d
+                  if d and k not in seen and os.path.isdir(d):
+                      seen.add(k)
+                      out.append(d)
+              return out
+          
+          
+          def find_dll(name, dirs):
+              for d in dirs:
+                  p = os.path.join(d, name)
+                  if os.path.isfile(p):
+                      return p
+              return None
+          
+          
+          def main(argv):
+              vendor = os.path.abspath(argv[0])
+              print("=== DLL table for %s" % vendor)
+              print("python: %s" % sys.version.replace("\n", " "))
+              print("executable: %s" % sys.executable)
+              print("interpreter dir: %s" % os.path.dirname(sys.executable))
+              try:
+                  print("interpreter dir contents (python*.dll / vcruntime* / msvcp*): %s" % sorted(
+                      n for n in os.listdir(os.path.dirname(sys.executable))
+                      if n.lower().startswith(("python", "vcruntime", "msvcp"))))
+              except OSError as e:
+                  print("interpreter dir unreadable: %s" % e)
+              if WINDOWS:
+                  sd = os.path.join(os.environ.get("WINDIR", r"C:\Windows"), "System32")
+                  try:
+                      print("System32 vcruntime/msvcp: %s" % sorted(
+                          n for n in os.listdir(sd) if n.lower().startswith(("vcruntime", "msvcp"))))
+                  except OSError as e:
+                      print("System32 unreadable: %s" % e)
+          
+              binaries = []
+              for root, _dirs, files in os.walk(vendor):
+                  for f in files:
+                      if f.lower().endswith((".pyd", ".dll")):
+                          binaries.append(os.path.join(root, f))
+              binaries.sort()
+              print("=== %d binary modules found" % len(binaries))
+              need_python = {}
+              missing_all = {}
+              for path in binaries:
+                  info = pe_info(path)
+                  rel = os.path.relpath(path, vendor)
+                  if info is None:
+                      print("\n-- %s : NOT A PE FILE" % rel)
+                      continue
+                  print("\n-- %s [%s]" % (rel, info["arch"]))
+                  print("   imports (%d): %s" % (len(info["imports"]), ", ".join(info["imports"]) or "none"))
+                  if info["delay"]:
+                      print("   delay-load (%d): %s" % (len(info["delay"]), ", ".join(info["delay"])))
+                  dirs = search_dirs(os.path.dirname(path), vendor)
+                  for dll in info["imports"] + info["delay"]:
+                      if dll.lower().startswith("python") and dll.lower().endswith(".dll"):
+                          need_python.setdefault(rel, set()).add(dll)
+                      found = find_dll(dll, dirs)
+                      mark = "PRESENT " + found if found else "MISSING "
+                      print("   %s %s" % (mark, dll))
+                      if not found:
+                          missing_all.setdefault(rel, []).append(dll)
+          
+              print("\n=== pythonXY.dll requirement per compiled module (the decisive table)")
+              for rel in sorted(need_python):
+                  for dll in sorted(need_python[rel]):
+                      found = find_dll(dll, search_dirs(os.path.dirname(os.path.join(vendor, rel)), vendor))
+                      print("   %-55s needs %-16s %s" % (rel, dll, ("present at " + found) if found else "ABSENT"))
+              print("\n=== modules with any missing dependency")
+              if not missing_all:
+                  print("   none")
+              for rel in sorted(missing_all):
+                  print("   %-55s missing: %s" % (rel, ", ".join(missing_all[rel])))
+              return 0
+          
+          
+          if __name__ == "__main__":
+              sys.exit(main(sys.argv[1:]))
+          '@ | Set-Content -Encoding utf8 -Path "$t\dll_table.py"
+          @'
+          """Runs the program's OWN second-reader path headless: engines/ocr_rapid.available(), then a synthetic page.
+          No Qt, no window, no user data. Everything measured here is a synthetic image generated in this process.
+          Usage: python ocr_probe.py <app-dir> [--timing]
+          """
+          import os
+          import statistics
+          import sys
+          import time
+          
+          
+          def synthetic_page():
+              import numpy as np
+              from PIL import Image, ImageDraw, ImageFont
+              w, h = 1654, 2339  # A4 at 200 dpi, the size the program renders a page at
+              img = Image.new("RGB", (w, h), "white")
+              d = ImageDraw.Draw(img)
+          
+              def font(size):
+                  for name in ("arial.ttf", "segoeui.ttf", "DejaVuSans.ttf"):
+                      for base in (r"C:\Windows\Fonts", "/usr/share/fonts/truetype/dejavu"):
+                          p = os.path.join(base, name)
+                          if os.path.isfile(p):
+                              try:
+                                  return ImageFont.truetype(p, size)
+                              except OSError:
+                                  pass
+                  return ImageFont.load_default()
+          
+              f_big, f_small = font(46), font(28)
+              d.text((980, 120), "12345678", fill="black", font=f_big)          # a fake printed number, made here
+              d.text((150, 90), "SYNTHETIC TEST PAGE", fill="black", font=f_small)
+              for i in range(14):
+                  d.text((150, 420 + i * 110), "sample line %d of a clear page, no real document" % (i + 1), fill="black", font=f_small)
+              return img
+          
+          
+          def main(argv):
+              app = os.path.abspath(argv[0])
+              timing = "--timing" in argv
+              sys.path.insert(0, app)
+              print("app dir: %s" % app)
+              from core import portable as P
+              from core import bootlog as B
+              print("boot.log path: %s" % B.path())
+              root = P.root()
+              print("portable root: %s" % root)
+              from engines import ocr_rapid as R
+              base = None
+              try:
+                  base = R._vendor_base()
+                  print("vendor base: %s" % base)
+                  print("vendor dir exists: %s | _vendor_ok: %s" % (os.path.isdir(str(base)), R._vendor_ok(base)))
+                  n = 0
+                  for _r, _d, files in os.walk(str(base)):
+                      n += len(files)
+                  print("files under vendor base: %d" % n)
+              except Exception as e:
+                  print("vendor base lookup failed: %r" % (e,))
+              t0 = time.perf_counter()
+              eng, why = R.available()
+              dt = time.perf_counter() - t0
+              print("RESULT available(): engine=%s why=%r seconds=%.2f" % (bool(eng), why, dt))
+              print("state: %r" % (R._STATE,))
+              if eng is None:
+                  print("----- raw first-attempt error (the one 4.2.26 hides by overwriting it with the second attempt) -----")
+                  try:
+                      v = R._load(True)
+                      print("_load(True) returned: %r" % (v,))
+                  except BaseException as e:
+                      import traceback
+                      print("RAW EXCEPTION: %s: %s" % (type(e).__name__, e))
+                      print(traceback.format_exc())
+              if timing:
+                  if eng is None:
+                      print("TIMING: not measured, the second reader is off in this environment")
+                  else:
+                      import numpy as np
+                      img = synthetic_page()
+                      rgb = np.asarray(img)
+                      page_times = []
+                      for _ in range(3):
+                          t = time.perf_counter()
+                          found = R.digits_on_page(rgb)
+                          page_times.append(time.perf_counter() - t)
+                      print("TIMING full synthetic page: runs=%s median=%.2f s digits_found=%s" % (
+                          [round(x, 2) for x in page_times], statistics.median(page_times), sorted(found)))
+                      crop = img.crop((940, 100, 1300, 190))
+                      crop = crop.resize((crop.width * 3, crop.height * 3))
+                      crop_rgb = np.asarray(crop)
+                      crop_times = []
+                      for _ in range(3):
+                          t = time.perf_counter()
+                          res, _el = eng(crop_rgb)
+                          crop_times.append(time.perf_counter() - t)
+                      print("TIMING printed-number cell (3x crop, the call naming uses): runs=%s median=%.2f s texts=%s" % (
+                          [round(x, 2) for x in crop_times], statistics.median(crop_times),
+                          [str(it[1]) for it in (res or [])]))
+              print("----- boot.log -----")
+              try:
+                  p = B.path()
+                  if os.path.isfile(p):
+                      with open(p, "r", encoding="utf-8", errors="replace") as f:
+                          print(f.read())
+                  else:
+                      print("(no boot.log written)")
+              except Exception as e:
+                  print("(boot.log unreadable: %r)" % (e,))
+              return 0
+          
+          
+          if __name__ == "__main__":
+              sys.exit(main(sys.argv[1:]))
+          '@ | Set-Content -Encoding utf8 -Path "$t\ocr_probe.py"
+          Get-ChildItem $t | Format-Table Name,Length | Out-String | Write-Host
+
+      - name: Download the public release package and verify it
+        shell: pwsh
+        run: |
+          $env:CONSOLE = "$env:RUNNER_TEMP\out\console.log"
+          $zip = "$env:RUNNER_TEMP\ws.zip"
+          "===== download =====" | Tee-Object -FilePath $env:CONSOLE -Append
+          Invoke-WebRequest -Uri $env:WS_URL -OutFile $zip -UseBasicParsing
+          $len = (Get-Item $zip).Length
+          $sha = (Get-FileHash $zip -Algorithm SHA256).Hash.ToLower()
+          "bytes  = $len" | Tee-Object -FilePath $env:CONSOLE -Append
+          "sha256 = $sha" | Tee-Object -FilePath $env:CONSOLE -Append
+          if ($len -ne [int64]$env:WS_SIZE) { throw "size mismatch: $len != $env:WS_SIZE" }
+          if ($sha -ne $env:WS_SHA) { throw "sha256 mismatch: $sha" }
+          "hash verified" | Tee-Object -FilePath $env:CONSOLE -Append
+
+      - name: Build the portable layout the release expects
+        shell: pwsh
+        run: |
+          $env:CONSOLE = "$env:RUNNER_TEMP\out\console.log"
+          $root = "$env:RUNNER_TEMP\portable"
+          "===== layout =====" | Tee-Object -FilePath $env:CONSOLE -Append
+          if (Test-Path $root) { Remove-Item $root -Recurse -Force }
+          New-Item -ItemType Directory -Force -Path "$root\app" | Out-Null
+          Expand-Archive -Path "$env:RUNNER_TEMP\ws.zip" -DestinationPath "$root\app" -Force
+          New-Item -ItemType Directory -Force -Path "$root\data" | Out-Null
+          Set-Content -Path "$root\portable.flag" -Value "" -NoNewline
+          $appFiles = (Get-ChildItem "$root\app" -Recurse -File).Count
+          "app\ entries (files): $appFiles" | Tee-Object -FilePath $env:CONSOLE -Append
+          "app\ top level: " + ((Get-ChildItem "$root\app" | Select-Object -ExpandProperty Name) -join ', ') | Tee-Object -FilePath $env:CONSOLE -Append
+          Add-Type -AssemblyName System.IO.Compression.FileSystem
+          [IO.Compression.ZipFile]::ExtractToDirectory("$root\app\vendor.zip", "$root\data\vendor")
+          $vFiles = (Get-ChildItem "$root\data\vendor" -Recurse -File).Count
+          "data\vendor entries (files): $vFiles" | Tee-Object -FilePath $env:CONSOLE -Append
+          "data\vendor top level: " + ((Get-ChildItem "$root\data\vendor" | Select-Object -ExpandProperty Name) -join ', ') | Tee-Object -FilePath $env:CONSOLE -Append
+          "vendor.zip left in place: " + (Test-Path "$root\app\vendor.zip") | Tee-Object -FilePath $env:CONSOLE -Append
+          "root = $root" | Tee-Object -FilePath $env:CONSOLE -Append
+
+      - name: Phase A - import probes on a clean interpreter (nothing installed)
+        shell: pwsh
+        run: |
+          $env:CONSOLE = "$env:RUNNER_TEMP\out\console.log"
+          $root = "$env:RUNNER_TEMP\portable"
+          $v = "$root\data\vendor"
+          "===== PHASE A: clean interpreter, vendor on sys.path =====" | Tee-Object -FilePath $env:CONSOLE -Append
+          $mods = @('rapidocr_onnxruntime','onnxruntime','onnxruntime.capi.onnxruntime_pybind11_state','cv2','numpy','PIL','yaml._yaml','pyclipper','shapely')
+          foreach ($m in $mods) {
+            & python "$env:RUNNER_TEMP\probe\probe_import.py" $m --vendor $v --label "phaseA-clean" 2>&1 | Tee-Object -FilePath $env:CONSOLE -Append
+          }
+
+      - name: Phase A - the program's own second-reader path, data\vendor emptied first
+        shell: pwsh
+        run: |
+          $env:CONSOLE = "$env:RUNNER_TEMP\out\console.log"
+          $root = "$env:RUNNER_TEMP\portable"
+          $env:WORKSUITE_ROOT = "$root\"
+          $env:WORKSUITE_PORTABLE = '1'
+          $env:LOCALAPPDATA = "$env:RUNNER_TEMP\lad"
+          "===== PHASE A: ocr_rapid.available() with data\vendor emptied (first-run path) =====" | Tee-Object -FilePath $env:CONSOLE -Append
+          Remove-Item "$root\data\vendor" -Recurse -Force -ErrorAction SilentlyContinue
+          Push-Location $root
+          & python "$env:RUNNER_TEMP\probe\ocr_probe.py" "$root\app" --timing 2>&1 | Tee-Object -FilePath $env:CONSOLE -Append
+          "harness exit: $LASTEXITCODE" | Tee-Object -FilePath $env:CONSOLE -Append
+          Pop-Location
+          $bl = "$env:LOCALAPPDATA\WorkSuite\logs\boot.log"
+          if (Test-Path $bl) { Copy-Item $bl "$env:RUNNER_TEMP\out\boot-A.log" -Force }
+
+      - name: DLL needs versus present
+        shell: pwsh
+        run: |
+          $env:CONSOLE = "$env:RUNNER_TEMP\out\console.log"
+          $root = "$env:RUNNER_TEMP\portable"
+          "===== DLL TABLE =====" | Tee-Object -FilePath $env:CONSOLE -Append
+          if (-not (Test-Path "$root\data\vendor")) {
+            Add-Type -AssemblyName System.IO.Compression.FileSystem
+            [IO.Compression.ZipFile]::ExtractToDirectory("$root\app\vendor.zip", "$root\data\vendor")
+            "vendor was missing after the harness run: re-extracted from vendor.zip for the table" | Tee-Object -FilePath $env:CONSOLE -Append
+          }
+          & python "$env:RUNNER_TEMP\probe\dll_table.py" "$root\data\vendor" 2>&1 | Tee-Object -FilePath $env:CONSOLE -Append
+
+      - name: Phase B - add the packages vendor.zip does not carry
+        shell: pwsh
+        run: |
+          $env:CONSOLE = "$env:RUNNER_TEMP\out\console.log"
+          "===== PHASE B: numpy, opencv, pillow only (never onnxruntime or rapidocr) =====" | Tee-Object -FilePath $env:CONSOLE -Append
+          & python -m pip install --disable-pip-version-check --no-input numpy opencv-python-headless pillow 2>&1 | Tee-Object -FilePath $env:CONSOLE -Append
+          & python -m pip list 2>&1 | Tee-Object -FilePath $env:CONSOLE -Append
+
+      - name: Phase B - import probes again
+        shell: pwsh
+        run: |
+          $env:CONSOLE = "$env:RUNNER_TEMP\out\console.log"
+          $root = "$env:RUNNER_TEMP\portable"
+          $v = "$root\data\vendor"
+          "===== PHASE B: with numpy/cv2/PIL, vendor on sys.path =====" | Tee-Object -FilePath $env:CONSOLE -Append
+          $mods = @('rapidocr_onnxruntime','onnxruntime','onnxruntime.capi.onnxruntime_pybind11_state','cv2','numpy','PIL','yaml._yaml','pyclipper','shapely')
+          foreach ($m in $mods) {
+            & python "$env:RUNNER_TEMP\probe\probe_import.py" $m --vendor $v --label "phaseB-deps" 2>&1 | Tee-Object -FilePath $env:CONSOLE -Append
+          }
+
+      - name: Phase B - the program's own second-reader path and the per-page timing
+        shell: pwsh
+        run: |
+          $env:CONSOLE = "$env:RUNNER_TEMP\out\console.log"
+          $root = "$env:RUNNER_TEMP\portable"
+          $env:WORKSUITE_ROOT = "$root\"
+          $env:WORKSUITE_PORTABLE = '1'
+          $env:LOCALAPPDATA = "$env:RUNNER_TEMP\lad"
+          "===== PHASE B: ocr_rapid.available() + synthetic-page timing =====" | Tee-Object -FilePath $env:CONSOLE -Append
+          Push-Location $root
+          & python "$env:RUNNER_TEMP\probe\ocr_probe.py" "$root\app" --timing 2>&1 | Tee-Object -FilePath $env:CONSOLE -Append
+          "harness exit: $LASTEXITCODE" | Tee-Object -FilePath $env:CONSOLE -Append
+          Pop-Location
+          $bl = "$env:LOCALAPPDATA\WorkSuite\logs\boot.log"
+          if (Test-Path $bl) { Copy-Item $bl "$env:RUNNER_TEMP\out\boot-B.log" -Force }
+
+      - name: Install the rest of the program's own requirements (3.10 only, best effort)
+        if: matrix.py == '3.10'
+        continue-on-error: true
+        shell: pwsh
+        run: |
+          $env:CONSOLE = "$env:RUNNER_TEMP\out\console.log"
+          $root = "$env:RUNNER_TEMP\portable"
+          "===== app requirements (onnxruntime, rapidocr-onnxruntime and pyinstaller left out on purpose) =====" | Tee-Object -FilePath $env:CONSOLE -Append
+          Get-Content "$root\app\requirements.txt" | Where-Object { $_ -notmatch '^(onnxruntime|rapidocr-onnxruntime|pyinstaller)' } | Set-Content "$env:RUNNER_TEMP\req.txt" -Encoding utf8
+          Get-Content "$env:RUNNER_TEMP\req.txt" | Tee-Object -FilePath $env:CONSOLE -Append
+          & python -m pip install --disable-pip-version-check --no-input -r "$env:RUNNER_TEMP\req.txt" 2>&1 | Tee-Object -FilePath $env:CONSOLE -Append
+          & python -m pip list 2>&1 | Tee-Object -FilePath $env:CONSOLE -Append
+
+      - name: Program preflight - ws-quickcheck (3.10 only, best effort)
+        if: matrix.py == '3.10'
+        continue-on-error: true
+        shell: pwsh
+        run: |
+          $env:CONSOLE = "$env:RUNNER_TEMP\out\console.log"
+          $root = "$env:RUNNER_TEMP\portable"
+          $env:WORKSUITE_ROOT = "$root\"
+          $env:WORKSUITE_PORTABLE = '1'
+          $env:LOCALAPPDATA = "$env:RUNNER_TEMP\lad"
+          $env:QT_QPA_PLATFORM = 'offscreen'
+          "===== --ws-quickcheck =====" | Tee-Object -FilePath $env:CONSOLE -Append
+          Push-Location $root
+          & python "$root\app\app.py" --ws-quickcheck 2>&1 | Tee-Object -FilePath $env:CONSOLE -Append
+          "quickcheck exit: $LASTEXITCODE" | Tee-Object -FilePath $env:CONSOLE -Append
+          Pop-Location
+          $bl = "$env:LOCALAPPDATA\WorkSuite\logs\boot.log"
+          if (Test-Path $bl) { Copy-Item $bl "$env:RUNNER_TEMP\out\boot-quickcheck.log" -Force }
+
+      - name: Program preflight - ws-selftest (3.10 only, best effort)
+        if: matrix.py == '3.10'
+        continue-on-error: true
+        shell: pwsh
+        run: |
+          $env:CONSOLE = "$env:RUNNER_TEMP\out\console.log"
+          $root = "$env:RUNNER_TEMP\portable"
+          $env:WORKSUITE_ROOT = "$root\"
+          $env:WORKSUITE_PORTABLE = '1'
+          $env:LOCALAPPDATA = "$env:RUNNER_TEMP\lad"
+          $env:QT_QPA_PLATFORM = 'offscreen'
+          "===== --ws-selftest =====" | Tee-Object -FilePath $env:CONSOLE -Append
+          Push-Location $root
+          & python "$root\app\app.py" --ws-selftest 2>&1 | Tee-Object -FilePath $env:CONSOLE -Append
+          "selftest exit: $LASTEXITCODE" | Tee-Object -FilePath $env:CONSOLE -Append
+          Pop-Location
+          if (Test-Path "$root\app\selftest.json") { Copy-Item "$root\app\selftest.json" "$env:RUNNER_TEMP\out\selftest.json" -Force }
+
+      - name: Collect boot.log
+        if: always()
+        shell: pwsh
+        run: |
+          $bl = "$env:RUNNER_TEMP\lad\WorkSuite\logs\boot.log"
+          if (Test-Path $bl) {
+            Copy-Item $bl "$env:RUNNER_TEMP\out\boot-final.log" -Force
+            "===== boot.log ====="
+            Get-Content $bl
+          } else { "no boot.log was written" }
+
+      - name: Upload the evidence
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: ws-ocr-probe-py${{ matrix.py }}
+          path: |
+            ${{ runner.temp }}/out/**
+            ${{ runner.temp }}/lad/WorkSuite/logs/boot.log
+          if-no-files-found: warn
