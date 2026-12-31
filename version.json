@@ -1,7 +1,7 @@
 {
- "version": "4.2.27",
- "build_number": 40227,
- "released_at": "2026-12-31T12:10:00Z",
+ "version": "4.2.28",
+ "build_number": 40228,
+ "released_at": "2026-12-31T12:40:00Z",
  "expires": "2027-12-31T23:59:59Z",
  "big": false,
  "schema": 1,
@@ -10,14 +10,14 @@
  "deleted": [],
  "vendor_abi": "cp312",
  "delta": {
-  "url": "https://github.com/heem07/worksuite-updates/releases/download/v4.2.27/WorkSuite_delta_4.2.27.zip",
-  "size": 39052068,
-  "sha256": "68d152c16ce6fcadf30e4edcce76522334b284fde638536c51d8225fd5feb3d4"
+  "url": "https://github.com/heem07/worksuite-updates/releases/download/v4.2.28/WorkSuite_delta_4.2.28.zip",
+  "size": 39052972,
+  "sha256": "84f58a69c62bc3b5ac474ea2d618b0a71b7e6337f0db8540c67c31f17921aaf6"
  },
  "full": {
-  "url": "https://github.com/heem07/worksuite-updates/releases/download/v4.2.27/WorkSuite_full_4.2.27.zip",
-  "size": 39607111,
-  "sha256": "42d9d06f4e8940646662069998a3a413e49b70c5671cfe382fff00a38d6270ae"
+  "url": "https://github.com/heem07/worksuite-updates/releases/download/v4.2.28/WorkSuite_full_4.2.28.zip",
+  "size": 39608015,
+  "sha256": "4cc6846f1d77fc714b0d5552a4d585c35cb37aa7bc868c35381bd2181000276d"
  },
  "files": [
   {
@@ -282,7 +282,7 @@
   },
   {
    "path": "engines/app_version.py",
-   "sha256": "56e632b7af42433c1e23fb2d30d2d65f654b279bcdcf8d500b53cfd81fe33ee1",
+   "sha256": "f11c039e1c21ffab2edbc7ee2ddf36556fb8c2ea9846112ffd21ed95894e5187",
    "size": 103
   },
   {
@@ -402,8 +402,8 @@
   },
   {
    "path": "engines/ocr_rapid.py",
-   "sha256": "5e7c14739c1d7e36ce97255d7bfbdadd7c0db9de8a63573627b51a267462c5b1",
-   "size": 13533
+   "sha256": "5e32852d68bfc188356a527e1e7faf5add47c7410cf9b06aa4f610273b691262",
+   "size": 16486
   },
   {
    "path": "engines/orient_engine.py",
@@ -672,15 +672,15 @@
   }
  ],
  "notes_ar": [
-  "القارئ التاني: النسخة المرفقة جوه البرنامج بقت مبنية لنفس بايثون البرنامج (cp312) وبتضم ملفات GEOS اللي كانت ناقصة، فالقراءة التانية بقت تشتغل من غير ما تعتمد على اللي متثبت على الجهاز.",
-  "لو نسخة بايثون البرنامج مش مطابقة للنسخة اللي الزيب مبني عليها، الرسالة بقت تقولها بالاسم بدل رسالة DLL غامضة: «the shipped reader is built for cp312 and this program runs …».",
-  "سببين منفصلين في اللوج: «vendor:» للمحرك المرفق و«installed:» للنسخة اللي على الجهاز، بدل ما واحد يمسح التاني.",
-  "بعد كل فك البرنامج بيصفّي كاش الاستيراد، ولو data\\vendor فيه المحرك كامل بيستخدمه من غير ما يحتاج vendor.zip."
+  "القارئ التاني: البرنامج بقى بيتأكد إن فولدر data\\vendor هو اللي طالع من نفس ملف vendor.zip اللي مع النسخة الحالية — نفس نسخة بايثون ونفس بصمة الملف. لو اتغيّر أي حاجة، الفولدر بيتمسح ويتفك من جديد مرة واحدة، والسبب بيتكتب في boot.log.",
+  "ده اللي كان بيخلي التحديث ما يصلّحش القارئ على أي جهاز اشتغل قبل كده: الفولدر القديم كان بيفضل مكانه والعلامة بتقول «خلصت».",
+  "رسالة السبب بقت صريحة: «vendor:» للمحرك المرفق و«installed:» للنسخة اللي على الجهاز، ولو نسخة بايثون مش مطابقة بتتقال بالاسم.",
+  "لو القارئ مش متاح لأي سبب، البرنامج بيفتح ويسمّي عادي — القارئ بيتقفل بسطر واحد صادق في اللوج."
  ],
  "notes_en": [
-  "The reader bundled inside the program is now built for the same Python the program runs (cp312) and carries the GEOS files that were missing, so the second read no longer depends on what happens to be installed on the machine.",
-  "When the program's Python and the bundle do not match, the message now names it instead of showing a bare DLL error: 'the shipped reader is built for cp312 and this program runs ...'.",
-  "Two separate reasons in the log: 'vendor:' for the bundled engine and 'installed:' for the one on the machine, instead of one overwriting the other.",
-  "The import caches are cleared after every unpack, and a complete data\\vendor is used without needing vendor.zip at all."
+  "The second reader now checks that data\\vendor is the folder produced by the very vendor.zip shipped with this build - same Python tag and same file hash. Anything different and the folder is dropped and unpacked once more, with the reason in boot.log.",
+  "That is what stopped an update from fixing the reader on any machine that had run an earlier build: the old folder stayed and its marker said 'done'.",
+  "The reason line is explicit: 'vendor:' for the bundled engine and 'installed:' for the one on the machine, and a Python mismatch is named in plain words.",
+  "If the reader is unavailable for any reason the program still opens and names files - the reader is off with one honest line in the log."
  ]
 }
