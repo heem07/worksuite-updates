@@ -1,6 +1,6 @@
 {
- "version": "4.2.15",
- "build_number": 40215,
+ "version": "4.2.16",
+ "build_number": 40216,
  "released_at": "2026-12-30T10:55:00Z",
  "expires": "2027-12-31T23:59:59Z",
  "big": false,
@@ -9,14 +9,14 @@
  "min_allowed_build": 40206,
  "deleted": [],
  "delta": {
-  "url": "https://github.com/heem07/worksuite-updates/releases/download/v4.2.15/WorkSuite_delta_4.2.15.zip",
-  "size": 135301,
-  "sha256": "99bd43d1f776f4fff3f58250880cbaa8766e4047c8c0de1c4bbb48793469921e"
+  "url": "https://github.com/heem07/worksuite-updates/releases/download/v4.2.16/WorkSuite_delta_4.2.16.zip",
+  "size": 135417,
+  "sha256": "3dad0cb126c2ec8b77368bc2434811757e55cb8af141ab57ae80e29d48d4088c"
  },
  "full": {
-  "url": "https://github.com/heem07/worksuite-updates/releases/download/v4.2.15/WorkSuite_full_4.2.15.zip",
-  "size": 37016224,
-  "sha256": "d12d81218f800c74625c82b447f063a726280b7525654e27fa6d23c0a22f7e69"
+  "url": "https://github.com/heem07/worksuite-updates/releases/download/v4.2.16/WorkSuite_full_4.2.16.zip",
+  "size": 37016340,
+  "sha256": "d5fee2c72329354830a7be74632f0a6e03c8519c763c070888c2f389fa34d48e"
  },
  "files": [
   {
@@ -281,7 +281,7 @@
   },
   {
    "path": "engines/app_version.py",
-   "sha256": "095a8fd2dee7578926526ba5b1aee0d4f13a4dba4939c8d8d3d4eaa828fc3cb9",
+   "sha256": "029dd32e96a20d08a444058f0aa4c1a8d03c1dbe878ec0e7c1ac43070dab5d53",
    "size": 103
   },
   {
@@ -381,8 +381,8 @@
   },
   {
    "path": "engines/naming_core.py",
-   "sha256": "aa97a92a0f4b0837d65ec49b39f48594160b2915ca55b9d6b4a6f2bf0524acc9",
-   "size": 53184
+   "sha256": "7916636f0451ea81d6ea0ff023230736e2b0dab9ba9eca464c4d188b50ea0f50",
+   "size": 53525
   },
   {
    "path": "engines/naming_engine.py",
