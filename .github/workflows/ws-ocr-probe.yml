@@ -795,8 +795,7 @@ jobs:
           Copy-Item "$env:LOCALAPPDATA\WorkSuite\logs\boot.log" "$env:RUNNER_TEMP\out\boot-D-final.log" -Force
 
       - name: Install the rest of the program's own requirements (3.10 only, best effort)
-        if: env.LEGACY_PHASES == 'true'
-        if: matrix.py == '3.10'
+        if: matrix.py == '3.10' && env.LEGACY_PHASES == 'true'
         continue-on-error: true
         shell: pwsh
         run: |
@@ -809,8 +808,7 @@ jobs:
           & python -m pip list 2>&1 | Tee-Object -FilePath $env:CONSOLE -Append
 
       - name: Program preflight - ws-quickcheck (3.10 only, best effort)
-        if: env.LEGACY_PHASES == 'true'
-        if: matrix.py == '3.10'
+        if: matrix.py == '3.10' && env.LEGACY_PHASES == 'true'
         continue-on-error: true
         shell: pwsh
         run: |
@@ -829,8 +827,7 @@ jobs:
           if (Test-Path $bl) { Copy-Item $bl "$env:RUNNER_TEMP\out\boot-quickcheck.log" -Force }
 
       - name: Program preflight - ws-selftest (3.10 only, best effort)
-        if: env.LEGACY_PHASES == 'true'
-        if: matrix.py == '3.10'
+        if: matrix.py == '3.10' && env.LEGACY_PHASES == 'true'
         continue-on-error: true
         shell: pwsh
         run: |
