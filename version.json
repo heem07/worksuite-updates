@@ -1,7 +1,7 @@
 {
- "version": "4.2.28",
- "build_number": 40228,
- "released_at": "2026-12-31T12:40:00Z",
+ "version": "4.2.29",
+ "build_number": 40229,
+ "released_at": "2026-12-31T14:20:00Z",
  "expires": "2027-12-31T23:59:59Z",
  "big": false,
  "schema": 1,
@@ -10,14 +10,14 @@
  "deleted": [],
  "vendor_abi": "cp312",
  "delta": {
-  "url": "https://github.com/heem07/worksuite-updates/releases/download/v4.2.28/WorkSuite_delta_4.2.28.zip",
-  "size": 39052972,
-  "sha256": "84f58a69c62bc3b5ac474ea2d618b0a71b7e6337f0db8540c67c31f17921aaf6"
+  "url": "https://github.com/heem07/worksuite-updates/releases/download/v4.2.29/WorkSuite_delta_4.2.29.zip",
+  "size": 39060669,
+  "sha256": "ee49be6b908830cc26238a2a59ba027d578bc8c19373cd571fac9c44ecc4bcaf"
  },
  "full": {
-  "url": "https://github.com/heem07/worksuite-updates/releases/download/v4.2.28/WorkSuite_full_4.2.28.zip",
-  "size": 39608015,
-  "sha256": "4cc6846f1d77fc714b0d5552a4d585c35cb37aa7bc868c35381bd2181000276d"
+  "url": "https://github.com/heem07/worksuite-updates/releases/download/v4.2.29/WorkSuite_full_4.2.29.zip",
+  "size": 39609445,
+  "sha256": "411535b921e3f3530cd9ee38ecb67b3a923e9b6742e6741c08a7e1308a579255"
  },
  "files": [
   {
@@ -197,8 +197,8 @@
   },
   {
    "path": "core/profile.py",
-   "sha256": "84432cb83b98eaa3cafcee9083e862d8166304aeb6af3aaa76cdfd0a1fe37412",
-   "size": 16139
+   "sha256": "a4f092cb1289184b765bda23e0bd92599856b73fd409d44b91aff60eca6519a3",
+   "size": 17446
   },
   {
    "path": "core/pyside_guard.py",
@@ -282,7 +282,7 @@
   },
   {
    "path": "engines/app_version.py",
-   "sha256": "f11c039e1c21ffab2edbc7ee2ddf36556fb8c2ea9846112ffd21ed95894e5187",
+   "sha256": "934502839b5d2a6f2d732d1586fb79cd685452e89a8cb2a44a3a49f83c111689",
    "size": 103
   },
   {
@@ -377,8 +377,8 @@
   },
   {
    "path": "engines/namer_engine.py",
-   "sha256": "f526d584acae15e977066ce4d2da56bf71dcf4730a90015f8d83384718036973",
-   "size": 79317
+   "sha256": "203f76b1c9f29049cf8d9e9000f429c25ddd3f0fc88ce81af18b8a0aec75d6de",
+   "size": 80685
   },
   {
    "path": "engines/naming_core.py",
@@ -402,8 +402,8 @@
   },
   {
    "path": "engines/ocr_rapid.py",
-   "sha256": "5e32852d68bfc188356a527e1e7faf5add47c7410cf9b06aa4f610273b691262",
-   "size": 16486
+   "sha256": "e3845dbe7d2b065da797e3bbff1a7f8319b672034425fb6b41167d1544caab47",
+   "size": 18383
   },
   {
    "path": "engines/orient_engine.py",
@@ -672,15 +672,15 @@
   }
  ],
  "notes_ar": [
-  "القارئ التاني: البرنامج بقى بيتأكد إن فولدر data\\vendor هو اللي طالع من نفس ملف vendor.zip اللي مع النسخة الحالية — نفس نسخة بايثون ونفس بصمة الملف. لو اتغيّر أي حاجة، الفولدر بيتمسح ويتفك من جديد مرة واحدة، والسبب بيتكتب في boot.log.",
-  "ده اللي كان بيخلي التحديث ما يصلّحش القارئ على أي جهاز اشتغل قبل كده: الفولدر القديم كان بيفضل مكانه والعلامة بتقول «خلصت».",
-  "رسالة السبب بقت صريحة: «vendor:» للمحرك المرفق و«installed:» للنسخة اللي على الجهاز، ولو نسخة بايثون مش مطابقة بتتقال بالاسم.",
-  "لو القارئ مش متاح لأي سبب، البرنامج بيفتح ويسمّي عادي — القارئ بيتقفل بسطر واحد صادق في اللوج."
+  "العمال: البرنامج بقى بيحسب ذاكرة القارئ التاني مرة واحدة على حدة، مش على حساب عدد الصفحات اللي بيقراها في نفس الوقت — ده اللي كان بينزّل العمال من ٣ لـ١ على الأجهزة اللي فيها القارئ شغال.",
+  "سطر جديد في boot.log في أول كل تشغيل: الرام الحرة، وذاكرة القارئ، وعدد العمال، وذاكرة كل عامل، والحد الأدنى المسموح. وأي تخفيض في العمال بقى مكتوب جنبه سببه.",
+  "قراية الخانة المطبوعة: المحرك التاني بيتنادى بس لما قراية Tesseract تفشل أو تختلف عن رقم الـQR. لما Tesseract يتفق مع الـQR الصفحة بتتأكد من غيره، والاسم ما بيتغيرش.",
+  "قراءة الصفحة الكاملة بقت بعد المسار الرخيص وبس لما مايتأكدش، بدل ما تتقرا الأول على كل صفحة."
  ],
  "notes_en": [
-  "The second reader now checks that data\\vendor is the folder produced by the very vendor.zip shipped with this build - same Python tag and same file hash. Anything different and the folder is dropped and unpacked once more, with the reason in boot.log.",
-  "That is what stopped an update from fixing the reader on any machine that had run an earlier build: the old folder stayed and its marker said 'done'.",
-  "The reason line is explicit: 'vendor:' for the bundled engine and 'installed:' for the one on the machine, and a Python mismatch is named in plain words.",
-  "If the reader is unavailable for any reason the program still opens and names files - the reader is off with one honest line in the log."
+  "Workers: the program now accounts for the second reader's memory once, on its own, instead of charging it against the number of pages read at the same time - which is what dropped the worker count from 3 to 1 on machines where the reader runs.",
+  "A new boot.log line on every run: free RAM, the reader's memory, the worker count, the memory per worker, and the low mark. Every reduction of workers now names its reason on the same line.",
+  "The printed cell: the second engine is called only when Tesseract's read fails or differs from the QR number. When Tesseract agrees with the QR the page is verified without it, and the name cannot change.",
+  "The whole-page read now runs after the cheap path and only when nothing verified, instead of first on every page."
  ]
 }
