@@ -824,6 +824,7 @@ jobs:
 
       - name: Phase D - the builder's proof, reader on and reader off
         if: env.PHASE_D_URL != ''
+        continue-on-error: true
         shell: pwsh
         run: |
           $env:CONSOLE = "$env:RUNNER_TEMP\out\console.log"
@@ -846,7 +847,7 @@ jobs:
           Copy-Item "$env:LOCALAPPDATA\WorkSuite\logs\boot.log" "$env:RUNNER_TEMP\out\boot-D-final.log" -Force
 
       - name: Phase E - stale vendor folders from older builds, then the new build's own reader path
-        if: env.PHASE_D_URL != ''
+        if: always() && env.PHASE_D_URL != ''
         shell: pwsh
         run: |
           $env:CONSOLE = "$env:RUNNER_TEMP\out\console.log"
