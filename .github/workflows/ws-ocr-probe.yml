@@ -27,9 +27,16 @@ jobs:
       WS_SIZE: '37019112'
       WS_SHA: 9eed733292e4b33849d4bb3c308fb8197a5238e91d3d3d03f2ee5f6c3cf7b436
       LEGACY_PHASES: 'false'
-      PHASE_D_URL: 'https://api.github.com/repos/heem07/worksuite-updates/releases/assets/977120667'
-      PHASE_D_SHA: '42d9d06f4e8940646662069998a3a413e49b70c5671cfe382fff00a38d6270ae'
-      PHASE_D_SIZE: '39607111'
+      MATRIX_PY: ${{ matrix.py }}
+      PHASE_D_URL: 'https://github.com/heem07/worksuite-updates/releases/download/v4.2.28/WorkSuite_full_4.2.28.zip'
+      PHASE_D_SIZE: '39608015'
+      PHASE_D_SHA: '4cc6846f1d77fc714b0d5552a4d585c35cb37aa7bc868c35381bd2181000276d'
+      PREV_URL: 'https://github.com/heem07/worksuite-updates/releases/download/v4.2.27/WorkSuite_full_4.2.27.zip'
+      PREV_SIZE: '39607111'
+      PREV_SHA: '42d9d06f4e8940646662069998a3a413e49b70c5671cfe382fff00a38d6270ae'
+      OLD_URL: 'https://github.com/heem07/worksuite-updates/releases/download/v4.2.26/WorkSuite_full_4.2.26.zip'
+      OLD_SIZE: '37019112'
+      OLD_SHA: '9eed733292e4b33849d4bb3c308fb8197a5238e91d3d3d03f2ee5f6c3cf7b436'
       PHASE_D_SAMPLE_URL: ''
       PHASE_D_EXPECT: ''
     steps:
@@ -751,7 +758,7 @@ jobs:
           $bl = "$env:LOCALAPPDATA\WorkSuite\logs\boot.log"
           if (Test-Path $bl) { Copy-Item $bl "$env:RUNNER_TEMP\out\boot-C.log" -Force }
 
-      - name: Phase D - fetch the candidate package through the authenticated asset URL
+      - name: Phase D - fetch the candidate package from its public release URL
         if: env.PHASE_D_URL != ''
         shell: pwsh
         env:
@@ -760,8 +767,8 @@ jobs:
           $env:CONSOLE = "$env:RUNNER_TEMP\out\console.log"
           $cand = "$env:RUNNER_TEMP\cand"
           "===== PHASE D: candidate package =====" | Tee-Object -FilePath $env:CONSOLE -Append
-          & python "$env:RUNNER_TEMP\probe\fetch_asset.py" "$env:RUNNER_TEMP\cand.zip" 2>&1 | Tee-Object -FilePath $env:CONSOLE -Append
-          if ($LASTEXITCODE -ne 0) { throw "the candidate asset could not be downloaded (exit $LASTEXITCODE)" }
+          curl.exe -sL -m 300 -o "$env:RUNNER_TEMP\cand.zip" "$env:PHASE_D_URL"
+          if (-not (Test-Path "$env:RUNNER_TEMP\cand.zip")) { throw "the candidate package could not be downloaded" }
           $len = (Get-Item "$env:RUNNER_TEMP\cand.zip").Length
           $sha = (Get-FileHash "$env:RUNNER_TEMP\cand.zip" -Algorithm SHA256).Hash.ToLower()
           "bytes  = $len" | Tee-Object -FilePath $env:CONSOLE -Append
@@ -822,8 +829,8 @@ jobs:
           $env:CONSOLE = "$env:RUNNER_TEMP\out\console.log"
           $cand = "$env:RUNNER_TEMP\cand"
           $env:LOCALAPPDATA = "$env:RUNNER_TEMP\lad"
-          $env:WORKSUITE_ROOT = "$cand\"
-          $env:WORKSUITE_PORTABLE = '1'
+          Remove-Item Env:WORKSUITE_ROOT -ErrorAction SilentlyContinue
+          "WORKSUITE_ROOT cleared so the proof uses its own throwaway tree" | Tee-Object -FilePath $env:CONSOLE -Append
           "===== PHASE D: synthetic sample =====" | Tee-Object -FilePath $env:CONSOLE -Append
           & python "$env:RUNNER_TEMP\probe\make_sample.py" "$env:RUNNER_TEMP\sample" 2>&1 | Tee-Object -FilePath $env:CONSOLE -Append
           $sample = "$env:RUNNER_TEMP\sample\99990001.png"
@@ -837,6 +844,67 @@ jobs:
           "proof-without-reader exit: $LASTEXITCODE" | Tee-Object -FilePath $env:CONSOLE -Append
           Rename-Item "$cand\app\vendor.zip.off" "vendor.zip" -Force
           Copy-Item "$env:LOCALAPPDATA\WorkSuite\logs\boot.log" "$env:RUNNER_TEMP\out\boot-D-final.log" -Force
+
+      - name: Phase E - stale vendor folders from older builds, then the new build's own reader path
+        if: env.PHASE_D_URL != ''
+        shell: pwsh
+        run: |
+          $env:CONSOLE = "$env:RUNNER_TEMP\out\console.log"
+          $cand = "$env:RUNNER_TEMP\cand"
+          $env:WORKSUITE_ROOT = "$cand\"
+          $env:WORKSUITE_PORTABLE = '1'
+          $env:LOCALAPPDATA = "$env:RUNNER_TEMP\lad"
+          Add-Type -AssemblyName System.IO.Compression.FileSystem
+          $variants = @(
+            @{ label = 'previous release 4.2.27 bundle'; url = $env:PREV_URL; size = $env:PREV_SIZE; sha = $env:PREV_SHA; marker = '4.2.27' },
+            @{ label = 'old cp310 bundle from 4.2.26 (his state this morning)'; url = $env:OLD_URL; size = $env:OLD_SIZE; sha = $env:OLD_SHA; marker = '4.2.26' }
+          )
+          $fails = 0
+          foreach ($v in $variants) {
+            "===== PHASE E: stale folder from $($v.label) =====" | Tee-Object -FilePath $env:CONSOLE -Append
+            if (Test-Path "$env:RUNNER_TEMP\stale") { Remove-Item "$env:RUNNER_TEMP\stale" -Recurse -Force }
+            New-Item -ItemType Directory -Force -Path "$env:RUNNER_TEMP\stale\app" | Out-Null
+            curl.exe -sL -m 300 -o "$env:RUNNER_TEMP\stale.zip" $v.url
+            $len = (Get-Item "$env:RUNNER_TEMP\stale.zip").Length
+            $sha = (Get-FileHash "$env:RUNNER_TEMP\stale.zip" -Algorithm SHA256).Hash.ToLower()
+            "stale package: $len bytes sha256 $sha" | Tee-Object -FilePath $env:CONSOLE -Append
+            if ($len -ne [int64]$v.size) { throw "stale package size mismatch: $len" }
+            if ($sha -ne $v.sha) { throw "stale package sha256 mismatch: $sha" }
+            Expand-Archive -Path "$env:RUNNER_TEMP\stale.zip" -DestinationPath "$env:RUNNER_TEMP\stale\app" -Force
+            if (Test-Path "$cand\data\vendor") { Remove-Item "$cand\data\vendor" -Recurse -Force }
+            New-Item -ItemType Directory -Force -Path "$cand\data\vendor" | Out-Null
+            [IO.Compression.ZipFile]::ExtractToDirectory("$env:RUNNER_TEMP\stale\app\vendor.zip", "$cand\data\vendor")
+            Set-Content -Path "$cand\data\vendor\.unpacked" -Value $v.marker -NoNewline
+            $bl = "$env:LOCALAPPDATA\WorkSuite\logs\boot.log"
+            if (Test-Path $bl) { Remove-Item $bl -Force }
+            $before = Get-ChildItem "$cand\data\vendor" -Recurse -File
+            "before: files=" + $before.Count + " cp310=" + ($before | Where-Object { $_.Name -like '*.cp310*' }).Count + " cp312=" + ($before | Where-Object { $_.Name -like '*.cp312*' }).Count + " marker='" + (Get-Content "$cand\data\vendor\.unpacked" -Raw) + "'" | Tee-Object -FilePath $env:CONSOLE -Append
+            "new build: " + ((Get-Content "$cand\app\engines\app_version.py" | Select-String 'VERSION').Line) | Tee-Object -FilePath $env:CONSOLE -Append
+            Push-Location $cand
+            & python "$env:RUNNER_TEMP\probe\ocr_probe.py" "$cand\app" 2>&1 | Tee-Object -FilePath $env:CONSOLE -Append
+            Pop-Location
+            $after = Get-ChildItem "$cand\data\vendor" -Recurse -File
+            $cp312 = ($after | Where-Object { $_.Name -like '*.cp312*' }).Count
+            $marker = ""
+            if (Test-Path "$cand\data\vendor\.unpacked") { $marker = (Get-Content "$cand\data\vendor\.unpacked" -Raw) }
+            $log = if (Test-Path $bl) { Get-Content $bl -Raw } else { "" }
+            $on = $log -match 'rapidocr on'
+            $off = $log -match 'rapidocr off'
+            "after: cp312=$cp312 marker='$marker' log-on=$on log-off=$off" | Tee-Object -FilePath $env:CONSOLE -Append
+            $replaced = ($marker -ne $v.marker)
+            if ($env:MATRIX_PY -eq '3.12') {
+              $pass = $replaced -and $on
+              $why = "PASS - the stale folder was dropped and re-unpacked and the engine came up"
+            } else {
+              $pass = $replaced -and $off
+              $why = "PASS - the stale folder was dropped and re-unpacked and the reader stayed off"
+            }
+            if (-not $pass) { $why = "FAIL - replaced=$replaced cp312=$cp312 marker='$marker' on=$on off=$off"; $fails++ }
+            "PHASE E [$($v.label)] ($env:MATRIX_PY): $why" | Tee-Object -FilePath $env:CONSOLE -Append
+            $tag = ($v.marker -replace '[^0-9]', '')
+            if (Test-Path $bl) { Copy-Item $bl "$env:RUNNER_TEMP\out\boot-E-$env:MATRIX_PY-$tag.log" -Force }
+          }
+          if ($fails -gt 0) { throw "PHASE E FAILED in $fails of $($variants.Count) stale variants" }
 
       - name: Install the rest of the program's own requirements (3.10 only, best effort)
         if: matrix.py == '3.10' && env.LEGACY_PHASES == 'true'
