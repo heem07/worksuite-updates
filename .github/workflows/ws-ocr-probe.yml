@@ -515,6 +515,34 @@ jobs:
           $bl = "$env:LOCALAPPDATA\WorkSuite\logs\boot.log"
           if (Test-Path $bl) { Copy-Item $bl "$env:RUNNER_TEMP\out\boot-B.log" -Force }
 
+      - name: Phase C - repair the packaging in place, then time one synthetic clear page
+        shell: pwsh
+        run: |
+          $env:CONSOLE = "$env:RUNNER_TEMP\out\console.log"
+          $root = "$env:RUNNER_TEMP\portable"
+          "===== PHASE C: shapely's missing GEOS DLL, then one synthetic page =====" | Tee-Object -FilePath $env:CONSOLE -Append
+          & python -m pip install --disable-pip-version-check --no-input shapely 2>&1 | Tee-Object -FilePath $env:CONSOLE -Append
+          $sp = (& python -c "import shapely, os; print(os.path.dirname(shapely.__file__))")
+          "shapely from pip: $sp" | Tee-Object -FilePath $env:CONSOLE -Append
+          Get-ChildItem $sp -Recurse -Filter *.dll -ErrorAction SilentlyContinue | ForEach-Object { "  dll: " + $_.FullName } | Tee-Object -FilePath $env:CONSOLE -Append
+          Get-ChildItem $sp -Recurse -Filter *.dll -ErrorAction SilentlyContinue | Copy-Item -Destination "$root\data\vendor\shapely" -Force
+          & python "$env:RUNNER_TEMP\probe\probe_import.py" shapely --vendor "$root\data\vendor" --label "phaseC-copied-dlls" 2>&1 | Tee-Object -FilePath $env:CONSOLE -Append
+          $ok = (& python "$env:RUNNER_TEMP\probe\probe_import.py" shapely --vendor "$root\data\vendor" 2>&1 | Select-String -Pattern 'RESULT: OK' -Quiet)
+          if (-not $ok) {
+            Rename-Item "$root\data\vendor\shapely" "shapely.disabled" -Force
+            "the copied DLL did not satisfy it: vendor shapely set aside, the machine's shapely will be used" | Tee-Object -FilePath $env:CONSOLE -Append
+          }
+          & python "$env:RUNNER_TEMP\probe\probe_import.py" rapidocr_onnxruntime --vendor "$root\data\vendor" --label "phaseC-repaired" 2>&1 | Tee-Object -FilePath $env:CONSOLE -Append
+          $env:WORKSUITE_ROOT = "$root\"
+          $env:WORKSUITE_PORTABLE = '1'
+          $env:LOCALAPPDATA = "$env:RUNNER_TEMP\lad"
+          Push-Location $root
+          & python "$env:RUNNER_TEMP\probe\ocr_probe.py" "$root\app" --timing 2>&1 | Tee-Object -FilePath $env:CONSOLE -Append
+          "harness exit: $LASTEXITCODE" | Tee-Object -FilePath $env:CONSOLE -Append
+          Pop-Location
+          $bl = "$env:LOCALAPPDATA\WorkSuite\logs\boot.log"
+          if (Test-Path $bl) { Copy-Item $bl "$env:RUNNER_TEMP\out\boot-C.log" -Force }
+
       - name: Install the rest of the program's own requirements (3.10 only, best effort)
         if: matrix.py == '3.10'
         continue-on-error: true
