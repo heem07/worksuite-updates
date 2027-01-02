@@ -1,7 +1,7 @@
 {
- "version": "4.2.30",
- "build_number": 40230,
- "released_at": "2027-01-02T07:32:23Z",
+ "version": "4.2.31",
+ "build_number": 40231,
+ "released_at": "2027-01-02T09:20:00Z",
  "expires": "2027-12-31T23:59:59Z",
  "big": false,
  "schema": 1,
@@ -10,14 +10,14 @@
  "deleted": [],
  "vendor_abi": "cp312",
  "delta": {
-  "url": "https://github.com/heem07/worksuite-updates/releases/download/v4.2.30/WorkSuite_delta_4.2.30.zip",
-  "size": 39352760,
-  "sha256": "3704b1336892fd73e44efadebe64deda6539475619d9a991bea1d012a344b82d"
+  "url": "https://github.com/heem07/worksuite-updates/releases/download/v4.2.31/WorkSuite_delta_4.2.31.zip",
+  "size": 39390964,
+  "sha256": "4d1da157f0c8d50330c46212dfccda5690e96fc5292c930644ecee979d5667c5"
  },
  "full": {
-  "url": "https://github.com/heem07/worksuite-updates/releases/download/v4.2.30/WorkSuite_full_4.2.30.zip",
-  "size": 39901536,
-  "sha256": "19b22f086f4d44c3aa063cf477ce89802d2753cb5b33198f1d5b176a6030d580"
+  "url": "https://github.com/heem07/worksuite-updates/releases/download/v4.2.31/WorkSuite_full_4.2.31.zip",
+  "size": 39907134,
+  "sha256": "0cc1a448d5fbe5002ec2386c84961310e2dc448ed23ece107c77c61c7c0551b5"
  },
  "files": [
   {
@@ -282,7 +282,7 @@
   },
   {
    "path": "engines/app_version.py",
-   "sha256": "651daffa85929d30e1381bb182a2c11262d2b485974bade8dcf2853322ec6550",
+   "sha256": "a2d4561502ebace88226b51854c06ca4651b29c6e430d4720c82ccc6aed5aeb2",
    "size": 103
   },
   {
@@ -297,8 +297,8 @@
   },
   {
    "path": "engines/barcode_core.py",
-   "sha256": "d655902c2b320502fb6f7c9c506099421cf54b97008833e347672524f4343cb0",
-   "size": 17881
+   "sha256": "b873e98ef3d7e4bab922f96932957fc7fe0854fa35788a14458e5eb97085871d",
+   "size": 19363
   },
   {
    "path": "engines/batch_engine.py",
@@ -372,28 +372,28 @@
   },
   {
    "path": "engines/nameaudit_engine.py",
-   "sha256": "05c98aa1d0b1c1e8d8eea29898ff4aa1b3ff59a871f449238126abbb8a87bd6b",
-   "size": 83160
+   "sha256": "fc77a36180b6b5ca3bd766dff9bb77ab05f5f2cae0633060e83d2c0a5354ea16",
+   "size": 83284
   },
   {
    "path": "engines/namer_engine.py",
-   "sha256": "203f76b1c9f29049cf8d9e9000f429c25ddd3f0fc88ce81af18b8a0aec75d6de",
-   "size": 80685
+   "sha256": "c17ab9a4a9c60d95ab16d1b2389657f81cbfa125d8e36d50cd0ce27d71e9ee78",
+   "size": 81430
   },
   {
    "path": "engines/naming_core.py",
-   "sha256": "69e99ea3555e098119ac773518a0ede25b2ccf24afbd13d044d8c7a4a21dfd5a",
-   "size": 54672
+   "sha256": "f0f1a1af876f3e283998c94364ac50ad81fee9de7f8e74e388d1066ffaf2ba7f",
+   "size": 56861
   },
   {
    "path": "engines/naming_engine.py",
-   "sha256": "23064876aa6a4dbc86cc4d6e372f1cccabb67b4bb87b5e3e28870605c30f34e3",
-   "size": 93931
+   "sha256": "24410dc2a41f3d89f93a1d259af8d692a3606254d8e69c7751fbdea047eaded5",
+   "size": 110452
   },
   {
    "path": "engines/naming_label.py",
-   "sha256": "08f8e6efa98b6eb3feaf47c9512267f25c3afdc88a1597683484e020c9f0f6e5",
-   "size": 14165
+   "sha256": "2780651f10d47f33075f3e264bb4e29415024b5840fd3158e8133a5e301ad3d7",
+   "size": 14829
   },
   {
    "path": "engines/ocr_core.py",
@@ -552,7 +552,7 @@
   },
   {
    "path": "requirements.txt",
-   "sha256": "7d0791190cc4c0e9d14be0853876d7589af34eee179ab42bfea093bfa13108f0",
+   "sha256": "77f551b12a8e5ba637494e2be2078a25285e6a95cce522eafa7157b3138dfca6",
    "size": 391
   },
   {
@@ -672,15 +672,19 @@
   }
  ],
  "notes_ar": [
-  "القارئ التاني بقى بيتحمّل عند الطلب بس: في المسار السريع (صفحة اسمها من الـQR) مايتفتحش خالص، وبيتفتح في حالتين بس — لما خطوة الـQR تفشل، أو وقت عمل شيت المراجعة. والسطر في boot.log بيقول مين اللي طلبه: rapidocr on demand: QR step failed / rapidocr on demand: review step.",
-  "الباقة: onnxruntime بقى معاه ملفات Visual C++ اللي بيطلبها بالاسم (MSVCP140 وMSVCP140_1 وVCRUNTIME140 وVCRUNTIME140_1) جنبه جوه الباقة، فالقارئ التاني بقى يشتغل على الأجهزة اللي مفيهاش redist مايكروسوفت من غير أي تثبيت ولا صلاحيات.",
-  "الترتيب: صفحة فيها QR برقم فاتورة بتتسمى من الـQR وتتكتب وتتقفل — مفيش قراءة بعدها. مقارنة المطبوع بقت في المرحلة التانية بعد ما كل الأسماء تتحفظ، ومابتغيّرش أي اسم، والفروق بتروح لشيت المراجعة.",
-  "قراية الخانة المطبوعة: قراءة الصفحة كلها بقت خطة بديلة مش خطوة دايمة — بتحصل بس لما الكروب يرجع فاضي أو غامض أو الرقم بتاعه مش زي رقم الصفحة أو رقم اسم الملف."
+  "إذن التسليم بقى يدخل اسم نسخة «مراجعة» من أي قناة اتقرأ منها: الباركود، أو شريط الإذن المطبوع بالقارئ التاني، أو المحاولة الأخيرة. قبل كده كان بيدخل بس لو جه من المحاولة الأخيرة، فرقم إذن مقروء وصح كان بيتشال من الاسم. الاسم في «مراجعة» بقى «الرقم-الإذن»، والسبب في مراجعة.txt، ومفيش أي كلمة زيادة في الاسم.",
+  "الإذن المطبوع بيتقرا بالقارئ التاني (Tesseract بيرجّع أرقام غلط على الشريط ده). وإذن اتقرا من الورق بس بيدخل «مراجعة» ومابيبقاش اسم نهائي لحد ما يتأكد من مصدر تاني.",
+  "فاتورة البونص: الصفحة اللي مفيهاش أي رمز خالص (باركود أو QR) بتتسمى بمسلسل الفاتورة الـ٨ أرقام لوحده، بدون إذن وبدون شرطة، واسم نهائي. أي رقم اتقرا في منطقة الإذن على صفحة مفيهاش رمز بيتجاهل.",
+  "اختيار «نوع الفاتورة» بقى بيتحفظ في الإعدادات ويرجع زي ما هو بعد القفل والفتح، وبقى بيوصل لمحرك التسمية فعلًا (قبل كده كان بيوصل لقارئ العلامات بس).",
+  "صفحة مفيهاش رقم فاتورة ٨ أرقام بتروح «مراجعة» بالرقم اللي معاها وسبب مكتوب، مش «بدون تسمية» صامت.",
+  "PySide6 اترقّى لـ6.12.1 (6.12.0 فيها عيب refcount معروف بيوقّع البرنامج على بايثون 3.10)."
  ],
  "notes_en": [
-  "The second reader is now loaded on demand only: the fast path (a page named from its QR) never opens it, and it opens in two cases - the QR step failed, or the review workbook is being built. boot.log names the step that asked: rapidocr on demand: QR step failed / rapidocr on demand: review step.",
-  "Bundle: onnxruntime now carries the Visual C++ files it asks for by name (MSVCP140, MSVCP140_1, VCRUNTIME140, VCRUNTIME140_1) next to it inside the bundle, so the second reader starts on machines without the Microsoft redistributable and with no install and no admin rights.",
-  "Ordering: a page whose QR carries the invoice number is named from the QR, written and closed - nothing is read behind it. The printed comparison moved to pass two, after every name is on disk; it never changes a name and the differences go to the review sheet.",
-  "Printed cell: the whole-page read is a fallback, not a standing step - it runs only when the crop comes back empty or ambiguous, or its number differs from the page's own read or from the file name."
+  "The delivery permit now enters the «مراجعة» copy's name from whichever channel read it: the barcode, the printed permit band read by the second reader, or the last attempt. Before this it entered only from the last attempt, so a correctly read permit was thrown away. A review copy is named number-permit, the reason sits in مراجعة.txt, and no extra word goes into the name.",
+  "The printed permit is read by the second reader (Tesseract returns wrong numbers on that band). A permit read from the paper alone goes to «مراجعة» and never becomes a final name until it is confirmed elsewhere.",
+  "Bonus invoice: a page with no symbol at all (barcode or QR) is named by its eight-digit invoice serial alone - no permit, no dash - and that is a final name. Any number read in the permit area of a page with no symbol is ignored.",
+  "The invoice-type choice is saved in settings and comes back after a restart, and it now reaches the naming engine (before this it reached the label reader only).",
+  "A page with no eight-digit invoice number goes to «مراجعة» with the number it has and a written reason, never a silent «بدون تسمية».",
+  "PySide6 raised to 6.12.1 (6.12.0 carries a known refcount bug that crashes on Python 3.10)."
  ]
 }
