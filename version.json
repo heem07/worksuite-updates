@@ -1,5 +1,5 @@
 {
- "version": "4.2.29",
+ "version": "4.2.30",
  "build_number": 40229,
  "released_at": "2026-12-31T14:20:00Z",
  "expires": "2027-12-31T23:59:59Z",
@@ -10,14 +10,14 @@
  "deleted": [],
  "vendor_abi": "cp312",
  "delta": {
-  "url": "https://github.com/heem07/worksuite-updates/releases/download/v4.2.29/WorkSuite_delta_4.2.29.zip",
-  "size": 39060669,
-  "sha256": "ee49be6b908830cc26238a2a59ba027d578bc8c19373cd571fac9c44ecc4bcaf"
+  "url": "https://github.com/heem07/worksuite-updates/releases/download/v4.2.30/WorkSuite_delta_4.2.30.zip",
+  "size": 39352760,
+  "sha256": "3704b1336892fd73e44efadebe64deda6539475619d9a991bea1d012a344b82d"
  },
  "full": {
-  "url": "https://github.com/heem07/worksuite-updates/releases/download/v4.2.29/WorkSuite_full_4.2.29.zip",
-  "size": 39609445,
-  "sha256": "411535b921e3f3530cd9ee38ecb67b3a923e9b6742e6741c08a7e1308a579255"
+  "url": "https://github.com/heem07/worksuite-updates/releases/download/v4.2.30/WorkSuite_full_4.2.30.zip",
+  "size": 39901536,
+  "sha256": "19b22f086f4d44c3aa063cf477ce89802d2753cb5b33198f1d5b176a6030d580"
  },
  "files": [
   {
@@ -282,7 +282,7 @@
   },
   {
    "path": "engines/app_version.py",
-   "sha256": "934502839b5d2a6f2d732d1586fb79cd685452e89a8cb2a44a3a49f83c111689",
+   "sha256": "651daffa85929d30e1381bb182a2c11262d2b485974bade8dcf2853322ec6550",
    "size": 103
   },
   {
@@ -387,8 +387,8 @@
   },
   {
    "path": "engines/naming_engine.py",
-   "sha256": "71b8ada3a19e6575196fe8bcaafb2f3b9b7870c77674f16c2097f418461c224c",
-   "size": 89690
+   "sha256": "23064876aa6a4dbc86cc4d6e372f1cccabb67b4bb87b5e3e28870605c30f34e3",
+   "size": 93931
   },
   {
    "path": "engines/naming_label.py",
@@ -402,8 +402,8 @@
   },
   {
    "path": "engines/ocr_rapid.py",
-   "sha256": "e3845dbe7d2b065da797e3bbff1a7f8319b672034425fb6b41167d1544caab47",
-   "size": 18383
+   "sha256": "504bf98a545af62877d732d3f68428673b0d8dbe04921fe225adbbe9ee6df19e",
+   "size": 19579
   },
   {
    "path": "engines/orient_engine.py",
@@ -487,8 +487,8 @@
   },
   {
    "path": "engines/printed_check.py",
-   "sha256": "0a0d1e0bbeb7bc8229cdb6d67fd307ddb732a47b017fb6a0607e352823338a6f",
-   "size": 35529
+   "sha256": "d1d078f0a8a4939ef72190805862bcc12c8cdd1a35a27a774216adea0e8686ad",
+   "size": 35537
   },
   {
    "path": "engines/remote_cmd_engine.py",
@@ -667,20 +667,20 @@
   },
   {
    "path": "vendor.zip",
-   "sha256": "058f368bbc12be0cc7bde31dd1ca056f7de8dafc30a23fa9b94890b14ae63d34",
-   "size": 39162515
+   "sha256": "e8e6f40221663373bc9800ac18e7c32367d8866a6421abf4c5303236a052ecbd",
+   "size": 39453037
   }
  ],
  "notes_ar": [
-  "العمال: البرنامج بقى بيحسب ذاكرة القارئ التاني مرة واحدة على حدة، مش على حساب عدد الصفحات اللي بيقراها في نفس الوقت — ده اللي كان بينزّل العمال من ٣ لـ١ على الأجهزة اللي فيها القارئ شغال.",
-  "سطر جديد في boot.log في أول كل تشغيل: الرام الحرة، وذاكرة القارئ، وعدد العمال، وذاكرة كل عامل، والحد الأدنى المسموح. وأي تخفيض في العمال بقى مكتوب جنبه سببه.",
-  "قراية الخانة المطبوعة: المحرك التاني بيتنادى بس لما قراية Tesseract تفشل أو تختلف عن رقم الـQR. لما Tesseract يتفق مع الـQR الصفحة بتتأكد من غيره، والاسم ما بيتغيرش.",
-  "قراءة الصفحة الكاملة بقت بعد المسار الرخيص وبس لما مايتأكدش، بدل ما تتقرا الأول على كل صفحة."
+  "القارئ التاني بقى بيتحمّل عند الطلب بس: في المسار السريع (صفحة اسمها من الـQR) مايتفتحش خالص، وبيتفتح في حالتين بس — لما خطوة الـQR تفشل، أو وقت عمل شيت المراجعة. والسطر في boot.log بيقول مين اللي طلبه: rapidocr on demand: QR step failed / rapidocr on demand: review step.",
+  "الباقة: onnxruntime بقى معاه ملفات Visual C++ اللي بيطلبها بالاسم (MSVCP140 وMSVCP140_1 وVCRUNTIME140 وVCRUNTIME140_1) جنبه جوه الباقة، فالقارئ التاني بقى يشتغل على الأجهزة اللي مفيهاش redist مايكروسوفت من غير أي تثبيت ولا صلاحيات.",
+  "الترتيب: صفحة فيها QR برقم فاتورة بتتسمى من الـQR وتتكتب وتتقفل — مفيش قراءة بعدها. مقارنة المطبوع بقت في المرحلة التانية بعد ما كل الأسماء تتحفظ، ومابتغيّرش أي اسم، والفروق بتروح لشيت المراجعة.",
+  "قراية الخانة المطبوعة: قراءة الصفحة كلها بقت خطة بديلة مش خطوة دايمة — بتحصل بس لما الكروب يرجع فاضي أو غامض أو الرقم بتاعه مش زي رقم الصفحة أو رقم اسم الملف."
  ],
  "notes_en": [
-  "Workers: the program now accounts for the second reader's memory once, on its own, instead of charging it against the number of pages read at the same time - which is what dropped the worker count from 3 to 1 on machines where the reader runs.",
-  "A new boot.log line on every run: free RAM, the reader's memory, the worker count, the memory per worker, and the low mark. Every reduction of workers now names its reason on the same line.",
-  "The printed cell: the second engine is called only when Tesseract's read fails or differs from the QR number. When Tesseract agrees with the QR the page is verified without it, and the name cannot change.",
-  "The whole-page read now runs after the cheap path and only when nothing verified, instead of first on every page."
+  "The second reader is now loaded on demand only: the fast path (a page named from its QR) never opens it, and it opens in two cases - the QR step failed, or the review workbook is being built. boot.log names the step that asked: rapidocr on demand: QR step failed / rapidocr on demand: review step.",
+  "Bundle: onnxruntime now carries the Visual C++ files it asks for by name (MSVCP140, MSVCP140_1, VCRUNTIME140, VCRUNTIME140_1) next to it inside the bundle, so the second reader starts on machines without the Microsoft redistributable and with no install and no admin rights.",
+  "Ordering: a page whose QR carries the invoice number is named from the QR, written and closed - nothing is read behind it. The printed comparison moved to pass two, after every name is on disk; it never changes a name and the differences go to the review sheet.",
+  "Printed cell: the whole-page read is a fallback, not a standing step - it runs only when the crop comes back empty or ambiguous, or its number differs from the page's own read or from the file name."
  ]
 }
